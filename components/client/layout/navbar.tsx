@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -22,7 +23,15 @@ export default function Navbar() {
     <header className="site-header" onKeyDown={(event) => { if (event.key === "Escape" && open) { setOpen(false); menuButton.current?.focus(); } }}>
       <nav className="site-nav site-container" aria-label="मुख्य नेभिगेसन">
         <Link className="site-brand" href="/" onClick={() => setOpen(false)}>
-          <span className="site-brand-mark" aria-hidden="true">ॐ</span>
+          <span className="site-brand-mark">
+            <Image
+              src="/images/bhakti-yoga-foundation-nepal-seal.webp"
+              alt=""
+              width={64}
+              height={64}
+              preload
+            />
+          </span>
           <span><strong>भक्ति योग फाउण्डेशन नेपाल</strong><small>भक्ति • ज्ञान • सेवा • संस्कार</small></span>
         </Link>
         <button ref={menuButton} className="site-menu-toggle" type="button" aria-label={open ? "मेनु बन्द गर्नुहोस्" : "मेनु खोल्नुहोस्"} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>

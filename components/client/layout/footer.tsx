@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { offices } from "@/data/site-content";
 
@@ -5,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="site-footer" id="contact">
       <div className="site-container footer-grid">
-        <div><Link href="/" className="footer-brand">भक्ति योग फाउण्डेशन नेपाल</Link><p>आध्यात्मिक जागृति, वैदिक संस्कार, मानव उत्थान र सम्पूर्ण मानव कल्याणको अभियान।</p><p className="footer-quote">वसुधैव कुटुम्बकम्<br />सम्पूर्ण विश्व एउटै परिवार हो।</p></div>
+        <div><Link href="/" className="footer-brand"><Image src="/images/bhakti-yoga-foundation-nepal-seal.webp" alt="" width={64} height={64} /><span>भक्ति योग फाउण्डेशन नेपाल</span></Link><p>आध्यात्मिक जागृति, वैदिक संस्कार, मानव उत्थान र सम्पूर्ण मानव कल्याणको अभियान।</p><p className="footer-quote">वसुधैव कुटुम्बकम्<br />सम्पूर्ण विश्व एउटै परिवार हो।</p></div>
         <div><h2>अन्वेषण</h2><ul><li><Link href="/about-us">हाम्रो परिचय</Link></li><li><Link href="/mission">उद्देश्य</Link></li><li><Link href="/programs">कार्यक्रम</Link></li><li><Link href="/gallery">ग्यालरी</Link></li></ul></div>
         <div><h2>हाम्रा अभियान</h2><ul><li><Link href="/programs#gausewa">गौसेवा तथा गौसंरक्षण</Link></li><li><Link href="/programs#gurukul">वैदिक गुरुकुल</Link></li><li><Link href="/programs#initiatives">अन्य पहलहरू</Link></li></ul></div>
         <div><h2>सम्पर्क</h2><p>{offices[0].address}</p><a href={`tel:${offices[0].tel}`}>{offices[0].phone}</a><p>दर्ता नं. १४७६ · स.क.प.आ. नं. ४८१११</p><Link href="/contact-us">सबै सम्पर्क कार्यालय</Link></div>
