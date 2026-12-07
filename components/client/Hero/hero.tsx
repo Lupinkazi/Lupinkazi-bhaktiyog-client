@@ -23,7 +23,7 @@ export default function Hero() {
           <p className="heroLead">आध्यात्मिक जागृति, वैदिक संस्कार, मानव उत्थान र सम्पूर्ण मानव कल्याणको अभियान।</p>
           <div className="heroActions">
             <Link href="/about-us" className="heroButton primary">हाम्रो परिचय <span aria-hidden="true">↗</span></Link>
-            <Link href="/contact-us" className="heroButton secondary">हामीसँग जोडिनुहोस् <span aria-hidden="true">→</span></Link>
+            <Link href="/contact-us#inquiry" className="heroButton secondary">हामीसँग जोडिनुहोस् <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </div>

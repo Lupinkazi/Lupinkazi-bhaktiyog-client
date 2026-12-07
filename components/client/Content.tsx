@@ -31,7 +31,7 @@ export function PageHero({ title, lead }: { title: string; lead: string }) {
 }
 
 export function ContactCallout({ arrow = false }: { arrow?: boolean }) {
-  return <section className="contact-callout"><div className="site-container callout-inner"><div><h2>सेवा र संकल्पको यात्रामा जोडिनुहोस्</h2><p>फाउण्डेशनका अभियान र सम्पर्क कार्यालयबारे थप जानकारी लिनुहोस्।</p></div><Link href="/contact-us" className="site-button site-button-light">सम्पर्क गर्नुहोस्{arrow && <span aria-hidden="true"> →</span>}</Link></div></section>;
+  return <section className="contact-callout"><div className="site-container callout-inner"><div><h2>सेवा र संकल्पको यात्रामा जोडिनुहोस्</h2><p>फाउण्डेशनका अभियान र सम्पर्क कार्यालयबारे थप जानकारी लिनुहोस्।</p></div><Link href="/contact-us#inquiry" className="site-button site-button-light">सम्पर्क गर्नुहोस्{arrow && <span aria-hidden="true"> →</span>}</Link></div></section>;
 }
 
 export function SectionHeading({ title, children }: { title: string; children?: React.ReactNode }) {

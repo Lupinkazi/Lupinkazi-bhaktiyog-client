@@ -11,8 +11,8 @@ const links = [
   ["हाम्रो परिचय", "/about-us"],
   ["उद्देश्य", "/mission"],
   ["कार्यक्रम", "/programs"],
-  ["ग्यालरी", "/gallery"],
-  ["सम्पर्क गर्नुहोस्", "/contact-us"],
+  ["कृति तथा तस्बिरसङ्ग्रह", "/gallery"],
+  ["सम्पर्क गर्नुहोस्", "/contact-us#inquiry"],
 ];
 
 export default function Navbar() {
@@ -39,7 +39,7 @@ export default function Navbar() {
         </button>
         <div id="site-navigation" className={`site-nav-links ${open ? "is-open" : ""}`}>
           {links.map(([label, href], index) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)} className={index === links.length - 1 ? "site-button site-button-primary nav-contact" : "site-nav-link"} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+            <Link key={href} href={href} onClick={() => setOpen(false)} className={index === links.length - 1 ? "site-button site-button-primary nav-contact" : "site-nav-link"} aria-current={pathname === href.split("#")[0] ? "page" : undefined}>{label}</Link>
           ))}
         </div>
       </nav>
