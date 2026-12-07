@@ -74,10 +74,26 @@
 .heroButton:focus-visible { outline-color: var(--color-on-dark); }
 
 @media (max-width: 767px) {
-  .hero { min-height: 0; align-items: flex-end; padding-top: 300px; }
-  .heroPortrait { height: 360px; }
-  .heroOverlay { background: linear-gradient(180deg, rgba(43, 19, 9, 0) 180px, rgba(84, 32, 25, .9) 350px, var(--color-maroon-deep) 410px); }
-  .heroInner { padding-block: 24px 42px; }
+  .hero {
+    /* Leave room for the sticky navigation and its bottom border. */
+    min-height: calc(100vh - var(--mobile-nav-height) - 1px);
+    min-height: calc(100dvh - var(--mobile-nav-height) - 1px);
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--color-maroon-deep);
+  }
+  .hero::before, .heroOverlay { display: none; }
+  .heroPortrait {
+    position: relative;
+    left: auto;
+    flex: 1 0 auto;
+    height: auto;
+    min-height: clamp(220px, 40svh, 340px);
+    aspect-ratio: auto;
+    transform: none;
+    mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  }
+  .heroInner { position: relative; margin-top: -24px; padding-block: 0 42px; }
   .heroContent { max-width: none; }
   .foundation-site .heroContent h1 { font-size: clamp(2.3rem, 1.8rem + 2vw, 3.25rem); }
   .heroLead { max-width: 100%; }

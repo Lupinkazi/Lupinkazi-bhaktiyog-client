@@ -623,9 +623,9 @@
   .programs-flagship-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 767px) {
-  .foundation-site { --space-section: 48px; font-size: 1rem; }
+  .foundation-site { --mobile-nav-height: 72px; --space-section: 48px; font-size: 1rem; }
   .site-container { width: calc(100% - 40px); }
-  .site-nav { min-height: 72px; }
+  .site-nav { min-height: var(--mobile-nav-height); }
   .site-brand { flex: 1 1 0; gap: 8px; min-width: 0; }
   .site-brand-mark { width: 50px; height: 50px; }
   .site-brand strong { font-size: .85rem; }
