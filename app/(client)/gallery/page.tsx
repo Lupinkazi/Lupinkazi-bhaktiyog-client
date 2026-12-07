@@ -1,4 +1,4 @@
-import { PageHero } from "@/components/client/Content";
+import { ContactCallout, PageHero } from "@/components/client/Content";
 import Publications from "./Publications";
 import Gallery from "@/components/client/Gallery";
 import styles from "./gallery.module.css";
@@ -17,6 +17,7 @@ export default function GalleryPage() {
         <h2>तस्बिरसङ्ग्रह</h2>
         <Gallery />
       </section>
+      <ContactCallout />
     </main>
   );
 }

@@ -12,7 +12,7 @@ const links = [
   ["उद्देश्य", "/mission"],
   ["कार्यक्रम", "/programs"],
   ["कृति तथा तस्बिरसङ्ग्रह", "/gallery"],
-  ["सम्पर्क गर्नुहोस्", "/contact-us#top"],
+  ["सम्पर्क गर्नुहोस्", "/contact-us"],
 ];
 
 export default function Navbar() {
