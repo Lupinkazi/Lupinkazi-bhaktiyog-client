@@ -2,6 +2,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/client/Content";
 import { offices } from "@/data/site-content";
 import styles from "./contact.module.css";
+import InquiryForm from "./InquiryForm";
 
 export default function ContactPage() {
   return (
@@ -43,10 +44,7 @@ export default function ContactPage() {
             </article>
           ))}
         </div>
-        <p className={styles.notice}>
-          <Image src="/images/contact/info.svg" width={22} height={22} alt="" />
-          हाल अनलाइन सन्देश पठाउने सुविधा उपलब्ध छैन। कृपया माथिको फोन नम्बरमा सम्पर्क गर्नुहोस्।
-        </p>
+        <InquiryForm />
         <span aria-hidden="true" className="mandala-seal motif-star" />
       </section>
     </main>
