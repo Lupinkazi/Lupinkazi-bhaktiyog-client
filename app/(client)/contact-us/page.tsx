@@ -8,8 +8,8 @@ export default function ContactPage() {
   return (
     <main id="main-content" className={styles.page}>
       <PageHero
-        title="सम्पर्क गर्नुहोस्"
-        lead="हाम्रा कार्यालय र अभियानबारे जानकारीका लागि हामीसँग जोडिनुहोस्।"
+        title="ज्योतिष परामर्श"
+        lead="वैदिक ज्योतिष र जन्मकुण्डलीसम्बन्धी मार्गदर्शनका लागि हामीसँग सम्पर्क गर्नुहोस्।"
       />
       <section className={`site-container mandala-section motif-vine ${styles.offices}`} aria-labelledby="office-heading">
         <header className={styles.intro}>
