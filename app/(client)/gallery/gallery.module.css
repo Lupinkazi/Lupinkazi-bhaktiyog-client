@@ -186,6 +186,16 @@ section.inner { padding-block: clamp(48px, 6vw, 88px); }
   scrollbar-width: thin;
   touch-action: pan-y;
 }
+.lightboxPreload {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
 .lightboxText:focus-visible { outline: 2px solid #fff9ef; outline-offset: -2px; border-radius: 4px; }
 .lightboxText h1 { margin: 8px 0 10px; color: #fff9ef; font-size: 26px; line-height: 1.5; }
 .lightboxText > p:not(.category) { margin: 0; color: #eadac7; line-height: 1.8; }

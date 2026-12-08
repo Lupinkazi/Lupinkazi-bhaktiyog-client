@@ -32,6 +32,13 @@ export default function Gallery() {
   const dialog = useRef<HTMLDialogElement>(null);
   const visible = entries.filter(({ category }) => filter === filters[0] || category === filter);
   const selected = selectedIndex === null ? undefined : visible[selectedIndex];
+  const adjacentIndexes =
+    selectedIndex === null || visible.length < 2
+      ? []
+      : [...new Set([
+          (selectedIndex + visible.length - 1) % visible.length,
+          (selectedIndex + 1) % visible.length,
+        ])];
 
   function move(offset: number) {
     setSelectedIndex((current) => {
@@ -140,6 +147,20 @@ export default function Gallery() {
                 </div>
               </figcaption>
             </figure>
+            <div className={styles.lightboxPreload} aria-hidden="true">
+              {adjacentIndexes.map((index) => (
+                <Image
+                  key={visible[index].src}
+                  loader={galleryLoader}
+                  src={visible[index].src}
+                  alt=""
+                  fill
+                  loading="eager"
+                  fetchPriority="low"
+                  sizes="(max-width: 700px) 100vw, 65vw"
+                />
+              ))}
+            </div>
             <div className={styles.lightboxControls} role="group" aria-label="तस्बिरहरू बदल्नुहोस्">
               <button
                 className={styles.lightboxButton}
