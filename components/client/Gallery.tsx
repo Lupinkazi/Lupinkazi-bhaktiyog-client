@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image, { type ImageLoaderProps } from "next/image";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import styles from "@/app/(client)/gallery/gallery.module.css";
 import { formatNepaliDigits } from "@/utils/format-nepali-digits";
 
@@ -22,87 +23,146 @@ const filters = ["सबै तस्बिर", ...new Set(entries.map((entry) 
 
 function galleryLoader({ src, width }: ImageLoaderProps) {
   const size = width <= 128 ? 96 : width <= 640 ? 640 : 1440;
-  return (process.env.NEXT_PUBLIC_BASE_PATH || "") + src.replace(".webp", `-${size}.webp`);
+  return encodeURI((process.env.NEXT_PUBLIC_BASE_PATH || "") + src.replace(".webp", `-${size}.webp`));
 }
 
 export default function Gallery() {
   const [filter, setFilter] = useState(filters[0]);
-  const [index, setIndex] = useState(0);
-  const rail = useRef<HTMLDivElement>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const visible = entries.filter(({ category }) => filter === filters[0] || category === filter);
-  const current = visible[index];
-
-  const [shown, setShown] = useState(entries[0].src);
-  const photos = useRef(new Map<string, HTMLImageElement>());
-
-  useEffect(() => {
-    if (shown === current.src) return;
-    const photo = photos.current.get(current.src);
-    if (!photo) return;
-    let cancelled = false;
-    photo.decode().then(() => {
-      if (!cancelled) setShown(current.src);
-    }).catch(() => {});
-    return () => { cancelled = true; };
-  }, [current.src, shown]);
+  const selected = selectedIndex === null ? undefined : visible[selectedIndex];
 
   function move(offset: number) {
-    const next = (index + offset + visible.length) % visible.length;
-    setIndex(next);
-    const list = rail.current;
-    const button = list?.children[next] as HTMLButtonElement | undefined;
-    if (list && button) {
-      const top = button.offsetTop;
-      if (top < list.scrollTop) list.scrollTop = top;
-      else if (top + button.offsetHeight > list.scrollTop + list.clientHeight)
-        list.scrollTop = top + button.offsetHeight - list.clientHeight;
-    }
+    setSelectedIndex((current) => {
+      const currentIndex = current ?? 0;
+      return (currentIndex + offset + visible.length) % visible.length;
+    });
   }
 
   return (
     <>
-      <div className={styles.filters} role="group" aria-label="तस्बिरको वर्ग">
-        {filters.map((label) => <button key={label} type="button" aria-pressed={filter === label} onClick={() => { setFilter(label); setIndex(0); if (rail.current) rail.current.scrollTop = 0; }}>{label}</button>)}
-      </div>
-      <div className={styles.viewer} onKeyDown={event => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        move(event.key === "ArrowLeft" ? -1 : 1);
-      }}>
-        <figure className={styles.preview}>
-          <div className={styles.frame}>
-            {entries.map((entry) => (
-              <Image key={entry.src} loader={galleryLoader} src={entry.src} fill
-                ref={(node) => { if (node) photos.current.set(entry.src, node); else photos.current.delete(entry.src); }}
-                alt={entry.summary} aria-hidden={entry.src !== shown}
-                style={{ objectPosition: entry.focus }}
-                sizes="(max-width: 760px) 90vw, (max-width: 1440px) 64vw, 912px"
-              />
-            ))}
-          </div>
-          <figcaption className={styles.details}>
-            <div className={styles.toolbar}>
-              <small>{current.category}</small>
-              <button type="button" aria-label="अघिल्लो तस्बिर" onClick={() => move(-1)}>←</button>
-              <button type="button" aria-label="अर्को तस्बिर" onClick={() => move(1)}>→</button>
-              <span>{formatNepaliDigits(index + 1)} / {formatNepaliDigits(visible.length)}</span>
-            </div>
-            <div aria-live="polite">
-              <h3>{current.title}</h3>
-              <p>{current.summary}</p>
-              <p>{current.description}</p>
-            </div>
-          </figcaption>
-        </figure>
-        <div className={styles.rail} ref={rail} role="group" aria-label="तस्बिर छान्नुहोस्">
-          {visible.map((entry, position) => (
-            <button key={entry.title} type="button" aria-pressed={index === position} onClick={() => setIndex(position)}>
-              <Image loader={galleryLoader} src={entry.src} alt="" width={50} height={28} />
-              <strong>{entry.title}</strong>
+      <div className={styles.filterBar}>
+        <div className={styles.filters} role="group" aria-label="तस्बिरको वर्ग">
+          {filters.map((label) => (
+            <button key={label} type="button" aria-pressed={filter === label} onClick={() => setFilter(label)}>
+              {label}
             </button>
           ))}
         </div>
+        <p className={styles.resultCount} aria-live="polite">
+          {formatNepaliDigits(visible.length)} तस्बिर
+        </p>
       </div>
+      <ul className={styles.galleryGrid} aria-label="फाउण्डेशनका गतिविधिका तस्बिरहरू">
+        {visible.map((entry, position) => (
+          <li className={styles.galleryItem} key={entry.src}>
+            <figure>
+              <button
+                className={styles.photoButton}
+                type="button"
+                aria-label={`विस्तारमा हेर्नुहोस्: ${entry.title}`}
+                onClick={() => {
+                  setSelectedIndex(position);
+                  dialog.current?.showModal();
+                }}
+              >
+                <Image
+                  loader={galleryLoader}
+                  src={entry.src}
+                  alt=""
+                  fill
+                  loading={position === 0 ? "eager" : "lazy"}
+                  fetchPriority={position === 0 ? "high" : undefined}
+                  style={{ objectPosition: entry.focus }}
+                  sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, (min-width: 1440px) 22vw, 30vw"
+                />
+              </button>
+              <figcaption className={styles.caption}>
+                <p className={styles.category}>{entry.category}</p>
+                <h3>{entry.title}</h3>
+                <p className={styles.summary}>{entry.summary}</p>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <dialog
+        ref={dialog}
+        className={styles.lightbox}
+        aria-labelledby="gallery-dialog-title"
+        onClose={() => setSelectedIndex(null)}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          move(event.key === "ArrowLeft" ? -1 : 1);
+        }}
+      >
+        {selected && selectedIndex !== null && (
+          <>
+            <div className={styles.lightboxHeader}>
+              <p className={styles.lightboxCount}>
+                {formatNepaliDigits(selectedIndex + 1)} / {formatNepaliDigits(visible.length)}
+              </p>
+              <button
+                className={styles.lightboxButton}
+                type="button"
+                aria-label="बन्द गर्नुहोस्"
+                autoFocus
+                onClick={() => dialog.current?.close()}
+              >
+                <X aria-hidden="true" />
+              </button>
+            </div>
+            <figure className={styles.lightboxFigure}>
+              <div className={styles.lightboxImage}>
+                <Image
+                  loader={galleryLoader}
+                  src={selected.src}
+                  alt=""
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 700px) 100vw, 65vw"
+                  style={{ objectFit: "contain", objectPosition: selected.focus }}
+                />
+              </div>
+              <figcaption className={styles.lightboxCaption}>
+                <div
+                  className={styles.lightboxText}
+                  role="region"
+                  aria-label="तस्बिरको विवरण"
+                  tabIndex={0}
+                >
+                  <p className={styles.category}>{selected.category}</p>
+                  <h1 id="gallery-dialog-title">{selected.title}</h1>
+                  <p>{selected.summary}</p>
+                  <p>{selected.description}</p>
+                </div>
+              </figcaption>
+            </figure>
+            <div className={styles.lightboxControls} role="group" aria-label="तस्बिरहरू बदल्नुहोस्">
+              <button
+                className={styles.lightboxButton}
+                type="button"
+                aria-label="अघिल्लो तस्बिर"
+                disabled={visible.length < 2}
+                onClick={() => move(-1)}
+              >
+                <ChevronLeft aria-hidden="true" />
+              </button>
+              <button
+                className={styles.lightboxButton}
+                type="button"
+                aria-label="अर्को तस्बिर"
+                disabled={visible.length < 2}
+                onClick={() => move(1)}
+              >
+                <ChevronRight aria-hidden="true" />
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
     </>
   );
 }

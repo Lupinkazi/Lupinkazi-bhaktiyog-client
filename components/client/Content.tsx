@@ -30,8 +30,31 @@ export function PageHero({ title, lead }: { title: string; lead: string }) {
   return <section className="page-hero"><div className="site-container"><h1>{title}</h1><p>{lead}</p></div></section>;
 }
 
-export function ContactCallout({ arrow = false }: { arrow?: boolean }) {
-  return <section className="contact-callout"><div className="site-container callout-inner"><div><h2>सेवा र संकल्पको यात्रामा जोडिनुहोस्</h2><p>फाउण्डेशनका अभियान र सम्पर्क कार्यालयबारे थप जानकारी लिनुहोस्।</p></div><Link href="/contact-us#inquiry" className="site-button site-button-light">सम्पर्क गर्नुहोस्{arrow && <span aria-hidden="true"> →</span>}</Link></div></section>;
+export function ContactCallout({
+  arrow = false,
+  heading = "सेवा र संकल्पको यात्रामा जोडिनुहोस्",
+  description = "फाउण्डेशनका अभियान र सम्पर्क कार्यालयबारे थप जानकारी लिनुहोस्।",
+  buttonLabel = "सम्पर्क गर्नुहोस्",
+}: {
+  arrow?: boolean;
+  heading?: string;
+  description?: string;
+  buttonLabel?: string;
+}) {
+  return (
+    <section className="contact-callout">
+      <div className="site-container callout-inner">
+        <div>
+          <h2>{heading}</h2>
+          <p>{description}</p>
+        </div>
+        <Link href="/contact-us#inquiry" className="site-button site-button-light">
+          {buttonLabel}
+          {arrow && <span aria-hidden="true"> →</span>}
+        </Link>
+      </div>
+    </section>
+  );
 }
 
 export function SectionHeading({ title, children }: { title: string; children?: React.ReactNode }) {
