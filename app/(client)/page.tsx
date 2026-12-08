@@ -53,7 +53,7 @@ export default function HomePage() {
         <div className="home-gallery-card">
           <h3>हाम्रो यात्रा तस्बिरमा</h3>
           <p>स्वीकृत तस्बिरहरू उपलब्ध भएपछि ग्यालरीमा प्रस्तुत गरिनेछ।</p>
-          <Link href="/gallery" className="text-link">ग्यालरी हेर्नुहोस्</Link>
+          <Link href="/gallery#photos" className="text-link">ग्यालरी हेर्नुहोस्</Link>
         </div>
       </div>
     </section>
