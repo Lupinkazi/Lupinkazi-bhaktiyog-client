@@ -7,6 +7,10 @@ const whatsappNumbers = ["+9779844804563", "+918445114751"];
 
 const topics = ["सामान्य जानकारी", "कार्यक्रम र अभियान", "सहभागिता तथा सहयोग", "प्रकाशन"];
 
+function clearCustomValidity(event: FormEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
+  event.currentTarget.setCustomValidity("");
+}
+
 function validateInquiry(form: HTMLFormElement) {
   for (const field of form.elements) {
     if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement)) continue;
@@ -57,21 +61,21 @@ export default function InquiryForm() {
     <form method="dialog" noValidate id="inquiry" className={styles.inquiry} onSubmit={openDraft} aria-labelledby="inquiry-heading">
       <h2 id="inquiry-heading">आफ्नो जिज्ञासा पठाउनुहोस्</h2>
       <div className={styles.grid}>
-        <label>तपाईंको नाम<input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={100} /></label>
+        <label>तपाईंको नाम<input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={100} onInput={clearCustomValidity} /></label>
         <label>तपाईंको Gmail ठेगाना (अनिवार्य)
-          <input type="email" name="contactEmail" autoComplete="email" maxLength={254} required pattern=".+@[gG][mM][aA][iI][lL]\.[cC][oO][mM]" title="उदाहरण: name@gmail.com" placeholder="name@gmail.com" />
+          <input type="email" name="contactEmail" autoComplete="email" maxLength={254} required pattern=".+@[gG][mM][aA][iI][lL]\.[cC][oO][mM]" title="उदाहरण: name@gmail.com" placeholder="name@gmail.com" onInput={clearCustomValidity} />
         </label>
         <label>फोन नम्बर (वैकल्पिक)
-          <input type="tel" name="contactPhone" autoComplete="tel" maxLength={32} pattern={String.raw`(?=(?:[^0-9०-९]*[0-9०-९]){7,15}[^0-9०-९]*$)\+?[0-9०-९\(\) .\-]+`} title="७ देखि १५ अंकको फोन नम्बर लेख्नुहोस्।" />
+          <input type="tel" name="contactPhone" autoComplete="tel" maxLength={32} pattern={String.raw`(?=(?:[^0-9०-९]*[0-9०-९]){7,15}[^0-9०-९]*$)\+?[0-9०-९\(\) .\-]+`} title="७ देखि १५ अंकको फोन नम्बर लेख्नुहोस्।" onInput={clearCustomValidity} />
         </label>
         <label>जिज्ञासाको विषय
-          <select name="topic">
+          <select name="topic" onChange={clearCustomValidity}>
             {topics.map(topic => <option key={topic}>{topic}</option>)}
           </select>
         </label>
       </div>
       <label>तपाईंको सन्देश
-        <textarea name="message" rows={5} required maxLength={1500} />
+        <textarea name="message" rows={5} required maxLength={1500} onInput={clearCustomValidity} />
       </label>
       <p>माध्यम छान्नुहोस्। सन्देश जाँचेर त्यहीँबाट पठाउनुहोस्।</p>
       <div className={styles.channels}>

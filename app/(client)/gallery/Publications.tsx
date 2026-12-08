@@ -11,21 +11,23 @@ const works = [
 
 export default function Publications() {
   return (
-    <ul className={styles.publications}>
+    <ul className={styles.publications} aria-label="हाम्रा प्रकाशित कृतिहरू">
       {works.map(work => (
-        <li key={work.cover} className={styles.publication}>
-          <Image
-            src={work.cover}
-            alt=""
-            width={2752}
-            height={1536}
-            sizes="(max-width: 540px) 90vw, (max-width: 1440px) 45vw, 648px"
-          />
-          <div className={styles.caption}>
-            <small>{work.category}</small>
-            <h3>{work.title}</h3>
+        <li key={work.cover}>
+          <article className={styles.publication}>
+            <Image
+              src={work.cover}
+              alt={`${work.title} को आवरण`}
+              width={2752}
+              height={1536}
+              sizes="(max-width: 640px) 90vw, (max-width: 1440px) 45vw, 648px"
+            />
+            <header>
+              <h3>{work.title}</h3>
+              <small>{work.category}</small>
+            </header>
             {work.description && <p>{work.description}</p>}
-          </div>
+          </article>
         </li>
       ))}
     </ul>

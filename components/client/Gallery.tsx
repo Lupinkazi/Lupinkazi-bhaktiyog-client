@@ -3,10 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image, { type ImageLoaderProps } from "next/image";
 import styles from "@/app/(client)/gallery/gallery.module.css";
-
-function nepaliDigits(value: number) {
-  return String(value).replace(/\d/g, digit => "०१२३४५६७८९"[Number(digit)]);
-}
+import { formatNepaliDigits } from "@/utils/format-nepali-digits";
 
 const entries = [
   ["आशीर्वाद प्रदान", "कालिका मन्दिरमा श्री राजेश हमाललाई आशीर्वाद।", "नेपाली सुपर स्टार श्री राजेश हमाललाई आशिर्वाद दिँदै पुज्य सञ्जेल जी महाराज कालिका मन्दिर शितलनगर, रुपन्देही", "आशीर्वाद तथा आराधना"],
@@ -88,7 +85,7 @@ export default function Gallery() {
               <small>{current.category}</small>
               <button type="button" aria-label="अघिल्लो तस्बिर" onClick={() => move(-1)}>←</button>
               <button type="button" aria-label="अर्को तस्बिर" onClick={() => move(1)}>→</button>
-              <span>{nepaliDigits(index + 1)} / {nepaliDigits(visible.length)}</span>
+              <span>{formatNepaliDigits(index + 1)} / {formatNepaliDigits(visible.length)}</span>
             </div>
             <div aria-live="polite">
               <h3>{current.title}</h3>
