@@ -6,27 +6,16 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import styles from "@/app/(client)/gallery/gallery.module.css";
 import { formatNepaliDigits } from "@/utils/format-nepali-digits";
 
-const entries = [
-  ["आशीर्वाद प्रदान", "कालिका मन्दिरमा श्री राजेश हमाललाई आशीर्वाद।", "नेपाली सुपर स्टार श्री राजेश हमाललाई आशिर्वाद दिँदै पुज्य सञ्जेल जी महाराज कालिका मन्दिर शितलनगर, रुपन्देही", "आशीर्वाद तथा आराधना"],
-  ["साधुसन्त भेटघाट", "बिहारको सिवानमा साधुसन्तहरूसँग भेटघाट।", "भारतका विशिष्ट साधु सन्तहरुको बीचमा सञ्जेलजी महाराज,सिवान बिहार", "भेटघाट"],
-  ["महायज्ञ समुद्घाटन", "उपराष्ट्रपतिको उपस्थितिमा महायज्ञको समुद्घाटन।", "महायज्ञको समुद्घाटन कार्यक्रममा महामहिम उप-राष्ट्रपति नन्द किशोर पुन, डा. स्वामी निर्विशेषानन्द एवं पुज्य सञ्जेल जी महाराज", "धार्मिक कार्यक्रम"],
-  ["धार्मिक महोत्सव", "पर्वतको हुवासमा पैयौं खोला धार्मिक महोत्सव।", "दार्शनिक प्रवक्ता श्री चैतन्य कृष्ण जी महाराज, पुज्य सञ्जेल जी महाराज, नेपाल सरकार शिक्षामन्त्री श्री चित्रलेखा यादव एवं सभासद कमलादेवी, पैयौं खोला धार्मिक महोत्सव, हुवास पर्वत", "धार्मिक कार्यक्रम"],
-  ["विशिष्ट व्यक्तित्वसँग भेटघाट", "श्री राजनाथ सिंहको निवासमा सञ्जेल जी महाराज।", "भारत सरकारका माननीय गृहमन्त्री श्री राजनाथ सिंहको गृह निवासमा पुज्य सञ्जेल जी महाराज", "भेटघाट"],
-  ["शिव आराधना", "महाराजको जन्मदिवसमा डा. हर्षवर्धन गोयल सपरिवार शिव आराधना गर्दै।", "पुज्य सञ्जेल जी महाराजको जन्म दिवसको शुभ अवसरमा शिव आराधना गर्दै भारत सरकारका माननीय स्वास्थ्य मन्त्री डा. हर्षवर्धन गोयल स-परिवार", "आशीर्वाद तथा आराधना"],
-].map(([title, summary, description, category], index) => ({
-  title, summary, description, category,
-  focus: ["50% 44%", "50% 46%", "50% 52%", "50% 48%", "50% 32%", "50% 48%"][index],
-  src: `/bhaktiyog gallery/${index + 1}-gallery.webp`,
-}));
 
-const filters = ["सबै तस्बिर", ...new Set(entries.map((entry) => entry.category))];
 
 function galleryLoader({ src, width }: ImageLoaderProps) {
+  if (!/^\/bhaktiyog gallery\/[1-6]-gallery\.webp$/.test(src)) return encodeURI(src);
   const size = width <= 128 ? 96 : width <= 640 ? 640 : 1440;
   return encodeURI((process.env.NEXT_PUBLIC_BASE_PATH || "") + src.replace(".webp", `-${size}.webp`));
 }
 
-export default function Gallery() {
+export default function Gallery({entries}: {entries: Record<string,string>[]}) {
+  const filters = ["सबै तस्बिर", ...new Set(entries.map((entry) => entry.category))];
   const [filter, setFilter] = useState(filters[0]);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -63,7 +52,7 @@ export default function Gallery() {
       </div>
       <ul className={styles.galleryGrid} aria-label="फाउण्डेशनका गतिविधिका तस्बिरहरू">
         {visible.map((entry, position) => (
-          <li className={styles.galleryItem} key={entry.src}>
+          <li className={styles.galleryItem} key={entry.id}>
             <figure>
               <button
                 className={styles.photoButton}

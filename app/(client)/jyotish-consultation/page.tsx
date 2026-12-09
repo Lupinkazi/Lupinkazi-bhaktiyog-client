@@ -1,3 +1,4 @@
+import { listContent } from "@/lib/server/content";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,50 +14,11 @@ import {
 import { ContactCallout, PageHero } from "@/components/client/Content";
 import styles from "./jyotish-consultation.module.css";
 
-const consultationTopics = [
-  {
-    title: "विवाह तथा प्रेममा रुकावट",
-    description: "विवाह र प्रेम सम्बन्धका जिज्ञासामा परामर्श मार्गदर्शन।",
-    Icon: Heart,
-  },
-  {
-    title: "सन्तानमा विलम्ब",
-    description: "सन्तानसम्बन्धी चिन्ता र पारिवारिक जिज्ञासामा आध्यात्मिक परामर्श।",
-    Icon: Clock3,
-  },
-  {
-    title: "विदेश यात्रामा विघ्न बाधा",
-    description: "विदेश यात्रा तथा अवसरसम्बन्धी ज्योतिषीय जिज्ञासा।",
-    Icon: Plane,
-  },
-  {
-    title: "गृह क्लेश (घर झगडा)",
-    description: "पारिवारिक असमझदारी र गृहशान्तिसम्बन्धी आध्यात्मिक मार्गदर्शन।",
-    Icon: House,
-  },
-  {
-    title: "व्यापार व्यवसायमा अड्चन",
-    description: "व्यवसायसम्बन्धी निर्णय र जिज्ञासामा परम्परागत परामर्श।",
-    Icon: ChartNoAxesCombined,
-  },
-  {
-    title: "अदालती मुद्दा मामिला",
-    description: "कानुनी विषयमा मनोबल र आध्यात्मिक दृष्टिकोणसम्बन्धी परामर्श।",
-    Icon: Scale,
-  },
-  {
-    title: "पितृ दोष तथा प्रेत बाधा",
-    description: "परम्परागत धार्मिक मान्यता र आध्यात्मिक जिज्ञासामा मार्गदर्शन।",
-    Icon: Flame,
-  },
-  {
-    title: "वास्तु दोष तथा अन्य विषय",
-    description: "वास्तु, निवास र अन्य ज्योतिषीय विषयमा परामर्श।",
-    Icon: CircleSlash2,
-  },
-];
 
-export default function JyotishConsultationPage() {
+
+export default async function JyotishConsultationPage() {
+  const icons: Record<string,typeof Heart> = { Heart, Clock3, Plane, House, ChartNoAxesCombined, Scale, Flame, CircleSlash2 };
+  const consultationTopics = (await listContent("jyotish-consultation")).map(row => ({title: row.title, description: row.description, Icon: icons[row.icon] ?? Flame, id:row.id}));
   return (
     <main id="main-content" className={styles.page}>
       <PageHero
@@ -100,8 +62,8 @@ export default function JyotishConsultationPage() {
             </p>
           </header>
           <ul className={styles.topicGrid}>
-            {consultationTopics.map(({ title, description, Icon }) => (
-              <li className={styles.topicCard} key={title}>
+            {consultationTopics.map(({ title, description, Icon, id }) => (
+              <li className={styles.topicCard} key={id}>
                 <span className={styles.topicIcon}>
                   <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
                 </span>

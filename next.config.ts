@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const pagesBuild = process.env.GITHUB_PAGES === "true";
 const nextConfig: NextConfig = {
+  experimental: { serverActions: { bodySizeLimit: '6mb' } },
   ...(pagesBuild && {
     output: "export",
     trailingSlash: true,

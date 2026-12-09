@@ -1,19 +1,15 @@
+import { listContent } from "@/lib/server/content";
 import Image from "next/image";
 import styles from "./gallery.module.css";
 
-const works = [
-  { cover: "/kriti/1st.webp", title: "भक्ति सरिता", category: "भक्ति मार्ग" },
-  { cover: "/kriti/2nd.webp", title: "भक्ति सुधा", category: "भक्ति मार्ग" },
-  { cover: "/kriti/3rd.webp", title: "संस्कार विज्ञान", category: "संस्कार" },
-  { cover: "/kriti/4th.webp", title: "मालिका भक्ति दर्शन", category: "दर्शन" },
-  { cover: "/kriti/5th.webp", title: "श्री गणेश चालिसा", category: "विशेष कृति", description: "विघ्नहर्ता गणेश भगवानप्रति समर्पित स्तुति।" },
-];
 
-export default function Publications() {
+
+export default async function Publications() {
+  const works = await listContent("publications");
   return (
     <ul className={styles.publications} aria-label="हाम्रा प्रकाशित कृतिहरू">
       {works.map(work => (
-        <li key={work.cover}>
+        <li key={work.id}>
           <article className={styles.publication}>
             <Image
               src={work.cover}

@@ -42,3 +42,4 @@ next-env.d.ts
 
 # Local pre-conversion photo masters
 /image-originals/
+/.admin-content/
