@@ -6,8 +6,6 @@ import { revalidatePath } from "next/cache";
 import { sessionName, validSession } from "@/lib/server/admin-session";
 import { fields, listContent, persist, type Section } from "@/lib/server/content";
 import { saveCover, saveGalleryImage, saveThumbnail } from "@/lib/server/publication-cover";
-import { stat } from "node:fs/promises";
-import path from "node:path";
 
 export async function save(section:Section,id:string,form:FormData) {
   if (!validSession((await cookies()).get(sessionName)?.value)) redirect("/login");
@@ -29,29 +27,25 @@ export async function save(section:Section,id:string,form:FormData) {
       if (typeof raw !== "string" || raw.length > 2000) redirect(back+"&result=invalid");
       const value = raw.trim();
       if (!value && !(key==="description" && section==="publications")) redirect(back+"&result=invalid");
-      if (["cover","src","thumbnail"].includes(key)) {
-        if (!/^\/(?!\/)[\p{L}\p{N} _./-]+\.(?:avif|webp|jpe?g|png)$/iu.test(value) || value.includes("..")) redirect(back+"&result=image");
-        if (!(await stat(path.join(process.cwd(),"public",value)).catch(()=>null))?.isFile()) redirect(back+"&result=image");
-      }
       if (key==="videoUrl" && !/^https:\/\/(?:www\.)?(?:facebook\.com|youtube\.com|youtu\.be|instagram\.com|twitter\.com|x\.com|tiktok\.com|vimeo\.com)\/[^\s]+$/i.test(value)) redirect(back+"&result=video");
       if (key==="status" && !["live","past"].includes(value)) redirect(back+"&result=invalid");
       values[key]=value;
     }
     if (section === "publications") {
       const file = form.get("coverFile");
-      const cover = file instanceof File && (file.size || file.name) ? await saveCover(file) : existing?.cover;
+      const cover = file instanceof File && file.size > 0 ? await saveCover(file) : existing?.cover;
       if (!cover) redirect(back+"&result=cover");
       values.cover = cover;
     }
     if (section === "gallery") {
       const file = form.get("srcFile");
-      const src = file instanceof File && (file.size || file.name) ? await saveGalleryImage(file) : existing?.src;
+      const src = file instanceof File && file.size > 0 ? await saveGalleryImage(file) : existing?.src;
       if (!src) redirect(back+"&result=cover");
       values.src = src;
     }
     if (section === "programs") {
       const file = form.get("thumbnailFile");
-      const thumbnail = file instanceof File && (file.size || file.name) ? await saveThumbnail(file) : existing?.thumbnail;
+      const thumbnail = file instanceof File && file.size > 0 ? await saveThumbnail(file) : existing?.thumbnail;
       if (!thumbnail) redirect(back+"&result=cover");
       values.thumbnail = thumbnail;
     }
