@@ -2,7 +2,7 @@
 
 name = "bhaktiyog-foundation-worker"
 main = ".open-next/worker.js"
-compatibility_date = "2024-12-09"
+compatibility_date = "2026-12-09"
 compatibility_flags = ["nodejs_compat"]
 upload_source_maps = true
 workers_dev = true
