@@ -1,0 +1,236 @@
+═══════════════════════════════════════════════════════════════════
+   CLOUDFLARE DEPLOYMENT CHECKLIST FOR bhaktiyogfoundationnepal.org
+═══════════════════════════════════════════════════════════════════
+
+🎯 GOAL: Deploy to https://bhaktiyogfoundationnepal.org
+
+✅ COMPLETED (Already Done):
+   ✓ Images converted to WebP format
+   ✓ Code pushed to GitHub (main branch)
+   ✓ Cloudflare project created: bhaktiyog-foundation
+   ✓ All 5 environment secrets configured
+   ✓ Documentation written
+
+📋 YOUR TASKS (Follow in order):
+
+═══════════════════════════════════════════════════════════════════
+STEP 1: CONNECT TO GITHUB (5 minutes)
+═══════════════════════════════════════════════════════════════════
+
+1. Go to: https://dash.cloudflare.com
+2. Login: seatechp@gmail.com
+3. Navigate to: Workers & Pages → bhaktiyog-foundation
+4. Click: Settings tab
+5. Scroll to: Build & deployments section
+6. Click: Connect to Git
+7. Select: GitHub
+8. Choose repository: Lupinkazi/Lupinkazi-bhaktiyog-client
+9. Click: Continue
+
+Build Configuration (copy these):
+   Production branch: main
+   Framework preset: Next.js (SSR)
+   Build command: npm run build
+   Build output: .next
+   Root directory: / (default)
+
+10. Click: Save and Deploy
+
+═══════════════════════════════════════════════════════════════════
+STEP 2: WAIT FOR DEPLOYMENT (3-5 minutes)
+═══════════════════════════════════════════════════════════════════
+
+Watch the deployment progress in dashboard.
+You'll see:
+   • Initializing build environment
+   • Cloning repository
+   • Installing dependencies
+   • Building application
+   • Deploying
+   • Success!
+
+═══════════════════════════════════════════════════════════════════
+STEP 3: TEST CLOUDFLARE SUBDOMAIN (2 minutes)
+═══════════════════════════════════════════════════════════════════
+
+Visit: https://bhaktiyog-foundation.pages.dev
+
+Test these:
+   [ ] Home page loads
+   [ ] About Us page works
+   [ ] Mission page works
+   [ ] Programs page works
+   [ ] Gallery page works
+   [ ] Contact page works
+   [ ] Go to /login
+   [ ] Login with: bhaktiyogf@gmail.com + your password
+   [ ] Admin dashboard loads
+   [ ] Test adding/editing content
+   [ ] Logout works
+
+If ANY test fails, check:
+   - Build logs in Cloudflare
+   - Environment variables in Settings → Environment variables
+   - Browser console for errors
+
+═══════════════════════════════════════════════════════════════════
+STEP 4: ADD CUSTOM DOMAIN (2 minutes)
+═══════════════════════════════════════════════════════════════════
+
+In Cloudflare dashboard:
+1. Click: Custom domains tab
+2. Click: Set up a custom domain
+3. Enter: bhaktiyogfoundationnepal.org
+4. Click: Continue
+
+Cloudflare will show DNS instructions.
+
+═══════════════════════════════════════════════════════════════════
+STEP 5: CONFIGURE DNS (5-10 minutes)
+═══════════════════════════════════════════════════════════════════
+
+Go to your domain registrar (where bhaktiyogfoundationnepal.org is registered)
+
+Add these DNS records:
+
+For ROOT domain (bhaktiyogfoundationnepal.org):
+   Type: CNAME (or A if CNAME not supported)
+   Name: @ (or leave blank)
+   Value: bhaktiyog-foundation.pages.dev
+   TTL: 3600 (or Auto)
+
+For WWW subdomain (www.bhaktiyogfoundationnepal.org):
+   Type: CNAME
+   Name: www
+   Value: bhaktiyog-foundation.pages.dev
+   TTL: 3600 (or Auto)
+
+Save the records.
+
+═══════════════════════════════════════════════════════════════════
+STEP 6: WAIT FOR DNS PROPAGATION (10-30 minutes)
+═══════════════════════════════════════════════════════════════════
+
+Check DNS propagation:
+   • Use: https://dnschecker.org
+   • Enter: bhaktiyogfoundationnepal.org
+   • Wait until most locations show correct IP/CNAME
+
+Or use command line:
+   nslookup bhaktiyogfoundationnepal.org
+   nslookup www.bhaktiyogfoundationnepal.org
+
+Cloudflare will also automatically issue SSL certificate (~5-10 mins)
+
+═══════════════════════════════════════════════════════════════════
+STEP 7: TEST CUSTOM DOMAIN (2 minutes)
+═══════════════════════════════════════════════════════════════════
+
+Visit: https://bhaktiyogfoundationnepal.org
+
+Test same checklist as Step 3:
+   [ ] All public pages work
+   [ ] Admin login works
+   [ ] CRUD operations work
+   [ ] Logout works
+   [ ] HTTPS padlock shows (SSL working)
+
+Also test:
+   [ ] https://www.bhaktiyogfoundationnepal.org (www version)
+
+═══════════════════════════════════════════════════════════════════
+STEP 8: VERIFY AUTOMATIC DEPLOYMENTS (Optional)
+═══════════════════════════════════════════════════════════════════
+
+To test continuous deployment:
+1. Make a small change locally (e.g., edit a text file)
+2. Commit: git add . && git commit -m "test deployment"
+3. Push: git push origin main
+4. Watch Cloudflare dashboard for automatic rebuild (~3-5 mins)
+5. Verify change appears on live site
+
+═══════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+Build Fails:
+   → Check Cloudflare build logs
+   → Verify environment variables are set
+   → Check GitHub repository has latest code
+
+Admin Login Doesn't Work:
+   → Verify all 5 environment variables in production environment
+   → Check for typos in ADMIN_EMAIL or ADMIN_HASH
+   → Clear browser cookies and try again
+
+Custom Domain Not Working:
+   → Verify DNS records are correct at registrar
+   → Wait longer (can take 30+ minutes for DNS)
+   → Check https://dnschecker.org
+   → Ensure SSL certificate issued (check Cloudflare dashboard)
+
+Images Not Loading:
+   → Check browser console for 404 errors
+   → Verify image paths in code
+   → Clear browser cache
+
+═══════════════════════════════════════════════════════════════════
+ENVIRONMENT VARIABLES (Already Configured)
+═══════════════════════════════════════════════════════════════════
+
+These are already set in Cloudflare (verify in Settings → Environment variables):
+
+ADMIN_EMAIL = bhaktiyogf@gmail.com
+ADMIN_SALT = c35740620fe0eb3aa73594dfbbff4fae
+ADMIN_HASH = fdc9d8a3d2df508ab6ca54f27fb386ec6a6441cab8646698e63a6362f93a4c83391d7fb1d5fab3a49a157efb775ab2aafd252f367dcf0583e895ab0345d03258
+ADMIN_SESSION_KEY = b18a1bace894a94f58d77ca029fa8e2deb05f61ffd237f90f789c3a3fda62af1
+NODE_ENV = production
+
+All should be marked "Encrypted" except NODE_ENV.
+
+═══════════════════════════════════════════════════════════════════
+RESOURCES
+═══════════════════════════════════════════════════════════════════
+
+Cloudflare Dashboard:
+https://dash.cloudflare.com/7e201c91780ce3f086fc7571a7d812c5/pages
+
+GitHub Repository:
+https://github.com/Lupinkazi/Lupinkazi-bhaktiyog-client
+
+Documentation Files:
+   • DEPLOYMENT_STATUS.md (overview)
+   • CLOUDFLARE_GITHUB_DEPLOY.md (detailed steps)
+   • QUICK_START_CLOUDFLARE.md (quick reference)
+
+DNS Checker:
+https://dnschecker.org
+
+═══════════════════════════════════════════════════════════════════
+FINAL CHECKLIST
+═══════════════════════════════════════════════════════════════════
+
+Before considering deployment complete:
+
+   [ ] GitHub connected to Cloudflare project
+   [ ] First deployment succeeded
+   [ ] .pages.dev URL works
+   [ ] Admin login works on .pages.dev
+   [ ] Custom domain added
+   [ ] DNS records configured
+   [ ] DNS propagation complete
+   [ ] SSL certificate issued
+   [ ] bhaktiyogfoundationnepal.org loads
+   [ ] Admin login works on custom domain
+   [ ] All features verified on custom domain
+
+═══════════════════════════════════════════════════════════════════
+SUCCESS! 🎉
+═══════════════════════════════════════════════════════════════════
+
+When all checkboxes above are checked, your website is live!
+
+   Live URL: https://bhaktiyogfoundationnepal.org
+   Admin: https://bhaktiyogfoundationnepal.org/login
+
+═══════════════════════════════════════════════════════════════════
