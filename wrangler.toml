@@ -1,16 +1,19 @@
 #:schema node_modules/wrangler/config-schema.json
-name = "bhaktiyog-foundation"
+
+name = "bhaktiyog-foundation-worker"
+main = ".open-next/worker.js"
 compatibility_date = "2024-12-09"
-pages_build_output_dir = ".next"
+compatibility_flags = ["nodejs_compat"]
+upload_source_maps = true
+workers_dev = true
 
-# IMPORTANT: Cloudflare Pages projects should NOT have a custom deploy command
-# The build output directory (.next) is automatically deployed after build completes
-# Remove any "Deploy command" from Cloudflare dashboard build settings
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
 
-# Production deployment will be accessible at:
-# https://bhaktiyog-foundation.pages.dev
-# Custom domain: bhaktiyogfoundationnepal.org (after DNS setup)
+[observability]
+enabled = true
 
-# Note: Environment variables (secrets) should be set via:
-# npx wrangler pages secret put VARIABLE_NAME --project-name=bhaktiyog-foundation
-# or via Cloudflare dashboard: Settings → Environment variables
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "bhaktiyog-foundation-worker"
