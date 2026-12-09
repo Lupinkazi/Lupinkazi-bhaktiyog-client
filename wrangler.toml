@@ -20,8 +20,8 @@ service = "lupinkazi-bhaktiyog-client"
 
 [[kv_namespaces]]
 binding = "ADMIN_CONTENT"
-id = "placeholder"
-preview_id = "placeholder"
+id = "8d2335298be840abbf062a7e1651018f"
+preview_id = "da9f01ceaf874511ae2b6f66a698d2e3"
 
 [[r2_buckets]]
 binding = "ADMIN_IMAGES"
