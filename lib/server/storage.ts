@@ -53,8 +53,17 @@ class KVStorage {
   }
 
   async list(prefix: string): Promise<string[]> {
-    const result = await this.kv.list({ prefix });
-    return result.keys.map((k) => k.name);
+    const keys: string[] = [];
+    let cursor: string | undefined;
+    
+    // Handle KV pagination - iterate until all keys are retrieved
+    do {
+      const result = await this.kv.list({ prefix, cursor });
+      keys.push(...result.keys.map((k) => k.name));
+      cursor = result.list_complete ? undefined : result.cursor;
+    } while (cursor);
+    
+    return keys;
   }
 }
 

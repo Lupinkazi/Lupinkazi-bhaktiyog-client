@@ -2,7 +2,13 @@ import type { NextConfig } from "next";
 
 const pagesBuild = process.env.GITHUB_PAGES === "true";
 const nextConfig: NextConfig = {
-  experimental: { serverActions: { bodySizeLimit: '6mb' } },
+  experimental: { 
+    serverActions: { bodySizeLimit: '6mb' },
+  },
+  // Exclude Sharp from server bundle tracing for Cloudflare Workers
+  outputFileTracingExcludes: {
+    '*': ['node_modules/sharp/**/*'],
+  },
   ...(pagesBuild && {
     output: "export",
     trailingSlash: true,

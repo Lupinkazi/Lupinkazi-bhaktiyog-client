@@ -2,7 +2,14 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export async function GET(_: Request, { params }: { params: Promise<{name: string}> }) {
   const { name } = await params;
-  if (!/^[a-f0-9]{64}\.webp$/.test(name)) return new Response(null, {status: 404});
+  
+  // Support multiple image formats
+  if (!/^[a-f0-9]{64}\.(webp|png|jpg)$/.test(name)) {
+    return new Response(null, {status: 404});
+  }
+  
+  const extension = name.split('.').pop() as string;
+  const contentType = extension === "jpg" ? "image/jpeg" : `image/${extension}`;
   
   // Try R2 first (Cloudflare)
   try {
@@ -12,7 +19,7 @@ export async function GET(_: Request, { params }: { params: Promise<{name: strin
       if (object) {
         return new Response(object.body, {
           headers: {
-            "Content-Type": "image/webp",
+            "Content-Type": contentType,
             "Cache-Control": "public, max-age=31536000, immutable",
             "X-Content-Type-Options": "nosniff"
           }
@@ -23,21 +30,28 @@ export async function GET(_: Request, { params }: { params: Promise<{name: strin
     console.error("R2 fetch failed:", error);
   }
   
-  // Fallback to local filesystem (development)
-  try {
-    const { readFile } = await import("node:fs/promises");
-    const path = await import("node:path");
-    const galleryDirectory = path.default.join(process.env.ADMIN_CONTENT_DIR || path.default.join(process.cwd(), ".admin-content"), "gallery");
-    const image = await readFile(path.default.join(galleryDirectory, name));
-    return new Response(new Uint8Array(image), {
-      headers: {
-        "Content-Type": "image/webp",
-        "Cache-Control": "public, max-age=31536000, immutable",
-        "X-Content-Type-Options": "nosniff"
+  // Fallback to local filesystem (development only)
+  if (process.env.NODE_ENV !== "production") {
+    try {
+      const { readFile } = await import("node:fs/promises");
+      const path = await import("node:path");
+      const baseDir = process.env.ADMIN_CONTENT_DIR || ".admin-content";
+      const galleryDirectory = path.default.join(process.cwd(), baseDir, "gallery");
+      const image = await readFile(path.default.join(galleryDirectory, name));
+      return new Response(new Uint8Array(image), {
+        headers: {
+          "Content-Type": contentType,
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "X-Content-Type-Options": "nosniff"
+        }
+      });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        return new Response(null, {status: 404});
       }
-    });
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return new Response(null, {status: 404});
-    throw error;
+      throw error;
+    }
   }
+  
+  return new Response(null, {status: 404});
 }
