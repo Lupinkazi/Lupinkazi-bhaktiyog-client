@@ -25,6 +25,11 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      # Pages hosts public content only; authentication and editing need a server.
+      - name: Exclude server-only admin routes from static export
+        run: |
+          mv app/admin "$RUNNER_TEMP/admin-dashboard"
+          mv app/api/admin "$RUNNER_TEMP/admin-api"
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'

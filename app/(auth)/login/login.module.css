@@ -1,0 +1,24 @@
+.page { min-height: 100svh; display: grid; place-items: center; padding: clamp(16px,5vw,72px); background: #f3e8d5; color: #3d271c; font-family: var(--font-nepali-sans), sans-serif; }
+.card { width: min(100%, 960px); display: grid; grid-template-columns: .9fr 1fr; background: #fdf9f2; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 70px #5420191c; }
+.photo { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 0; background: radial-gradient(ellipse at center, #fff9ef, #f3e8d5); }
+.artwork { width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 8px; filter: drop-shadow(0 4px 5px #54201924); }
+.brand { width: 100%; display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: #542019; color: #fff9ef; font: 600 1.35rem/1.5 var(--font-nepali-serif),serif; }
+.content { align-self: center; padding: clamp(24px,5vw,64px); }
+.back { color: #783022; text-underline-offset: 4px; }
+.back:hover { text-decoration: underline; }
+.content h1 { margin: 32px 0 6px; font: 700 clamp(2rem,4vw,3rem)/1.4 var(--font-nepali-serif),serif; }
+.content p { color: #6c574a; }
+.form { display: grid; margin-top: 24px; }
+.form label { font-weight: 600; margin: 12px 0 6px; }
+.form input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #92785f; border-radius: 8px; background: white; }
+.password { position: relative; }
+.password input { padding-right: 50px; }
+.password button { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 46px; display: grid; place-items: center; color: #783022; }
+.submit { margin-top: 24px; padding: 14px; border-radius: 8px; color: white; background: #a43a08; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 600; }
+.submit:hover { background: #873006; }
+.submit:disabled { opacity: .75; cursor: wait; }
+.page :focus-visible { outline: 3px solid #783022; outline-offset: 3px; }
+.error { margin-top: 12px; color: #a62622; }
+@media (prefers-reduced-motion: no-preference) { .submit { transition: background-color .18s ease; } }
+@media (max-width: 700px) { .card { grid-template-columns: 1fr; } .photo { grid-template-rows: clamp(220px, 58vw, 320px) auto; } .brand { padding: 10px 20px; } .brand img { width: 44px; } .content h1 { margin-top: 18px; } }
+@media (max-width:700px){.page{padding:12px;grid-template-columns:minmax(0,1fr)}.photo{grid-template-rows:clamp(76px,19svh,140px) auto}.content{padding:20px;min-width:0}.brand{font-size:1.05rem}.form{margin-top:12px}.form input{font-size:16px}}

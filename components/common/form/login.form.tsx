@@ -1,86 +1,34 @@
 "use client";
-import Input from "../ui/input";
-import Button from "../ui/button";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { loginSchema } from "@/schema/auth.schema";
-import { TLogin } from "@/types/auth.types";
-import { login } from "@/api/auth.api";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
-import { all_admins } from "@/types/global.types";
+import { useState, type FormEvent } from "react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import styles from "@/app/(auth)/login/login.module.css";
 
-const LoginForm = () => {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<TLogin>({
-    defaultValues: {
-      email: "",
-      password: "",
-    },
-    resolver: yupResolver(loginSchema),
-  });
-
-  // react query mutation
-  const { isPending, mutate } = useMutation({
-    mutationFn: login,
-    onSuccess: (response) => {
-      toast.success(response.message ?? "Login Success");
-      queryClient.invalidateQueries({
-        queryKey: ["auth-profile"],
-      });
-      if (all_admins.includes(response.data.user.role)) {
-        router.replace("/admin");
-      } else {
-        router.replace("/");
-      }
-    },
-    onError: (error) => {
-      toast.error(error.message ?? "Login failed");
-    },
-  });
-
-  const onSubmit = async (data: TLogin) => {
-    mutate(data);
-  };
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-      {/* email */}
-      <Input
-        id={"email"}
-        label={"Email"}
-        name={"email"}
-        placeholder={"johndoe@gmail.com"}
-        type={"text"}
-        register={register}
-        error={errors?.email?.message}
-      />
-
-      {/* password */}
-      <Input
-        id={"password"}
-        label={"Password"}
-        name={"password"}
-        placeholder={"enter your password"}
-        type={"password"}
-        register={register}
-        error={errors?.password?.message}
-      />
-      
-
-      {/* login button */}
-      <div className="mt-3">
-        <Button label={"Login"} type={"submit"} />
-      </div>
-    </form>
-  );
-};
-
-export default LoginForm;
+export default function LoginForm() {
+  const [visible, setVisible] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    const fields = new FormData(event.currentTarget);
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/admin/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: fields.get("email"), password: fields.get("password") }) });
+      if (response.status === 204) { location.replace("/admin"); return; }
+      setError(response.status === 429 ? "धेरै पटक प्रयास भयो। केही समयपछि फेरि प्रयास गर्नुहोस्।" : response.status === 401 ? "इमेल वा पासवर्ड मिलेन।" : "अहिले प्रवेश गर्न सकिएन। फेरि प्रयास गर्नुहोस्।");
+    } catch { setError("जडान हुन सकेन। फेरि प्रयास गर्नुहोस्।"); }
+    setPending(false);
+  }
+  return <form method="post" onSubmit={submit} className={styles.form}>
+    <label htmlFor="admin-email">इमेल ठेगाना</label>
+    <input id="admin-email" name="email" type="email" autoComplete="username" maxLength={254} required spellCheck={false} autoCapitalize="none" />
+    <label htmlFor="admin-password">पासवर्ड</label>
+    <div className={styles.password}>
+      <input id="admin-password" name="password" type={visible ? "text" : "password"} autoComplete="current-password" maxLength={256} required />
+      <button type="button" aria-label={visible ? "पासवर्ड लुकाउनुहोस्" : "पासवर्ड देखाउनुहोस्"} onClick={() => setVisible(!visible)}>{visible ? <EyeOff size={20}/> : <Eye size={20}/>}</button>
+    </div>
+    {error && <div role="alert" className={styles.error}>{error}</div>}
+    <button className={styles.submit} disabled={pending}>{pending ? "प्रवेश हुँदैछ…" : "साइन इन गर्नुहोस्"} <ArrowRight size={18}/></button>
+  </form>;
+}

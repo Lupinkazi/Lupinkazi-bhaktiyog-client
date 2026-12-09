@@ -1,5 +1,7 @@
 import customerContent from "./customer-content.json";
 
+export const facebookPageUrl = "https://www.facebook.com/share/1P8JWPqdvX/";
+
 export const sections = customerContent.sections;
 
 export function getSection(title: string) {

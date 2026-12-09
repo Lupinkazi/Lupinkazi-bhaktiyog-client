@@ -1,22 +1,12 @@
-"use client";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { sessionName, validSession } from "@/lib/server/admin-session";
+import AdminGuard from "./admin-guard";
+import "./dashboard.css";
 
-import { useState } from "react";
-import MenuToggle from "@/components/admin/FloatingMenu";
-import Footer from "@/components/client/layout/footer";
-import NavBar from "@/components/client/layout/navbar";
-import React from "react";
-import FloatingMenu from "@/components/admin/FloatingMenu";
+export const metadata = {title:"प्रशासन | भक्ति योग फाउण्डेशन नेपाल", robots:{index:false,follow:false}};
 
-const AdminLayout = ({ children }: { children: React.ReactNode }) => {
-  // const [open, setOpen] = useState(false);
-  return (
-    <>
-      <NavBar />
-      <FloatingMenu />
-      <section>{children}</section>
-      <Footer />
-    </>
-  );
-};
-
-export default AdminLayout;
+export default async function AdminLayout({children}:{children:React.ReactNode}) {
+  if (!validSession((await cookies()).get(sessionName)?.value)) redirect("/login");
+  return <AdminGuard>{children}</AdminGuard>;
+}
