@@ -1,5 +1,5 @@
 import "server-only";
-import { getRequestContext } from "@opennextjs/cloudflare";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 // Storage abstraction for admin content
 // Works with KV in Cloudflare Workers and falls back to in-memory storage for dev
@@ -63,7 +63,7 @@ const memoryStorage = new MemoryStorage();
 
 export function getStorage() {
   try {
-    const ctx = getRequestContext();
+    const ctx = getCloudflareContext();
     if (ctx?.env?.ADMIN_CONTENT) {
       return new KVStorage(ctx.env.ADMIN_CONTENT);
     }

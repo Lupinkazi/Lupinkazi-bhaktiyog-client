@@ -1,4 +1,4 @@
-import { getRequestContext } from "@opennextjs/cloudflare";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export async function GET(_: Request, { params }: { params: Promise<{name: string}> }) {
   const { name } = await params;
@@ -6,7 +6,7 @@ export async function GET(_: Request, { params }: { params: Promise<{name: strin
   
   // Try R2 first (Cloudflare)
   try {
-    const ctx = getRequestContext();
+    const ctx = getCloudflareContext();
     if (ctx?.env?.ADMIN_IMAGES) {
       const object = await ctx.env.ADMIN_IMAGES.get(`thumbnails/${name}`);
       if (object) {

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { getRequestContext } from "@opennextjs/cloudflare";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 async function saveImage(file: File, directory: string, maxWidth: number, maxHeight: number, apiPath: string) {
   if (!file.size || file.size > 5 * 1024 * 1024) return null;
@@ -18,7 +18,7 @@ async function saveImage(file: File, directory: string, maxWidth: number, maxHei
   
   // Try to use R2 in Cloudflare environment
   try {
-    const ctx = getRequestContext();
+    const ctx = getCloudflareContext();
     if (ctx?.env?.ADMIN_IMAGES) {
       const key = `${directory}/${name}`;
       await ctx.env.ADMIN_IMAGES.put(key, bytes, {
