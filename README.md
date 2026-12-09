@@ -3,6 +3,32 @@
 Use Node.js 24 and install dependencies with `npm ci`. Start the local site with
 `npm run dev`. For ordinary Next.js hosting use `npm run build` and `npm start`.
 
+## Environment Setup
+
+The admin authentication system requires environment variables. Copy `.env.example` to `.env.local` and configure:
+
+```bash
+cp .env.example .env.local
+```
+
+Then set your admin credentials:
+
+1. **ADMIN_EMAIL**: Your admin email address
+2. **ADMIN_SALT**: Generate with:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"
+   ```
+3. **ADMIN_HASH**: Generate with your salt and desired password:
+   ```bash
+   node -e "const crypto = require('crypto'); const salt = 'YOUR_SALT'; const password = 'YOUR_PASSWORD'; console.log(crypto.pbkdf2Sync(password, salt, 100000, 64, 'sha512').toString('hex'));"
+   ```
+4. **ADMIN_SESSION_KEY**: Generate with:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+⚠️ **Never commit `.env.local`** - it's already in `.gitignore`.
+
 ## GitHub Pages
 
 Select **Settings → Pages → Build and deployment → Source: GitHub Actions**.
