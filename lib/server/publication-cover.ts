@@ -1,7 +1,6 @@
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
-import sharp from "sharp";
 
 export const coverDirectory = path.join(process.env.ADMIN_CONTENT_DIR || path.join(process.cwd(), ".admin-content"), "covers");
 export const galleryDirectory = path.join(process.env.ADMIN_CONTENT_DIR || path.join(process.cwd(), ".admin-content"), "gallery");
@@ -10,9 +9,10 @@ export const thumbnailDirectory = path.join(process.env.ADMIN_CONTENT_DIR || pat
 async function saveImage(file: File, directory: string, maxWidth: number, maxHeight: number, apiPath: string) {
   if (!file.size || file.size > 5 * 1024 * 1024) return null;
   const source = Buffer.from(await file.arrayBuffer());
-  const image = sharp(source, { limitInputPixels: 40000000 });
   let bytes: Buffer;
   try {
+    const { default: sharp } = await import("sharp");
+    const image = sharp(source, { limitInputPixels: 40000000 });
     const info = await image.metadata();
     if (!["jpeg", "png", "webp"].includes(info.format ?? "")) return null;
     bytes = await image.rotate().resize({ width: maxWidth, height: maxHeight, fit: "inside", withoutEnlargement: true }).webp({quality: 86}).toBuffer();
