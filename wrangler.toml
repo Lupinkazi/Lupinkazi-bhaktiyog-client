@@ -1,6 +1,6 @@
 #:schema node_modules/wrangler/config-schema.json
 
-name = "bhaktiyog-foundation-worker"
+name = "lupinkazi-bhaktiyog-client"
 main = ".open-next/worker.js"
 compatibility_date = "2026-12-09"
 compatibility_flags = ["nodejs_compat"]
@@ -16,4 +16,4 @@ enabled = true
 
 [[services]]
 binding = "WORKER_SELF_REFERENCE"
-service = "bhaktiyog-foundation-worker"
+service = "lupinkazi-bhaktiyog-client"
