@@ -1,74 +1,129 @@
 "use server";
 import { randomUUID } from "node:crypto";
 import { cookies, headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { sessionName, validSession } from "@/lib/server/admin-session";
-import { fields, listContent, persist, type Section } from "@/lib/server/content";
+import { fields, getContentById, persist, type Section, type Entry } from "@/lib/server/content";
 import { saveCover, saveGalleryImage, saveThumbnail } from "@/lib/server/publication-cover";
 
-export async function save(section:Section,id:string,form:FormData) {
+export type SaveResult = 
+  | { success: true; operation: "save" | "delete"; record: Entry }
+  | { success: false; error: "unauthorized" | "invalid_origin" | "invalid_section" | "missing" | "invalid" | "cover" | "video" | "storage" };
+
+export async function saveContent(section: Section, id: string, form: FormData): Promise<SaveResult> {
   try {
-    if (!validSession((await cookies()).get(sessionName)?.value)) redirect("/login");
+    // Authentication check
+    if (!validSession((await cookies()).get(sessionName)?.value)) {
+      return { success: false, error: "unauthorized" };
+    }
+    
+    // Origin validation
     const request = await headers();
-    if (!request.get("origin") || new URL(request.get("origin")!).host !== request.get("host")) throw new Error("Invalid origin");
-    if (!Object.hasOwn(fields,section)) throw new Error("Invalid section");
-    const existing = id ? (await listContent(section)).find(item => item.id === id) : undefined;
-    const back = "/admin?section="+section;
-    if (id && !existing) redirect(back+"&result=missing");
-    const record = {...existing,id:id || randomUUID()};
-    if (form.get("operation")==="delete") {
-      if (!existing || !form.has("confirm")) redirect(back+"&result=invalid");
-      await persist(section,id,null);
-    } else {
-    const values: Record<string,string> = {};
+    if (!request.get("origin") || new URL(request.get("origin")!).host !== request.get("host")) {
+      return { success: false, error: "invalid_origin" };
+    }
+    
+    // Section validation
+    if (!Object.hasOwn(fields, section)) {
+      return { success: false, error: "invalid_section" };
+    }
+    
+    // Get existing record if editing
+    const existing = id ? await getContentById(section, id) : undefined;
+    if (id && !existing) {
+      return { success: false, error: "missing" };
+    }
+    
+    const recordId = id || randomUUID();
+    
+    // Handle deletion
+    if (form.get("operation") === "delete") {
+      if (!existing || !form.has("confirm")) {
+        return { success: false, error: "invalid" };
+      }
+      await persist(section, recordId, null);
+      
+      // Revalidate paths
+      revalidatePath("/" + section);
+      revalidatePath("/admin");
+      if (section === "programs") {
+        revalidatePath("/", "page");
+        revalidatePath("/(client)", "layout");
+      }
+      
+      return { success: true, operation: "delete", record: { ...existing, id: recordId } };
+    }
+    
+    // Build record from form data
+    const values: Record<string, string> = {};
+    
     for (const key of fields[section]) {
       if (key === "cover" || key === "src" || key === "thumbnail") continue;
+      
       const raw = form.get(key);
-      if (typeof raw !== "string" || raw.length > 2000) redirect(back+"&result=invalid");
+      if (typeof raw !== "string" || raw.length > 2000) {
+        return { success: false, error: "invalid" };
+      }
+      
       const value = raw.trim();
-      if (!value && !(key==="description" && section==="publications")) redirect(back+"&result=invalid");
-      if (key==="videoUrl" && !/^https:\/\/(?:www\.)?(?:facebook\.com|youtube\.com|youtu\.be|instagram\.com|twitter\.com|x\.com|tiktok\.com|vimeo\.com)\/[^\s]+$/i.test(value)) redirect(back+"&result=video");
-      if (key==="status" && !["live","past"].includes(value)) redirect(back+"&result=invalid");
-      values[key]=value;
+      if (!value && !(key === "description" && section === "publications")) {
+        return { success: false, error: "invalid" };
+      }
+      
+      if (key === "videoUrl" && !/^https:\/\/(?:www\.)?(?:facebook\.com|youtube\.com|youtu\.be|instagram\.com|twitter\.com|x\.com|tiktok\.com|vimeo\.com)\/[^\s]+$/i.test(value)) {
+        return { success: false, error: "video" };
+      }
+      
+      if (key === "status" && !["live", "past"].includes(value)) {
+        return { success: false, error: "invalid" };
+      }
+      
+      values[key] = value;
     }
+    
+    // Handle image uploads
     if (section === "publications") {
       const file = form.get("coverFile");
       const cover = file instanceof File && file.size > 0 ? await saveCover(file) : existing?.cover;
-      if (!cover) redirect(back+"&result=cover");
+      if (!cover) {
+        return { success: false, error: "cover" };
+      }
       values.cover = cover;
     }
+    
     if (section === "gallery") {
       const file = form.get("srcFile");
       const src = file instanceof File && file.size > 0 ? await saveGalleryImage(file) : existing?.src;
-      if (!src) redirect(back+"&result=cover");
+      if (!src) {
+        return { success: false, error: "cover" };
+      }
       values.src = src;
     }
+    
     if (section === "programs") {
       const file = form.get("thumbnailFile");
       const thumbnail = file instanceof File && file.size > 0 ? await saveThumbnail(file) : existing?.thumbnail;
-      if (!thumbnail) redirect(back+"&result=cover");
+      if (!thumbnail) {
+        return { success: false, error: "cover" };
+      }
       values.thumbnail = thumbnail;
     }
     
-    // Create final record with only id and validated values
-    const finalRecord = { id: record.id, ...values };
-    await persist(section, record.id, finalRecord);
-  }
-  
-  // Revalidate all relevant paths
-  revalidatePath("/"+section);
-  revalidatePath("/admin");
-  
-  // For programs, we need to revalidate the client layout that fetches programs for the navbar
-  if (section === "programs") {
-    revalidatePath("/", "page"); // Revalidate homepage
-    revalidatePath("/(client)", "layout"); // Revalidate client layout
-  }
-  
-  redirect(back+"&result=saved");
+    // Create final record
+    const finalRecord: Entry = { id: recordId, ...values };
+    await persist(section, recordId, finalRecord);
+    
+    // Revalidate paths
+    revalidatePath("/" + section);
+    revalidatePath("/admin");
+    if (section === "programs") {
+      revalidatePath("/", "page");
+      revalidatePath("/(client)", "layout");
+    }
+    
+    return { success: true, operation: "save", record: finalRecord };
   } catch (error) {
     console.error("Admin save error:", error);
-    throw error;
+    return { success: false, error: "storage" };
   }
 }

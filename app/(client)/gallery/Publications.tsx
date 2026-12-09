@@ -1,5 +1,6 @@
 import { listContent } from "@/lib/server/content";
 import Image from "next/image";
+import { isAdminUploadedImage } from "@/lib/client/image-utils";
 import styles from "./gallery.module.css";
 
 
@@ -17,6 +18,7 @@ export default async function Publications() {
               width={2752}
               height={1536}
               sizes="(max-width: 640px) 90vw, (max-width: 1440px) 45vw, 648px"
+              unoptimized={isAdminUploadedImage(work.cover)}
             />
             <header>
               <h3>{work.title}</h3>

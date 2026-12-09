@@ -5,6 +5,7 @@ import Image, { type ImageLoaderProps } from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import styles from "@/app/(client)/gallery/gallery.module.css";
 import { formatNepaliDigits } from "@/utils/format-nepali-digits";
+import { isAdminUploadedImage } from "@/lib/client/image-utils";
 
 
 
@@ -64,7 +65,7 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
                 }}
               >
                 <Image
-                  loader={galleryLoader}
+                  loader={isAdminUploadedImage(entry.src) ? undefined : galleryLoader}
                   src={entry.src}
                   alt=""
                   fill
@@ -72,6 +73,7 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
                   fetchPriority={position === 0 ? "high" : undefined}
                   style={{ objectPosition: entry.focus }}
                   sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, (min-width: 1440px) 22vw, 30vw"
+                  unoptimized={isAdminUploadedImage(entry.src)}
                 />
               </button>
               <figcaption className={styles.caption}>
@@ -113,13 +115,14 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
             <figure className={styles.lightboxFigure}>
               <div className={styles.lightboxImage}>
                 <Image
-                  loader={galleryLoader}
+                  loader={isAdminUploadedImage(selected.src) ? undefined : galleryLoader}
                   src={selected.src}
                   alt=""
                   fill
                   loading="eager"
                   sizes="(max-width: 700px) 100vw, 65vw"
                   style={{ objectFit: "contain", objectPosition: selected.focus }}
+                  unoptimized={isAdminUploadedImage(selected.src)}
                 />
               </div>
               <figcaption className={styles.lightboxCaption}>
@@ -140,13 +143,14 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
               {adjacentIndexes.map((index) => (
                 <Image
                   key={visible[index].src}
-                  loader={galleryLoader}
+                  loader={isAdminUploadedImage(visible[index].src) ? undefined : galleryLoader}
                   src={visible[index].src}
                   alt=""
                   fill
                   loading="eager"
                   fetchPriority="low"
                   sizes="(max-width: 700px) 100vw, 65vw"
+                  unoptimized={isAdminUploadedImage(visible[index].src)}
                 />
               ))}
             </div>

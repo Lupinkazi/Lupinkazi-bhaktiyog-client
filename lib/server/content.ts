@@ -26,17 +26,51 @@ export async function listContent(section: Section): Promise<Entry[]> {
   const prefix = `${section}/`;
   const keys = await storage.list(prefix);
   
-  for (const key of keys) {
-    const item = await storage.get(key);
-    const id = key.replace(prefix, "").replace(".json", "");
-    if (item === null) {
-      records.delete(id);
-    } else {
-      records.set(id, item);
+  // Batch KV reads with controlled concurrency (10 concurrent requests)
+  const batchSize = 10;
+  for (let i = 0; i < keys.length; i += batchSize) {
+    const batch = keys.slice(i, i + batchSize);
+    const results = await Promise.all(
+      batch.map(async (key) => {
+        const item = await storage.get(key);
+        const id = key.replace(prefix, "").replace(".json", "");
+        return { id, item };
+      })
+    );
+    
+    for (const { id, item } of results) {
+      if (item === null) {
+        records.delete(id);
+      } else {
+        records.set(id, item);
+      }
     }
   }
   
   return [...records.values()];
+}
+
+export async function getContentById(section: Section, id: string): Promise<Entry | null> {
+  if (!Object.hasOwn(fields, section) || !/^[a-z0-9-]{1,100}$/.test(id)) {
+    return null;
+  }
+  
+  // Check seed content first
+  const seedItem = seeds[section].find((item, index) => 
+    ("id" in item && (item as Entry).id === id) || `seed-${index}` === id
+  );
+  
+  const storage = getStorage();
+  const key = `${section}/${id}.json`;
+  const stored = await storage.get(key);
+  
+  // Null in storage means explicitly deleted
+  if (stored === null && seedItem) {
+    return null;
+  }
+  
+  // Return stored version if exists, otherwise seed
+  return stored || (seedItem ? { ...seedItem, id } as Entry : null);
 }
 
 export async function persist(section: Section, id: string, entry: Entry | null) {

@@ -9,7 +9,11 @@ const controls = {
   delete: { icon: Trash2, label: "हटाउनुहोस्" },
 };
 
-export default function ContentDialog({ mode, title, children }: {
+export default function ContentDialog({
+  mode,
+  title,
+  children,
+}: {
   mode: keyof typeof controls;
   title?: string;
   children: ReactNode;
@@ -18,19 +22,42 @@ export default function ContentDialog({ mode, title, children }: {
   const heading = useId();
   const { icon: Icon, label } = controls[mode];
   const name = title ? label + ": " + title : label;
-  return <>
-    <button type="button" className={"action-control " + mode} title={name}
-      aria-label={name} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-      <Icon size={18} aria-hidden="true"/>{mode === "add" && label}
-    </button>
-    <dialog className="content-dialog" ref={dialog} aria-labelledby={heading}
-      onSubmit={() => dialog.current?.close()}>
-      <header><h2 id={heading}>{label}</h2>
-        <button type="button" className="action-control" aria-label="बन्द गर्नुहोस्"
-          onClick={() => dialog.current?.close()}><X size={20}/></button>
-      </header>
-      {mode === "delete" && <p>{title}</p>}
-      {children}
-    </dialog>
-  </>;
+
+  return (
+    <>
+      <button
+        type="button"
+        className={"action-control " + mode}
+        title={name}
+        aria-label={name}
+        aria-haspopup="dialog"
+        onClick={() => {
+          dialog.current?.showModal();
+        }}
+      >
+        <Icon size={18} aria-hidden="true" />
+        {mode === "add" && label}
+      </button>
+      <dialog
+        className="content-dialog"
+        ref={dialog}
+        aria-labelledby={heading}
+      >
+        <header>
+          <h2 id={heading}>{label}</h2>
+          <button
+            type="button"
+            className="action-control"
+            aria-label="बन्द गर्नुहोस्"
+            onClick={() => dialog.current?.close()}
+          >
+            <X size={20} />
+          </button>
+        </header>
+        {mode === "delete" && <p>{title}</p>}
+        {children}
+      </dialog>
+    </>
+  );
 }
+

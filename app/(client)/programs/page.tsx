@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ExternalLink, Play, Radio } from "lucide-react";
 import { FaFacebookF } from "react-icons/fa";
 import { ContactCallout, PageHero } from "@/components/client/Content";
+import { isAdminUploadedImage } from "@/lib/client/image-utils";
 
 import { facebookPageUrl } from "@/data/site-content";
 import styles from "./programs.module.css";
@@ -31,6 +32,7 @@ function ProgramCard({ program }: { program: Record<string,string> }) {
           alt=""
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          unoptimized={isAdminUploadedImage(program.thumbnail)}
         />
         <span className={styles.playButton} aria-hidden="true">
           <Play size={24} fill="currentColor" strokeWidth={1.5} />
