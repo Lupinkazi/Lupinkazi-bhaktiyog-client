@@ -17,3 +17,13 @@ enabled = true
 [[services]]
 binding = "WORKER_SELF_REFERENCE"
 service = "lupinkazi-bhaktiyog-client"
+
+[[kv_namespaces]]
+binding = "ADMIN_CONTENT"
+id = "placeholder"
+preview_id = "placeholder"
+
+[[r2_buckets]]
+binding = "ADMIN_IMAGES"
+bucket_name = "bhaktiyog-admin-images"
+preview_bucket_name = "bhaktiyog-admin-images-preview"

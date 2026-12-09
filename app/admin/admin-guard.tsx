@@ -11,7 +11,7 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     // Prevent browser caching of admin pages
-    window.history.replaceState(null, "", window.location.pathname);
+    window.history.replaceState(null, "", window.location.href);
 
     // Check session on mount and when page becomes visible
     const checkSession = async () => {
@@ -46,13 +46,13 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
 
     // Prevent back navigation to cached page
     const preventBack = () => {
-      window.history.pushState(null, "", window.location.pathname);
+      window.history.pushState(null, "", window.location.href);
     };
 
     window.addEventListener("popstate", preventBack);
 
     // Initial push to prevent immediate back
-    window.history.pushState(null, "", window.location.pathname);
+    window.history.pushState(null, "", window.location.href);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
