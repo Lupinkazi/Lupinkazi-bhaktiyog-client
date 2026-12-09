@@ -3,6 +3,10 @@ name = "bhaktiyog-foundation"
 compatibility_date = "2024-12-09"
 pages_build_output_dir = ".next"
 
+# IMPORTANT: Cloudflare Pages projects should NOT have a custom deploy command
+# The build output directory (.next) is automatically deployed after build completes
+# Remove any "Deploy command" from Cloudflare dashboard build settings
+
 # Production deployment will be accessible at:
 # https://bhaktiyog-foundation.pages.dev
 # Custom domain: bhaktiyogfoundationnepal.org (after DNS setup)
