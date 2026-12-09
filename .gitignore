@@ -44,3 +44,11 @@ next-env.d.ts
 # Local pre-conversion photo masters
 /image-originals/
 /.admin-content/
+
+# Cloudflare
+.wrangler/
+.dev.vars
+wrangler.toml.backup
+
+# Build outputs
+.vercel/

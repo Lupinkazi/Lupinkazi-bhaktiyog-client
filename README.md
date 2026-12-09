@@ -1,7 +1,46 @@
 # Bhakti Yog Foundation Nepal
 
-Use Node.js 24 and install dependencies with `npm ci`. Start the local site with
-`npm run dev`. For ordinary Next.js hosting use `npm run build` and `npm start`.
+Modern website for Bhakti Yog Foundation Nepal, built with Next.js 16 and deployed on Cloudflare Pages.
+
+## 🚀 Quick Start
+
+Use Node.js 24 and install dependencies with `npm ci`. Start the local site with `npm run dev`.
+
+```bash
+# Install dependencies
+npm ci
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server locally
+npm start
+```
+
+## 📦 Deployment
+
+### Cloudflare Pages (Recommended)
+
+This site is configured for Cloudflare Pages with Node.js runtime for secure server-side admin authentication.
+
+**See [CLOUDFLARE_DEPLOYMENT.md](./CLOUDFLARE_DEPLOYMENT.md) for complete deployment instructions.**
+
+Quick summary:
+1. Push code to GitHub
+2. Connect repository to Cloudflare Pages
+3. Set environment variables as encrypted secrets
+4. Deploy automatically on every push to `main`
+
+### Traditional Next.js Hosting
+
+For other hosting platforms (Vercel, Netlify, etc.):
+```bash
+npm run build
+npm start
+```
 
 ## Environment Setup
 

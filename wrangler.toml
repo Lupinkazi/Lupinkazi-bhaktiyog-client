@@ -1,0 +1,22 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "bhaktiyog-foundation"
+compatibility_date = "2024-12-09"
+pages_build_output_dir = ".vercel/output/static"
+
+# Environment variables for production
+# DO NOT put sensitive values here - use Cloudflare dashboard Secrets
+[env.production]
+# Public environment variables
+vars = { NODE_ENV = "production" }
+
+# Development environment variables
+[env.development]
+vars = { NODE_ENV = "development" }
+
+# Configure bindings if needed
+# [vars]
+# Add non-sensitive environment variables here
+
+# Note: For sensitive environment variables like ADMIN_EMAIL, ADMIN_HASH, etc.
+# Use Cloudflare Pages dashboard: Settings → Environment variables → Add variable
+# Mark them as "Encrypted" for production environment
