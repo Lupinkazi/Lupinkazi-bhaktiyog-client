@@ -8,18 +8,19 @@ import { fields, listContent, persist, type Section } from "@/lib/server/content
 import { saveCover, saveGalleryImage, saveThumbnail } from "@/lib/server/publication-cover";
 
 export async function save(section:Section,id:string,form:FormData) {
-  if (!validSession((await cookies()).get(sessionName)?.value)) redirect("/login");
-  const request = await headers();
-  if (!request.get("origin") || new URL(request.get("origin")!).host !== request.get("host")) throw new Error("Invalid origin");
-  if (!Object.hasOwn(fields,section)) throw new Error("Invalid section");
-  const existing = id ? (await listContent(section)).find(item => item.id === id) : undefined;
-  const back = "/admin?section="+section;
-  if (id && !existing) redirect(back+"&result=missing");
-  const record = {...existing,id:id || randomUUID()};
-  if (form.get("operation")==="delete") {
-    if (!existing || !form.has("confirm")) redirect(back+"&result=invalid");
-    await persist(section,id,null);
-  } else {
+  try {
+    if (!validSession((await cookies()).get(sessionName)?.value)) redirect("/login");
+    const request = await headers();
+    if (!request.get("origin") || new URL(request.get("origin")!).host !== request.get("host")) throw new Error("Invalid origin");
+    if (!Object.hasOwn(fields,section)) throw new Error("Invalid section");
+    const existing = id ? (await listContent(section)).find(item => item.id === id) : undefined;
+    const back = "/admin?section="+section;
+    if (id && !existing) redirect(back+"&result=missing");
+    const record = {...existing,id:id || randomUUID()};
+    if (form.get("operation")==="delete") {
+      if (!existing || !form.has("confirm")) redirect(back+"&result=invalid");
+      await persist(section,id,null);
+    } else {
     const values: Record<string,string> = {};
     for (const key of fields[section]) {
       if (key === "cover" || key === "src" || key === "thumbnail") continue;
@@ -49,7 +50,10 @@ export async function save(section:Section,id:string,form:FormData) {
       if (!thumbnail) redirect(back+"&result=cover");
       values.thumbnail = thumbnail;
     }
-    await persist(section,record.id,{...record,...values});
+    
+    // Create final record with only id and validated values
+    const finalRecord = { id: record.id, ...values };
+    await persist(section, record.id, finalRecord);
   }
   
   // Revalidate all relevant paths
@@ -63,4 +67,8 @@ export async function save(section:Section,id:string,form:FormData) {
   }
   
   redirect(back+"&result=saved");
+  } catch (error) {
+    console.error("Admin save error:", error);
+    throw error;
+  }
 }
