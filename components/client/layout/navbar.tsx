@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Clapperboard, Menu, Play, X } from "lucide-react";
+import { isAdminUploadedImage } from "@/lib/client/image-utils";
 
 type Program = {
   id: string;
@@ -49,6 +50,7 @@ function ProgramShortcut({
             fill
             loading="lazy"
             sizes="60px"
+            unoptimized={isAdminUploadedImage(program.thumbnail)}
           />
         </span>
         <span className="heroProgramLabel">{program.shortTitle}</span>
