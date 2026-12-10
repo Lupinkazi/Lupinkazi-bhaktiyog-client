@@ -19,46 +19,51 @@ export default function PublicationsClient({
   initialWorks: Publication[];
 }) {
   const [works, setWorks] = useState<Publication[]>(initialWorks);
-  const [isPolling, setIsPolling] = useState(false);
+  const isRefreshing = useRef<boolean>(false);
+  const queuedRefresh = useRef<boolean>(false);
   const pollingInterval = useRef<NodeJS.Timeout | null>(null);
   const lastFetchTime = useRef<number>(0);
   const isVisible = useRef<boolean>(true);
 
-  // Fetch fresh publications data
+  // Fetch fresh publications data - stable callback using refs
   const fetchPublications = useCallback(async () => {
-    // Prevent overlapping requests
-    if (isPolling) return;
+    // Prevent overlapping requests - queue one follow-up if already refreshing
+    if (isRefreshing.current) {
+      queuedRefresh.current = true;
+      return;
+    }
 
-    // Throttle: prevent fetches within 10 seconds of last fetch
+    // Throttle: prevent fetches within 5 seconds of last fetch
     const now = Date.now();
-    if (now - lastFetchTime.current < 10000) return;
+    if (now - lastFetchTime.current < 5000) return;
 
     try {
-      setIsPolling(true);
+      isRefreshing.current = true;
       lastFetchTime.current = now;
 
       const response = await fetch("/api/publications", {
-        method: "GET",
-        headers: {
-          "Cache-Control": "no-cache",
-        },
+        cache: "no-store",
       });
 
       if (response.ok) {
         const data = await response.json();
-        if (Array.isArray(data) && data.length > 0) {
-          // Only update if data has actually changed
+        // Accept valid empty arrays and non-empty arrays
+        if (Array.isArray(data)) {
+          // Only update if data has actually changed - compare all public fields including category
           setWorks((currentWorks) => {
-            const hasChanged =
-              data.length !== currentWorks.length ||
-              data.some(
-                (pub: Publication, idx: number) =>
-                  !currentWorks[idx] ||
-                  pub.id !== currentWorks[idx].id ||
-                  pub.title !== currentWorks[idx].title ||
-                  pub.cover !== currentWorks[idx].cover ||
-                  pub.description !== currentWorks[idx].description
-              );
+            if (data.length !== currentWorks.length) {
+              return data;
+            }
+            
+            const hasChanged = data.some(
+              (pub: Publication, idx: number) =>
+                !currentWorks[idx] ||
+                pub.id !== currentWorks[idx].id ||
+                pub.title !== currentWorks[idx].title ||
+                pub.category !== currentWorks[idx].category ||
+                pub.cover !== currentWorks[idx].cover ||
+                pub.description !== currentWorks[idx].description
+            );
 
             return hasChanged ? data : currentWorks;
           });
@@ -68,9 +73,20 @@ export default function PublicationsClient({
       console.error("Failed to fetch publications:", error);
       // Keep existing data on error
     } finally {
-      setIsPolling(false);
+      isRefreshing.current = false;
+      
+      // Process queued refresh if one was requested during this refresh
+      if (queuedRefresh.current) {
+        queuedRefresh.current = false;
+        setTimeout(() => fetchPublications(), 100);
+      }
     }
-  }, [isPolling]);
+  }, []); // Stable - no dependencies, uses only refs
+
+  // Sync initialWorks when server provides updated data
+  useEffect(() => {
+    setWorks(initialWorks);
+  }, [initialWorks]);
 
   // Initialize lastFetchTime after mount
   useEffect(() => {
@@ -80,10 +96,20 @@ export default function PublicationsClient({
   // Setup visibility change listener
   useEffect(() => {
     const handleVisibilityChange = () => {
+      const wasHidden = !isVisible.current;
       isVisible.current = !document.hidden;
 
+      if (wasHidden && isVisible.current) {
+        // Page became visible - refresh if data is stale
+        const timeSinceLastFetch = Date.now() - lastFetchTime.current;
+        if (timeSinceLastFetch > 30000) {
+          fetchPublications();
+        }
+      }
+    };
+
+    const handleFocus = () => {
       if (isVisible.current) {
-        // Page became visible - refresh immediately if data is stale
         const timeSinceLastFetch = Date.now() - lastFetchTime.current;
         if (timeSinceLastFetch > 30000) {
           fetchPublications();
@@ -92,15 +118,16 @@ export default function PublicationsClient({
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleFocus);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleFocus);
     };
   }, [fetchPublications]);
 
   // Setup polling when page is visible
   useEffect(() => {
-    // Start polling after 30 seconds
     pollingInterval.current = setInterval(() => {
       if (isVisible.current && !document.hidden) {
         fetchPublications();
@@ -121,7 +148,11 @@ export default function PublicationsClient({
     const channel = new BroadcastChannel("bhaktiyog-admin-updates");
 
     channel.onmessage = (event) => {
-      if (event.data?.type === "publications-updated") {
+      // Handle both legacy and new notification formats
+      if (
+        event.data?.type === "publications-updated" ||
+        (event.data?.type === "content-updated" && event.data?.section === "publications")
+      ) {
         // Admin dashboard performed a mutation - refresh immediately
         fetchPublications();
       }

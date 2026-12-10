@@ -305,17 +305,33 @@ export default function AdminDashboardClient({
     isError: boolean;
   } | null>(null);
 
-  // Notify other tabs about publications updates
-  function notifyPublicationsUpdate() {
-    if (section === "publications" && typeof BroadcastChannel !== "undefined") {
-      try {
-        const channel = new BroadcastChannel("bhaktiyog-admin-updates");
-        channel.postMessage({ type: "publications-updated", timestamp: Date.now() });
-        channel.close();
-      } catch (error) {
-        // BroadcastChannel not supported or failed - no-op
-        console.debug("BroadcastChannel notification failed:", error);
+  // Notify other tabs about content updates
+  function notifyContentUpdate(operation: "save" | "delete") {
+    if (typeof BroadcastChannel === "undefined") return;
+    
+    try {
+      const channel = new BroadcastChannel("bhaktiyog-admin-updates");
+      
+      // Send new standardized notification
+      channel.postMessage({
+        type: "content-updated",
+        section: section,
+        operation: operation,
+        timestamp: Date.now(),
+      });
+      
+      // Also send legacy publications-updated for backward compatibility
+      if (section === "publications") {
+        channel.postMessage({ 
+          type: "publications-updated", 
+          timestamp: Date.now() 
+        });
       }
+      
+      channel.close();
+    } catch (error) {
+      // BroadcastChannel not supported or failed - no-op
+      console.debug("BroadcastChannel notification failed:", error);
     }
   }
 
@@ -329,7 +345,7 @@ export default function AdminDashboardClient({
       // Remove deleted record
       setRows((current) => current.filter((r) => r.id !== result.record.id));
       showNotification("सामग्री हटाइयो।");
-      notifyPublicationsUpdate();
+      notifyContentUpdate("delete");
     } else {
       // Add or update record
       setRows((current) => {
@@ -345,7 +361,7 @@ export default function AdminDashboardClient({
         }
       });
       showNotification("परिवर्तन प्रकाशित भयो।");
-      notifyPublicationsUpdate();
+      notifyContentUpdate("save");
     }
   }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image, { type ImageLoaderProps } from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import styles from "@/app/(client)/gallery/gallery.module.css";
@@ -18,23 +18,53 @@ function galleryLoader({ src, width }: ImageLoaderProps) {
 export default function Gallery({entries}: {entries: Record<string,string>[]}) {
   const filters = ["सबै तस्बिर", ...new Set(entries.map((entry) => entry.category))];
   const [filter, setFilter] = useState(filters[0]);
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const visible = entries.filter(({ category }) => filter === filters[0] || category === filter);
-  const selected = selectedIndex === null ? undefined : visible[selectedIndex];
+  
+  // Find selected entry by ID for stable selection during updates
+  const selectedIndex = selectedId !== null 
+    ? visible.findIndex(entry => entry.id === selectedId)
+    : null;
+  const selected = selectedIndex !== null && selectedIndex >= 0 ? visible[selectedIndex] : undefined;
+  
   const adjacentIndexes =
-    selectedIndex === null || visible.length < 2
+    selectedIndex === null || selectedIndex < 0 || visible.length < 2
       ? []
       : [...new Set([
           (selectedIndex + visible.length - 1) % visible.length,
           (selectedIndex + 1) % visible.length,
         ])];
 
+  // If selected photograph was deleted, close lightbox gracefully
+  useEffect(() => {
+    if (selectedId !== null && selectedIndex === -1) {
+      setSelectedId(null);
+      dialog.current?.close();
+    }
+  }, [selectedId, selectedIndex]);
+
+  // If selected category no longer exists, fall back to "all"
+  useEffect(() => {
+    if (filter !== filters[0] && !filters.includes(filter)) {
+      setFilter(filters[0]);
+    }
+  }, [filter, filters]);
+
   function move(offset: number) {
-    setSelectedIndex((current) => {
-      const currentIndex = current ?? 0;
-      return (currentIndex + offset + visible.length) % visible.length;
-    });
+    if (selectedIndex === null || selectedIndex < 0) return;
+    const newIndex = (selectedIndex + offset + visible.length) % visible.length;
+    setSelectedId(visible[newIndex].id);
+  }
+
+  function openLightbox(id: string) {
+    setSelectedId(id);
+    dialog.current?.showModal();
+  }
+
+  function closeLightbox() {
+    setSelectedId(null);
+    dialog.current?.close();
   }
 
   return (
@@ -59,10 +89,7 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
                 className={styles.photoButton}
                 type="button"
                 aria-label={`विस्तारमा हेर्नुहोस्: ${entry.title}`}
-                onClick={() => {
-                  setSelectedIndex(position);
-                  dialog.current?.showModal();
-                }}
+                onClick={() => openLightbox(entry.id)}
               >
                 <Image
                   loader={isAdminUploadedImage(entry.src) ? undefined : galleryLoader}
@@ -89,14 +116,14 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
         ref={dialog}
         className={styles.lightbox}
         aria-labelledby="gallery-dialog-title"
-        onClose={() => setSelectedIndex(null)}
+        onClose={() => setSelectedId(null)}
         onKeyDown={(event) => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
           event.preventDefault();
           move(event.key === "ArrowLeft" ? -1 : 1);
         }}
       >
-        {selected && selectedIndex !== null && (
+        {selected && selectedIndex !== null && selectedIndex >= 0 && (
           <>
             <div className={styles.lightboxHeader}>
               <p className={styles.lightboxCount}>
@@ -107,7 +134,7 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
                 type="button"
                 aria-label="बन्द गर्नुहोस्"
                 autoFocus
-                onClick={() => dialog.current?.close()}
+                onClick={closeLightbox}
               >
                 <X aria-hidden="true" />
               </button>
