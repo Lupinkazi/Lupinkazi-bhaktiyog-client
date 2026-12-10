@@ -46,6 +46,12 @@ export async function saveContent(section: Section, id: string, form: FormData):
       // Revalidate paths
       revalidatePath("/" + section);
       revalidatePath("/admin");
+      if (section === "publications") {
+        revalidatePath("/publications");
+      }
+      if (section === "gallery") {
+        revalidatePath("/gallery");
+      }
       if (section === "programs") {
         revalidatePath("/", "page");
         revalidatePath("/(client)", "layout");
@@ -109,13 +115,40 @@ export async function saveContent(section: Section, id: string, form: FormData):
       values.thumbnail = thumbnail;
     }
     
-    // Create final record
-    const finalRecord: Entry = { id: recordId, ...values };
+    // Create final record, preserving metadata not in form fields
+    const finalRecord: Entry = { 
+      id: recordId, 
+      ...values 
+    };
+    
+    // Preserve existing metadata that isn't exposed in form fields
+    if (existing) {
+      // For jyotish-consultation, preserve icon property
+      if (section === "jyotish-consultation" && existing.icon) {
+        finalRecord.icon = existing.icon;
+      }
+      // For gallery, preserve focus property
+      if (section === "gallery" && existing.focus) {
+        finalRecord.focus = existing.focus;
+      }
+    } else {
+      // For new jyotish-consultation records without an icon, use default
+      if (section === "jyotish-consultation" && !finalRecord.icon) {
+        finalRecord.icon = "Flame";
+      }
+    }
+    
     await persist(section, recordId, finalRecord);
     
     // Revalidate paths
     revalidatePath("/" + section);
     revalidatePath("/admin");
+    if (section === "publications") {
+      revalidatePath("/publications");
+    }
+    if (section === "gallery") {
+      revalidatePath("/gallery");
+    }
     if (section === "programs") {
       revalidatePath("/", "page");
       revalidatePath("/(client)", "layout");

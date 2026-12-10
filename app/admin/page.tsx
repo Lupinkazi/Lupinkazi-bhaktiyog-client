@@ -58,6 +58,7 @@ export default async function Dashboard({
           ))}
         </nav>
         <AdminDashboardClient
+          key={section}
           section={section}
           initialRows={rows}
           sectionLink={sections[section].name}

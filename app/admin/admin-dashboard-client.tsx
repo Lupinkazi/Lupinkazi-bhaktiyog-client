@@ -56,11 +56,15 @@ function Editor({
   onSuccessClose?: () => void;
 }) {
   const [isPending, startTransition] = useTransition();
+  const [modalError, setModalError] = useState<string | null>(null);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+
+    // Clear previous modal errors
+    setModalError(null);
 
     startTransition(async () => {
       const result = await saveContent(section, item?.id ?? "", formData);
@@ -71,16 +75,35 @@ function Editor({
         if (!item) {
           form.reset();
         }
+        // Clear error state
+        setModalError(null);
         // Close dialog
         onSuccessClose?.();
       } else {
-        onError(errorMessages[result.error] || errorMessages.storage);
+        const errorMsg = errorMessages[result.error] || errorMessages.storage;
+        onError(errorMsg);
+        setModalError(errorMsg);
       }
     });
   }
 
   return (
     <form onSubmit={handleSubmit} className="editor">
+      {modalError && (
+        <div
+          role="alert"
+          style={{
+            padding: "0.75rem 1rem",
+            marginBottom: "1rem",
+            borderRadius: "0.375rem",
+            backgroundColor: "#fef2f2",
+            color: "#991b1b",
+            border: "1px solid #fecaca",
+          }}
+        >
+          {modalError}
+        </div>
+      )}
       {fields[section].map((key) => (
         <label key={key}>
           {labels[key]}
@@ -212,25 +235,50 @@ function DeleteForm({
   onSuccessClose?: () => void;
 }) {
   const [isPending, startTransition] = useTransition();
+  const [modalError, setModalError] = useState<string | null>(null);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
+    
+    // Explicitly set delete operation since submitter is not included
+    formData.set("operation", "delete");
+
+    // Clear previous modal errors
+    setModalError(null);
 
     startTransition(async () => {
       const result = await saveContent(section, item.id, formData);
       
       if (result.success) {
         onSuccess(result);
+        setModalError(null);
         onSuccessClose?.();
       } else {
-        onError(errorMessages[result.error] || errorMessages.storage);
+        const errorMsg = errorMessages[result.error] || errorMessages.storage;
+        onError(errorMsg);
+        setModalError(errorMsg);
       }
     });
   }
 
   return (
     <form onSubmit={handleSubmit} className="remove">
+      {modalError && (
+        <div
+          role="alert"
+          style={{
+            padding: "0.75rem 1rem",
+            marginBottom: "1rem",
+            borderRadius: "0.375rem",
+            backgroundColor: "#fef2f2",
+            color: "#991b1b",
+            border: "1px solid #fecaca",
+          }}
+        >
+          {modalError}
+        </div>
+      )}
       <label>
         <input type="checkbox" required name="confirm" disabled={isPending} />
         यो सामग्री हटाउने पुष्टि गर्छु।
@@ -257,6 +305,20 @@ export default function AdminDashboardClient({
     isError: boolean;
   } | null>(null);
 
+  // Notify other tabs about publications updates
+  function notifyPublicationsUpdate() {
+    if (section === "publications" && typeof BroadcastChannel !== "undefined") {
+      try {
+        const channel = new BroadcastChannel("bhaktiyog-admin-updates");
+        channel.postMessage({ type: "publications-updated", timestamp: Date.now() });
+        channel.close();
+      } catch (error) {
+        // BroadcastChannel not supported or failed - no-op
+        console.debug("BroadcastChannel notification failed:", error);
+      }
+    }
+  }
+
   function showNotification(message: string, isError = false) {
     setNotification({ message, isError });
     setTimeout(() => setNotification(null), 5000);
@@ -267,6 +329,7 @@ export default function AdminDashboardClient({
       // Remove deleted record
       setRows((current) => current.filter((r) => r.id !== result.record.id));
       showNotification("सामग्री हटाइयो।");
+      notifyPublicationsUpdate();
     } else {
       // Add or update record
       setRows((current) => {
@@ -282,6 +345,7 @@ export default function AdminDashboardClient({
         }
       });
       showNotification("परिवर्तन प्रकाशित भयो।");
+      notifyPublicationsUpdate();
     }
   }
 
@@ -316,11 +380,14 @@ export default function AdminDashboardClient({
       )}
       <div className="add-toolbar">
         <ContentDialog mode="add">
-          <Editor
-            section={section}
-            onSuccess={handleSuccess}
-            onError={handleError}
-          />
+          {({ closeDialog }) => (
+            <Editor
+              section={section}
+              onSuccess={handleSuccess}
+              onError={handleError}
+              onSuccessClose={closeDialog}
+            />
+          )}
         </ContentDialog>
       </div>
       {rows.map((item) => (
@@ -328,20 +395,26 @@ export default function AdminDashboardClient({
           <h3>{item.title}</h3>
           <div className="row-actions">
             <ContentDialog mode="edit" title={item.title}>
-              <Editor
-                section={section}
-                item={item}
-                onSuccess={handleSuccess}
-                onError={handleError}
-              />
+              {({ closeDialog }) => (
+                <Editor
+                  section={section}
+                  item={item}
+                  onSuccess={handleSuccess}
+                  onError={handleError}
+                  onSuccessClose={closeDialog}
+                />
+              )}
             </ContentDialog>
             <ContentDialog mode="delete" title={item.title}>
-              <DeleteForm
-                section={section}
-                item={item}
-                onSuccess={handleSuccess}
-                onError={handleError}
-              />
+              {({ closeDialog }) => (
+                <DeleteForm
+                  section={section}
+                  item={item}
+                  onSuccess={handleSuccess}
+                  onError={handleError}
+                  onSuccessClose={closeDialog}
+                />
+              )}
             </ContentDialog>
           </div>
         </article>

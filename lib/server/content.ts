@@ -1,7 +1,7 @@
 import "server-only";
 import { connection } from "next/server";
 import { seeds } from "@/data/content-seed";
-import { getStorage } from "./storage";
+import { getStorage, isTombstone } from "./storage";
 
 export type Section = keyof typeof seeds;
 export type Entry = Record<string,string>;
@@ -39,11 +39,14 @@ export async function listContent(section: Section): Promise<Entry[]> {
     );
     
     for (const { id, item } of results) {
-      if (item === null) {
+      if (isTombstone(item)) {
+        // Explicitly deleted - remove from results
         records.delete(id);
-      } else {
+      } else if (item !== null) {
+        // Updated or new record
         records.set(id, item);
       }
+      // null means key doesn't exist - keep seed if present
     }
   }
   
@@ -55,22 +58,26 @@ export async function getContentById(section: Section, id: string): Promise<Entr
     return null;
   }
   
-  // Check seed content first
-  const seedItem = seeds[section].find((item, index) => 
-    ("id" in item && (item as Entry).id === id) || `seed-${index}` === id
-  );
-  
   const storage = getStorage();
   const key = `${section}/${id}.json`;
   const stored = await storage.get(key);
   
-  // Null in storage means explicitly deleted
-  if (stored === null && seedItem) {
+  // Check if explicitly deleted
+  if (isTombstone(stored)) {
     return null;
   }
   
-  // Return stored version if exists, otherwise seed
-  return stored || (seedItem ? { ...seedItem, id } as Entry : null);
+  // Return stored version if exists
+  if (stored !== null) {
+    return stored;
+  }
+  
+  // Fall back to seed content
+  const seedItem = seeds[section].find((item, index) => 
+    ("id" in item && (item as Entry).id === id) || `seed-${index}` === id
+  );
+  
+  return seedItem ? { ...seedItem, id } as Entry : null;
 }
 
 export async function persist(section: Section, id: string, entry: Entry | null) {

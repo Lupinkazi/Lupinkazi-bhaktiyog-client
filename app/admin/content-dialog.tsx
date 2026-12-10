@@ -1,12 +1,16 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { useId, useRef, useCallback } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 
 const controls = {
   add: { icon: Plus, label: "नयाँ सामग्री थप्नुहोस्" },
   edit: { icon: Pencil, label: "सम्पादन गर्नुहोस्" },
   delete: { icon: Trash2, label: "हटाउनुहोस्" },
+};
+
+type DialogChildrenProps = {
+  closeDialog: () => void;
 };
 
 export default function ContentDialog({
@@ -16,12 +20,16 @@ export default function ContentDialog({
 }: {
   mode: keyof typeof controls;
   title?: string;
-  children: ReactNode;
+  children: (props: DialogChildrenProps) => React.ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
   const { icon: Icon, label } = controls[mode];
   const name = title ? label + ": " + title : label;
+
+  const closeDialog = useCallback(() => {
+    dialog.current?.close();
+  }, []);
 
   return (
     <>
@@ -49,13 +57,14 @@ export default function ContentDialog({
             type="button"
             className="action-control"
             aria-label="बन्द गर्नुहोस्"
-            onClick={() => dialog.current?.close()}
+            onClick={closeDialog}
           >
             <X size={20} />
           </button>
         </header>
         {mode === "delete" && <p>{title}</p>}
-        {children}
+        {/* eslint-disable-next-line react-hooks/refs */}
+        {children({ closeDialog })}
       </dialog>
     </>
   );

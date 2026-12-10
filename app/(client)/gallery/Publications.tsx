@@ -1,33 +1,17 @@
 import { listContent } from "@/lib/server/content";
-import Image from "next/image";
-import { isAdminUploadedImage } from "@/lib/client/image-utils";
-import styles from "./gallery.module.css";
-
-
+import PublicationsClient from "./PublicationsClient";
 
 export default async function Publications() {
   const works = await listContent("publications");
-  return (
-    <ul className={styles.publications} aria-label="हाम्रा प्रकाशित कृतिहरू">
-      {works.map(work => (
-        <li key={work.id}>
-          <article className={styles.publication}>
-            <Image
-              src={work.cover}
-              alt={`${work.title} को आवरण`}
-              width={2752}
-              height={1536}
-              sizes="(max-width: 640px) 90vw, (max-width: 1440px) 45vw, 648px"
-              unoptimized={isAdminUploadedImage(work.cover)}
-            />
-            <header>
-              <h3>{work.title}</h3>
-              <small>{work.category}</small>
-            </header>
-            {work.description && <p>{work.description}</p>}
-          </article>
-        </li>
-      ))}
-    </ul>
-  );
+  
+  // Transform to public format
+  const publicWorks = works.map((work) => ({
+    id: work.id,
+    title: work.title,
+    category: work.category,
+    cover: work.cover,
+    description: work.description || "",
+  }));
+  
+  return <PublicationsClient initialWorks={publicWorks} />;
 }
