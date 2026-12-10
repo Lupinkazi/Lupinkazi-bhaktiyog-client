@@ -1,24 +1,38 @@
 import { listContent } from "@/lib/server/content";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ChartNoAxesCombined,
-  CircleSlash2,
-  Clock3,
-  Flame,
-  Heart,
-  House,
-  Plane,
-  Scale,
-} from "lucide-react";
 import { ContactCallout, PageHero } from "@/components/client/Content";
+import ConsultationClient, {
+  Heart,
+  Clock3,
+  Plane,
+  House,
+  ChartNoAxesCombined,
+  Scale,
+  Flame,
+  CircleSlash2,
+} from "./ConsultationClient";
 import styles from "./jyotish-consultation.module.css";
 
-
-
 export default async function JyotishConsultationPage() {
-  const icons: Record<string,typeof Heart> = { Heart, Clock3, Plane, House, ChartNoAxesCombined, Scale, Flame, CircleSlash2 };
-  const consultationTopics = (await listContent("jyotish-consultation")).map(row => ({title: row.title, description: row.description, Icon: icons[row.icon] ?? Flame, id:row.id}));
+  const icons: Record<string, typeof Heart> = {
+    Heart,
+    Clock3,
+    Plane,
+    House,
+    ChartNoAxesCombined,
+    Scale,
+    Flame,
+    CircleSlash2,
+  };
+  const consultationTopics = (await listContent("jyotish-consultation")).map(
+    (row) => ({
+      title: row.title,
+      description: row.description,
+      Icon: icons[row.icon] ?? Flame,
+      id: row.id,
+    })
+  );
   return (
     <main id="main-content" className={styles.page}>
       <PageHero
@@ -61,17 +75,7 @@ export default async function JyotishConsultationPage() {
               तपाईंका व्यक्तिगत, पारिवारिक र आध्यात्मिक जिज्ञासाका लागि परम्परागत ज्योतिषीय परामर्श।
             </p>
           </header>
-          <ul className={styles.topicGrid}>
-            {consultationTopics.map(({ title, description, Icon, id }) => (
-              <li className={styles.topicCard} key={id}>
-                <span className={styles.topicIcon}>
-                  <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
-                </span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ul>
+          <ConsultationClient initialTopics={consultationTopics} />
         </div>
       </section>
 

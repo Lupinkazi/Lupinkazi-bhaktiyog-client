@@ -18,7 +18,7 @@ import { useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { startTransition } from "react";
 
-export type ContentSection = "publications" | "gallery" | "programs";
+export type ContentSection = "publications" | "gallery" | "programs" | "jyotish-consultation";
 
 interface ContentSyncOptions {
   section: ContentSection;
