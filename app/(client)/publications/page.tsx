@@ -11,7 +11,7 @@ export default function PublicationsPage() {
   return (
     <main id="main-content" className={styles.page}>
       <PageHero title="कृतिहरू" lead="भक्ति, संस्कार र दर्शनका विषयमा फाउण्डेशनद्वारा प्रकाशित कृतिहरू हेर्नुहोस्।" />
-      <section id="publications" className={styles.inner}>
+      <section id="publications" className={`site-container ${styles.inner}`}>
         <small>कृतिहरू</small>
         <h2>हाम्रा कृतिहरू</h2>
         <Publications />

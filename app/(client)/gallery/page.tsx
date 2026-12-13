@@ -14,7 +14,7 @@ export default async function GalleryPage() {
   return (
     <main id="main-content" className={styles.page}>
       <PageHero title="भक्ति, सेवा र साधनाका झलकहरू" lead="फाउण्डेशनका कार्यक्रम, भेटघाट र सेवामूलक गतिविधिका तस्बिरहरू।" />
-      <section id="photos" className={`${styles.inner} ${styles.photoSection}`}>
+      <section id="photos" className={`site-container ${styles.inner} ${styles.photoSection}`}>
         <h2>तस्बिरसङ्ग्रह</h2>
         <GalleryClient initialEntries={entries} />
       </section>

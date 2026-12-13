@@ -37,7 +37,7 @@ export default function AboutPage() {
       </section>
 
       <section className={`${styles.section} mandala-section motif-peepal`} aria-labelledby="identity-title">
-        <div className={`${styles.container} ${styles.introGrid}`}>
+        <div className={`site-container ${styles.introGrid}`}>
           <div className={styles.intro}>
             <p className={styles.eyebrow}>हाम्रो पहिचान</p>
             <h2 id="identity-title">भक्ति, ज्ञान र सेवाको मार्ग</h2>
@@ -63,7 +63,7 @@ export default function AboutPage() {
       </section>
 
       <section className={`${styles.section} ${styles.welfare}`} aria-labelledby="welfare-title">
-        <div className={styles.container}>
+        <div className="site-container">
           <div className={styles.welfareIntro}>
             <p className={styles.eyebrow}>हाम्रो मूल भावना</p>
             <h2 id="welfare-title">सम्पूर्ण मानव जातिको कल्याण</h2>
@@ -84,13 +84,13 @@ export default function AboutPage() {
       </section>
 
       <section className={`${styles.section} ${styles.commitmentSection} mandala-section motif-lattice`} aria-labelledby="commitment-title">
-        <div className={`${styles.container} ${styles.commitment}`}>
+        <div className={`site-container ${styles.commitment}`}>
           <div className={styles.commitmentIntro}>
             <p className={styles.eyebrow}>हाम्रो संकल्प</p>
             <h2 id="commitment-title">हाम्रो महान् संकल्प</h2>
             <span className={styles.rule} aria-hidden="true" />
             <p className={styles.motto}>{clean(commitment[3]).replace(/[“”]/g, "")}</p>
-            <p>{clean(commitment[4])}</p>
+            <p className={styles.mottoTranslation}>{clean(commitment[4])}</p>
             <p className={styles.closing}>{clean(commitment[5])}</p>
           </div>
           <div className={`${styles.quote} ${styles.commitmentQuote}`}>

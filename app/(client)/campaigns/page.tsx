@@ -68,7 +68,7 @@ function InitiativeCard({ initiative }: { initiative: Initiative }) {
 }
 
 export default function CampaignsPage() {
-  return <main id="main-content" className="programs-page">
+  return <main id="main-content" className="programs-page campaigns-page">
     <section className="programs-hero"><div className="site-container">
       <h1>हाम्रा अभियान</h1>
       <span className="programs-rule" aria-hidden="true" />

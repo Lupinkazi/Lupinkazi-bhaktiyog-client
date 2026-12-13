@@ -1,5 +1,5 @@
 .page { background: #fcf8f1; color: #422c22; }
-.inner { width: min(90%, 1296px); margin-inline: auto; }
+.inner { font-size: 1.1875rem; }
 section.inner { padding-block: clamp(48px, 6vw, 88px); }
 .page small { color: #886019; font-weight: 700; }
 .page .inner h2 { margin: 0 0 6px; font-size: 48px; }
@@ -90,7 +90,7 @@ section.inner { padding-block: clamp(48px, 6vw, 88px); }
   border-radius: 999px;
   background: #fff;
   color: #6c574a;
-  font-size: 14px;
+  font-size: 1rem;
   white-space: nowrap;
 }
 .galleryGrid {
@@ -118,9 +118,9 @@ section.inner { padding-block: clamp(48px, 6vw, 88px); }
 }
 .photoButton img { object-fit: cover; transition: transform 220ms ease-out; }
 .caption { padding-block: 14px 0; }
-.category { margin: 0; color: #886019; font-size: 14px; font-weight: 700; line-height: 1.6; }
-.caption h3 { margin: 5px 0 4px; color: #422c22; font-size: 21px; line-height: 1.55; }
-.page .caption .summary { color: #6c574a; font-size: 16px; line-height: 1.75; }
+.category { margin: 0; color: #886019; font-size: 1rem; font-weight: 700; line-height: 1.6; }
+.caption h3 { margin: 5px 0 4px; color: #422c22; font-size: 1.4375rem; line-height: 1.55; }
+.page .caption .summary { color: #6c574a; font-size: 1.125rem; line-height: 1.75; }
 .lightbox {
   position: fixed;
   inset: 0;
@@ -146,7 +146,7 @@ section.inner { padding-block: clamp(48px, 6vw, 88px); }
   background: rgb(36 22 15 / 86%);
 }
 .lightboxHeader { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; margin-block-end: 14px; }
-.lightboxCount { margin: 0; color: #eadac7; font-size: 14px; }
+.lightboxCount { margin: 0; color: #eadac7; font-size: 1rem; }
 .lightboxFigure {
   display: grid;
   min-height: 0;

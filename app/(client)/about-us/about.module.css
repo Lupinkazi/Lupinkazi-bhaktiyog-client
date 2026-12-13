@@ -25,23 +25,22 @@
 .heroRule { margin: 0 auto 20px; }
 .heroContent .heroLead { font-size: 1.25rem; font-weight: 400; text-shadow: 0 1px 3px rgb(36 22 15 / 55%); text-wrap: balance; }
 
-.container { width: min(100% - 96px, 1320px); margin-inline: auto; }
 .section { padding-block: 88px; }
 .about h2, .about h3 { font-weight: 400; }
 .about h2 { margin: 0; font-size: clamp(1.875rem, 1.35rem + 1.9vw, 3rem); text-wrap: balance; }
 .about p { margin: 0; }
-.about .eyebrow { color: var(--color-gold-deep); font-size: .875rem; font-weight: 600; line-height: 1.6; }
+.about .eyebrow { color: var(--color-gold-deep); font-size: 1.125rem; font-weight: 600; line-height: 1.6; }
 .introGrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 4.7vw, 68px); align-items: start; }
 .intro { display: flex; max-width: 800px; flex-direction: column; gap: 24px; }
-.lead { font-size: 1.25rem; }
-.quote { margin: 0; padding: 32px; border-radius: 24px; background: var(--color-gold-soft); color: var(--color-maroon); font-family: var(--font-nepali-sans), "Nirmala UI", Mangal, system-ui, sans-serif; font-size: clamp(1.3rem, 1.8vw, 1.625rem); line-height: 1.7; }
+.intro > p:not([class]), .welfareIntro > p:not([class]), .lead { font-size: 1.25rem; }
+.quote { margin: 0; padding: 32px; border-radius: 24px; background: var(--color-gold-soft); color: var(--color-maroon); font-family: var(--font-nepali-sans), "Nirmala UI", Mangal, system-ui, sans-serif; font-size: clamp(1.5rem, 1.25rem + .8vw, 1.875rem); line-height: 1.7; }
 .institution { padding: 32px; border: 1px solid var(--color-hairline-soft); border-radius: 16px; background: var(--color-surface); }
 .institution h2 { margin: 16px 0; font-size: 1.625rem; }
 .institution dl { margin: 0; border-top: 1px solid var(--color-hairline); }
 .institution dl div { padding: 16px 0; border-bottom: 1px solid var(--color-hairline-soft); }
 .institution dl div:last-child { padding-bottom: 0; border-bottom: 0; }
-.institution dt { color: var(--color-muted); font-size: .875rem; font-weight: 600; }
-.institution dd { margin: 4px 0 0; color: var(--color-ink); }
+.institution dt { color: var(--color-muted); font-size: 1.125rem; font-weight: 600; }
+.institution dd { font-size: 1.25rem; margin: 4px 0 0; color: var(--color-ink); }
 .welfare { background: var(--color-sand); }
 .welfareIntro { display: flex; max-width: 900px; margin: 0 auto; flex-direction: column; gap: 16px; text-align: center; }
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.8vw, 55px); margin-top: 48px; }
@@ -55,17 +54,18 @@
 .commitmentIntro { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .commitmentIntro .rule { width: 64px; }
 .commitmentIntro .motto { color: var(--color-maroon); font-family: var(--font-nepali-sans), "Nirmala UI", Mangal, system-ui, sans-serif; font-size: clamp(1.75rem, 2.5vw, 2.25rem); line-height: 1.4; }
-.commitmentIntro .closing { color: var(--color-muted); font-size: .875rem; }
+.mottoTranslation { font-size: 1.375rem; }
+.commitmentIntro .closing { color: var(--color-muted); font-size: 1.125rem; }
 .commitmentQuote blockquote { margin: 0; }
 .quoteMark { display: block; height: 36px; color: var(--color-maroon); font-size: 2.5rem; line-height: 1; }
 .quoteFooter { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-hairline); color: var(--color-body); font-family: var(--font-nepali-sans), sans-serif; font-size: 1.0625rem; line-height: 1.8; }
+.quoteFooter > p:last-child { font-size: 1.25rem; }
 .quoteFooter .foundationName { margin-bottom: 24px; color: var(--color-ink); font-weight: 600; }
 .about :global(.contact-callout) h2 { margin-bottom: 8px; color: var(--color-on-dark); font-size: clamp(1.7rem, 1.25rem + 1vw, 2.25rem); }
 .about :global(.contact-callout) :global(.site-button) { gap: 6px; }
 
 @media (max-width: 1100px) {
   .section { padding-block: 64px; }
-  .container { width: min(100% - 64px, 1320px); }
 }
 
 @media (max-width: 900px) {
@@ -75,7 +75,6 @@
 }
 
 @media (max-width: 767px) {
-  .container { width: calc(100% - 40px); }
   .section { padding-block: 48px; }
   .hero { min-height: 280px; }
   .heroContent .heroLead, .lead { font-size: 1.1rem; }
@@ -85,10 +84,6 @@
   .commitment { gap: 32px; }
   .commitmentIntro { gap: 18px; }
   .about :global(.contact-callout) { padding-block: 48px; }
-}
-
-@media (max-width: 359px) {
-  .container { width: calc(100% - 32px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -110,7 +105,7 @@
 
 .intro .valuesLine {
   margin: 20px 0 0;
-  font-size: 1rem;
+  font-size: 1.25rem;
   line-height: 1.85;
   color: var(--color-muted);
   text-wrap: pretty;

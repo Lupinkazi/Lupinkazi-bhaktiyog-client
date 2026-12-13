@@ -8,7 +8,7 @@
 .mission p, .mission blockquote, .mission figure { margin: 0; }
 .mission h1, .mission h2 { margin: 0; font-weight: 700; }
 .mission h2 { font-size: var(--mission-heading-type); }
-.mission .eyebrow { color: var(--color-gold-deep); font-size: .875rem; font-weight: 600; }
+.mission .eyebrow { color: var(--color-gold-deep); font-size: 1.125rem; font-weight: 600; }
 
 .hero {
   display: grid;
@@ -75,6 +75,7 @@
   text-align: center;
 }
 .motto { color: var(--color-maroon); font-size: var(--mission-heading-type); font-weight: 700; line-height: 1.4; }
+.missionBody, .translation { font-size: 1.25rem; }
 .translation, .visionLead { color: var(--color-muted); }
 
 .vision { padding-block: clamp(3rem, 5.56vw, 5rem) 31px; }

@@ -5,7 +5,7 @@ import Hero from "@/components/client/Hero/hero";
 import { ContactCallout, SectionHeading } from "@/components/client/Content";
 
 export default function HomePage() {
-  return <main id="main-content">
+  return <main id="main-content" className="home-page">
     <Hero />
     <section className="home-intro mandala-section">
       <div className="site-container intro-grid">

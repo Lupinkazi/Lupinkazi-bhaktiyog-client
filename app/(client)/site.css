@@ -914,3 +914,43 @@
   }
   .site-nav-links { max-height: calc(100dvh - 72px); }
 }
+
+/* Keep the public site's rem-based type hierarchy proportional on large displays. */
+@media (min-width: 80em) {
+  html:has(.foundation-site) {
+    font-size: clamp(106.25%, calc(75% + 0.45vw), 150%);
+  }
+
+  .site-container { width: min(100% - 96px, 82.5rem); }
+  .site-nav { min-height: 5.5rem; }
+  .site-brand-mark, .footer-brand img { width: 4.25rem; height: 4.25rem; }
+  .site-brand strong { font-size: 1.125rem; }
+  .site-brand small { font-size: .875rem; }
+  .footer-grid > div:first-child { max-width: 24rem; }
+  .foundation-site [id] { scroll-margin-top: 6.25rem; }
+}
+
+.campaigns-page .programs-section-heading .programs-eyebrow,
+.campaigns-page .campaign-label {
+  font-size: 1.125rem;
+}
+
+.campaigns-page .campaign-details :is(p, ul, ol) {
+  font-size: 1.25rem;
+}
+
+.campaigns-page .campaign-details blockquote {
+  font-size: 1.375rem;
+}
+
+.home-page :is(.section-eyebrow, .planned-label) {
+  font-size: 1.125rem;
+}
+
+.home-page :is(.intro-copy, .feature-card-content, .home-gallery-card) > p {
+  font-size: 1.25rem;
+}
+
+.home-page .intro-copy > .intro-lead {
+  font-size: 1.4375rem;
+}
