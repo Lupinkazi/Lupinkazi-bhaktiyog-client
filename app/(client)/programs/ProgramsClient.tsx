@@ -42,9 +42,11 @@ function ProgramCard({ program }: { program: Program }) {
 }
 
 export default function ProgramsClient({
-  initialPrograms,
+  initialPrograms, livePager, pastPager,
 }: {
   initialPrograms: Program[];
+  livePager: React.ReactNode;
+  pastPager: React.ReactNode;
 }) {
   const programs = initialPrograms;
   const livePrograms = programs.filter((program) => program.status === "live");
@@ -82,6 +84,7 @@ export default function ProgramsClient({
             </div>
           )}
         </div>
+        {livePager}
       </section>
       <section className={styles.archiveSection} aria-labelledby="past-programs-title">
         <div className="site-container">
@@ -111,6 +114,7 @@ export default function ProgramsClient({
             ))}
           </ul>
         </div>
+        {pastPager}
       </section>
     </>
   );

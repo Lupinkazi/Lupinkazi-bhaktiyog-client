@@ -15,13 +15,10 @@ function galleryLoader({ src, width }: ImageLoaderProps) {
   return encodeURI((process.env.NEXT_PUBLIC_BASE_PATH || "") + src.replace(".webp", `-${size}.webp`));
 }
 
-export default function Gallery({entries}: {entries: Record<string,string>[]}) {
-  const filters = ["सबै तस्बिर", ...new Set(entries.map((entry) => entry.category))];
-  const [choice, setFilter] = useState(filters[0]);
-  const filter = filters.includes(choice) ? choice : filters[0];
+export default function Gallery({entries,children}: {entries: Record<string,string>[]; children: React.ReactNode}) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const visible = entries.filter(({ category }) => filter === filters[0] || category === filter);
+  const visible = entries;
   
   // Find selected entry by ID for stable selection during updates
   const selectedIndex = selectedId !== null 
@@ -63,13 +60,7 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
   return (
     <>
       <div className={styles.filterBar}>
-        <div className={styles.filters} role="group" aria-label="तस्बिरको वर्ग">
-          {filters.map((label) => (
-            <button key={label} type="button" aria-pressed={filter === label} onClick={() => setFilter(label)}>
-              {label}
-            </button>
-          ))}
-        </div>
+        {children}
         <p className={styles.resultCount} aria-live="polite">
           {formatNepaliDigits(visible.length)} तस्बिर
         </p>

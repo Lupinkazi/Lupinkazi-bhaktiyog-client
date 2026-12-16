@@ -9,10 +9,14 @@ export const metadata = {
   description: "फाउण्डेशनका कार्यक्रम र सेवामूलक गतिविधिबारे जानकारी।",
 };
 
-export default async function ProgramsPage({searchParams}: {searchParams: Promise<{cursor?: string; program?: string}>}) {
+export default async function ProgramsPage({searchParams}: {searchParams: Promise<{cursor?: string; live?: string; program?: string}>}) {
   const query = await searchParams;
   const {cursor} = query;
-  const {rows: programs,next} = await contentPage("programs",cursor);
+  const [live,past] = await Promise.all([
+    contentPage("programs",query.live,false,"live"),
+    contentPage("programs",cursor,false,"past"),
+  ]);
+  const programs = [...live.rows,...past.rows];
 
   const target = query.program && !programs.some(p => p.id === query.program)
     ? await getContentById("programs",query.program) : null;
@@ -22,8 +26,10 @@ export default async function ProgramsPage({searchParams}: {searchParams: Promis
         title="कार्यक्रम"
         lead="फाउण्डेशनका कार्यक्रम र सेवामूलक गतिविधिबारे जानकारी लिनुहोस्।"
       />
-      <ProgramsClient initialPrograms={target ? [target,...programs] : programs} />
-      <ContentPager next={next} cursor={cursor} />
+      <ProgramsClient initialPrograms={target ? [target,...programs] : programs}
+        livePager={<ContentPager param="live" next={live.next} cursor={query.live} other={cursor ? {cursor} : undefined} />}
+        pastPager={<ContentPager next={past.next} cursor={cursor} other={query.live ? {live:query.live} : undefined} />}
+      />
       <ContactCallout
         heading="कार्यक्रममा सहभागी हुन हामीसँग जोडिनुहोस्"
         description="सहभागिता तथा कार्यक्रमसम्बन्धी जानकारीका लागि हामीलाई सम्पर्क गर्नुहोस्।"

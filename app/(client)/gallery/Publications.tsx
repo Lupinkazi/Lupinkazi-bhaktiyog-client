@@ -1,9 +1,13 @@
+import CategoryFilters, { type FilterQuery } from "@/components/client/CategoryFilters";
 import ContentPager from "@/components/client/ContentPager";
-import { contentPage } from "@/lib/server/content";
+import { categories, contentPage } from "@/lib/server/content";
 import PublicationsClient from "./PublicationsClient";
 
-export default async function Publications({cursor}: {cursor?: string}) {
-  const {rows: works,next} = await contentPage("publications",cursor);
+export default async function Publications({cursor,category,groups}: FilterQuery) {
+  const [{rows: works,next}, catalog] = await Promise.all([
+    contentPage("publications",cursor,false,category),
+    categories("publications",groups),
+  ]);
   
   // Transform to public format
   const publicWorks = works.map((work) => ({
@@ -14,5 +18,5 @@ export default async function Publications({cursor}: {cursor?: string}) {
     description: work.description || "",
   }));
   
-  return <><PublicationsClient initialWorks={publicWorks} /><ContentPager next={next} cursor={cursor} /></>;
+  return <><CategoryFilters {...catalog} category={category} all="सबै कृतिहरू" /><PublicationsClient initialWorks={publicWorks} /><ContentPager next={next} cursor={cursor} category={category} /></>;
 }

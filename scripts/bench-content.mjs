@@ -1,3 +1,4 @@
+import * as crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
@@ -17,8 +18,9 @@ for (const size of [100, 1000, 5000]) {
         reads++;
         return data.get(key) ?? null;
       },
-      async list({cursor = '0', limit = 1000}) {
+      async list({prefix,cursor = '0', limit = 1000}) {
         lists++;
+        const keys = [...data.keys()].filter(k=>k.startsWith(prefix)).sort();
         const end = Number(cursor) + limit;
         return {keys: keys.slice(Number(cursor), end).map(name => ({name})),
           list_complete: end >= keys.length, cursor: String(end)};
@@ -26,7 +28,7 @@ for (const size of [100, 1000, 5000]) {
       async put(key, value) { data.set(key, JSON.parse(value)); }
     };
     const modules = {
-      'server-only': {}, 'next/server': {connection: async () => {}},
+      'node:crypto':crypto, 'server-only': {}, 'next/server': {connection: async () => {}},
       react: {cache: fn => fn},
       '@opennextjs/cloudflare': {getCloudflareContext: () => ({env: {ADMIN_CONTENT: kv}})}
     };
@@ -46,7 +48,15 @@ for (const size of [100, 1000, 5000]) {
     put({...first, title:'edited'});
     put({id:second.id,__deleted:true});
     for(let i=2;i<size;i++) put({...first,id:'test-'+i,...(i%11===0?{__deleted:true}:{})});
-    const keys = [...data.keys()].sort();
+    const expected = [...data.values()].filter(v=>!v.__deleted).length;
+    if (!baseline) {
+      for (const row of [...data.values()]) {
+        if (row.__deleted) continue;
+        if (row.id==='test-98') row.status='live';
+        await content.persist('programs',row.id,row);
+      }
+      reads = calls = 0;
+    }
     const heap = process.memoryUsage().heapUsed;
     const cpu = process.cpuUsage();
     const start = performance.now();
@@ -56,9 +66,10 @@ for (const size of [100, 1000, 5000]) {
     console.log(JSON.stringify({size,baseline,reads,lists,calls,ms:ms.toFixed(2),nodeCpuUs:elapsed.user+elapsed.system,
       heapDelta:process.memoryUsage().heapUsed-heap,bytes:Buffer.byteLength(JSON.stringify(rows))}));
     if (!baseline) {
-      assert(reads <= 30 && lists === 1);
+      assert(reads <= 24 && lists === 2);
       await content.programSummaries();
-      assert.equal(lists,1);
+      assert.equal(lists,2);
+      assert(rows.some(r=>r.id==="test-98"));
       const all = [];
       let cursor;
       do {
@@ -69,7 +80,7 @@ for (const size of [100, 1000, 5000]) {
       assert.equal(all[0].title,'edited');
       assert(!all.some(row=>row.id===second.id));
       assert.equal(new Set(all.map(row=>row.id)).size,all.length);
-      assert.equal(all.length,modules['./programs'].programs.length-2+[...data.values()].filter(v=>!v.__deleted).length);
+      assert.equal(all.length,modules['./programs'].programs.length-2+expected);
       await content.persist('programs', first.id, null);
       assert(!(await content.programSummaries()).some(row=>row.id===first.id));
       assert.equal(await content.getContentById('programs',first.id),null);
