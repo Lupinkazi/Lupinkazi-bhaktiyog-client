@@ -37,22 +37,31 @@ class MemoryStorage {
   }
 }
 
+// Staging operation counts, never keys, values or request headers.
+function count(op: string, units = 1) {
+  if (process.env.BHAKTI_METRICS === "staging") console.info("by-op",op,units);
+}
+
 class KVStorage {
   constructor(private kv: KVNamespace) {}
 
   async get(key: string) {
+    count("read");
     return this.kv.get<StorageValue>(key, {type: "json"});
   }
 
   async many(keys: string[]) {
+    count("read",keys.length);
     return this.kv.get<StorageValue>(keys, {type: "json"});
   }
 
   async put(key: string, value: StorageValue) {
+    count("write");
     await this.kv.put(key, JSON.stringify(value ?? TOMBSTONE));
   }
 
   async page(prefix: string, cursor: string | undefined, limit: number) {
+    count("list");
     const result = await this.kv.list({prefix, cursor, limit});
     return {keys: result.keys.map(k => k.name), next: result.list_complete ? undefined : result.cursor};
   }

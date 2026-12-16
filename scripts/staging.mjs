@@ -14,6 +14,9 @@ const path = 'wrangler.staging.local.toml';
 const config = readFileSync('wrangler.staging.template.toml','utf8').replace('STAGING_NAMESPACE_ID',id);
 assert(!/^(?:routes?|custom_domain|account_id|vars|env)\b/m.test(config));
 assert(!forbidden.some(value=>config.includes(value)));
+assert.equal(config.match(/^service = "(.+)"/m)?.[1],'bhaktiyog-foundation-staging');
+assert.equal(config.match(/^name = "(.+)"/m)?.[1],'bhaktiyog-foundation-staging');
+assert.equal(config.match(/^bucket_name = "(.+)"/m)?.[1],'bhaktiyog-staging-images');
 if (mode === 'prepare') {
   writeFileSync(path,config);
 } else {
