@@ -1,11 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ExternalLink, Play, Radio } from "lucide-react";
 import { FaFacebookF } from "react-icons/fa";
 import { isAdminUploadedImage } from "@/lib/client/image-utils";
-import { useContentSync } from "@/lib/client/use-content-sync";
 import { facebookPageUrl } from "@/data/site-content";
 import styles from "./programs.module.css";
 
@@ -48,20 +46,7 @@ export default function ProgramsClient({
 }: {
   initialPrograms: Program[];
 }) {
-  const [programs, setPrograms] = useState<Program[]>(initialPrograms);
-
-  // Sync with server when initialPrograms updates after router.refresh()
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPrograms(initialPrograms);
-  }, [initialPrograms]);
-
-  // Setup automatic content synchronization
-  useContentSync({
-    section: "programs",
-    pollingInterval: 45000, // 45 seconds
-  });
-
+  const programs = initialPrograms;
   const livePrograms = programs.filter((program) => program.status === "live");
   const pastPrograms = programs.filter((program) => program.status === "past");
 

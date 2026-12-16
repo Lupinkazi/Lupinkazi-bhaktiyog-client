@@ -17,7 +17,8 @@ function galleryLoader({ src, width }: ImageLoaderProps) {
 
 export default function Gallery({entries}: {entries: Record<string,string>[]}) {
   const filters = ["सबै तस्बिर", ...new Set(entries.map((entry) => entry.category))];
-  const [filter, setFilter] = useState(filters[0]);
+  const [choice, setFilter] = useState(filters[0]);
+  const filter = filters.includes(choice) ? choice : filters[0];
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const visible = entries.filter(({ category }) => filter === filters[0] || category === filter);
@@ -39,17 +40,9 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
   // If selected photograph was deleted, close lightbox gracefully
   useEffect(() => {
     if (selectedId !== null && selectedIndex === -1) {
-      setSelectedId(null);
       dialog.current?.close();
     }
   }, [selectedId, selectedIndex]);
-
-  // If selected category no longer exists, fall back to "all"
-  useEffect(() => {
-    if (filter !== filters[0] && !filters.includes(filter)) {
-      setFilter(filters[0]);
-    }
-  }, [filter, filters]);
 
   function move(offset: number) {
     if (selectedIndex === null || selectedIndex < 0) return;

@@ -3,15 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useContentSync } from "@/lib/client/use-content-sync";
 import { usePathname } from "next/navigation";
 import { Clapperboard, Menu, Play, X } from "lucide-react";
 import { isAdminUploadedImage } from "@/lib/client/image-utils";
 
 type Program = {
   id: string;
-  title: string;
   shortTitle: string;
-  videoUrl: string;
   thumbnail: string;
   status: "live" | "past";
 };
@@ -39,7 +38,7 @@ function ProgramShortcut({
     <li className="heroProgramItem">
       <Link
         className="heroProgramLink"
-        href={`/programs#program-${program.id}`}
+        prefetch={false} href={`/programs#program-${program.id}`}
         aria-label={`कार्यक्रम पृष्ठमा हेर्नुहोस्: ${program.shortTitle}`}
         onClick={onSelect}
       >
@@ -112,6 +111,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
   const programsButton = useRef<HTMLButtonElement>(null);
   const programsPanel = useRef<HTMLElement>(null);
   const pathname = (usePathname() ?? "/").replace(/\/$/, "") || "/";
+  useContentSync(pathname);
   const showProgramsShortcut = pathname !== "/programs";
 
   const livePrograms = programs.filter((program) => program.status === "live");
@@ -261,7 +261,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
         </button>
         <div id="site-navigation" className={`site-nav-links ${open ? "is-open" : ""}`}>
           {links.map(([label, href], index) => (
-            <Link key={href} href={href} onClick={closeMenus} className={index === links.length - 1 ? "site-button site-button-primary nav-contact" : "site-nav-link"} aria-current={pathname === href.split("#")[0] ? "page" : undefined}>{label}</Link>
+            <Link prefetch={false} key={href} href={href} onClick={closeMenus} className={index === links.length - 1 ? "site-button site-button-primary nav-contact" : "site-nav-link"} aria-current={pathname === href.split("#")[0] ? "page" : undefined}>{label}</Link>
           ))}
         </div>
       </nav>

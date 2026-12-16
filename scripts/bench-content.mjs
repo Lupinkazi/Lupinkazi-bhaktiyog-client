@@ -1,0 +1,78 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { strict as assert } from 'node:assert';
+import ts from 'typescript';
+
+for (const size of [100, 1000, 5000]) {
+  for (const baseline of [true, false]) {
+    const data = new Map();
+    let reads = 0, lists = 0, calls = 0;
+    const kv = {
+      async get(key) {
+        calls++;
+        if (Array.isArray(key)) {
+          reads += key.length;
+          return new Map(key.map(k => [k, data.get(k) ?? null]));
+        }
+        reads++;
+        return data.get(key) ?? null;
+      },
+      async list({cursor = '0', limit = 1000}) {
+        lists++;
+        const end = Number(cursor) + limit;
+        return {keys: keys.slice(Number(cursor), end).map(name => ({name})),
+          list_complete: end >= keys.length, cursor: String(end)};
+      },
+      async put(key, value) { data.set(key, JSON.parse(value)); }
+    };
+    const modules = {
+      'server-only': {}, 'next/server': {connection: async () => {}},
+      react: {cache: fn => fn},
+      '@opennextjs/cloudflare': {getCloudflareContext: () => ({env: {ADMIN_CONTENT: kv}})}
+    };
+    function load(file) {
+      const source = baseline ? execFileSync('git', ['show', 'b6790c6:' + file], {encoding:'utf8'}) : readFileSync(file,'utf8');
+      const result = {};
+      const js = ts.transpile(source, {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022});
+      new Function('exports','require',js)(result, name => modules[name]);
+      return result;
+    }
+    modules['./programs'] = load('data/programs.ts');
+    modules['@/data/content-seed'] = load('data/content-seed.ts');
+    modules['./storage'] = load('lib/server/storage.ts');
+    const content = load('lib/server/content.ts');
+    const [first,second] = modules['./programs'].programs;
+    const put = row => data.set('programs/'+row.id+'.json',row);
+    put({...first, title:'edited'});
+    put({id:second.id,__deleted:true});
+    for(let i=2;i<size;i++) put({...first,id:'test-'+i,...(i%11===0?{__deleted:true}:{})});
+    const keys = [...data.keys()].sort();
+    const heap = process.memoryUsage().heapUsed;
+    const cpu = process.cpuUsage();
+    const start = performance.now();
+    const rows = baseline ? (await Promise.all([content.listContent('programs'),content.listContent('programs')]))[0] : await content.programSummaries();
+    const ms = performance.now()-start;
+    const elapsed = process.cpuUsage(cpu);
+    console.log(JSON.stringify({size,baseline,reads,lists,calls,ms:ms.toFixed(2),nodeCpuUs:elapsed.user+elapsed.system,
+      heapDelta:process.memoryUsage().heapUsed-heap,bytes:Buffer.byteLength(JSON.stringify(rows))}));
+    if (!baseline) {
+      assert(reads <= 30 && lists === 1);
+      await content.programSummaries();
+      assert.equal(lists,1);
+      const all = [];
+      let cursor;
+      do {
+        const page = await content.contentPage('programs',cursor,true);
+        all.push(...page.rows);
+        cursor = page.next;
+      } while(cursor);
+      assert.equal(all[0].title,'edited');
+      assert(!all.some(row=>row.id===second.id));
+      assert.equal(new Set(all.map(row=>row.id)).size,all.length);
+      assert.equal(all.length,modules['./programs'].programs.length-2+[...data.values()].filter(v=>!v.__deleted).length);
+      await content.persist('programs', first.id, null);
+      assert(!(await content.programSummaries()).some(row=>row.id===first.id));
+      assert.equal(await content.getContentById('programs',first.id),null);
+    }
+  }
+}

@@ -1,11 +1,11 @@
-import { listContent } from "@/lib/server/content";
+import { contentPage } from "@/lib/server/content";
 import { NextResponse } from "next/server";
 
-export const runtime = "edge";
 
-export async function GET() {
+
+export async function GET(request: Request) {
   try {
-    const publications = await listContent("publications");
+    const {rows: publications,next} = await contentPage("publications",new URL(request.url).searchParams.get("cursor") || undefined);
     
     // Return only public fields
     const publicData = publications.map((pub) => ({
@@ -18,6 +18,7 @@ export async function GET() {
 
     return NextResponse.json(publicData, {
       headers: {
+        ...(next ? {"X-Next-Cursor":next} : {}),
         "Cache-Control": "no-store, max-age=0",
       },
     });

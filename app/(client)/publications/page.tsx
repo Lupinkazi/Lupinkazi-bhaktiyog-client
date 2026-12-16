@@ -7,14 +7,14 @@ export const metadata = {
   description: "भक्ति, संस्कार र दर्शनका विषयमा फाउण्डेशनद्वारा प्रकाशित कृतिहरूको सङ्ग्रह।",
 };
 
-export default function PublicationsPage() {
+export default async function PublicationsPage({searchParams}: {searchParams: Promise<{cursor?: string}>}) {
   return (
     <main id="main-content" className={styles.page}>
       <PageHero title="कृतिहरू" lead="भक्ति, संस्कार र दर्शनका विषयमा फाउण्डेशनद्वारा प्रकाशित कृतिहरू हेर्नुहोस्।" />
       <section id="publications" className={`site-container ${styles.inner}`}>
         <small>कृतिहरू</small>
         <h2>हाम्रा कृतिहरू</h2>
-        <Publications />
+        <Publications cursor={(await searchParams).cursor} />
       </section>
       <ContactCallout />
     </main>

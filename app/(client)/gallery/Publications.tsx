@@ -1,8 +1,9 @@
-import { listContent } from "@/lib/server/content";
+import ContentPager from "@/components/client/ContentPager";
+import { contentPage } from "@/lib/server/content";
 import PublicationsClient from "./PublicationsClient";
 
-export default async function Publications() {
-  const works = await listContent("publications");
+export default async function Publications({cursor}: {cursor?: string}) {
+  const {rows: works,next} = await contentPage("publications",cursor);
   
   // Transform to public format
   const publicWorks = works.map((work) => ({
@@ -13,5 +14,5 @@ export default async function Publications() {
     description: work.description || "",
   }));
   
-  return <PublicationsClient initialWorks={publicWorks} />;
+  return <><PublicationsClient initialWorks={publicWorks} /><ContentPager next={next} cursor={cursor} /></>;
 }

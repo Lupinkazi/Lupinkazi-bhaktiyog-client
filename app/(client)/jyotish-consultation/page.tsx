@@ -1,4 +1,5 @@
-import { listContent } from "@/lib/server/content";
+import ContentPager from "@/components/client/ContentPager";
+import { contentPage } from "@/lib/server/content";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactCallout, PageHero } from "@/components/client/Content";
@@ -14,7 +15,9 @@ import ConsultationClient, {
 } from "./ConsultationClient";
 import styles from "./jyotish-consultation.module.css";
 
-export default async function JyotishConsultationPage() {
+export default async function JyotishConsultationPage({searchParams}: {searchParams: Promise<{cursor?: string; program?: string}>}) {
+  const query = await searchParams;
+  const {cursor} = query;
   const icons: Record<string, typeof Heart> = {
     Heart,
     Clock3,
@@ -25,7 +28,8 @@ export default async function JyotishConsultationPage() {
     Flame,
     CircleSlash2,
   };
-  const consultationTopics = (await listContent("jyotish-consultation")).map(
+  const {rows,next} = await contentPage("jyotish-consultation",cursor);
+  const consultationTopics = rows.map(
     (row) => ({
       title: row.title,
       description: row.description,
@@ -76,6 +80,7 @@ export default async function JyotishConsultationPage() {
             </p>
           </header>
           <ConsultationClient initialTopics={consultationTopics} />
+      <ContentPager next={next} cursor={cursor} />
         </div>
       </section>
 
