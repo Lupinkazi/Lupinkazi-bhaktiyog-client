@@ -7,7 +7,7 @@ import ts from 'typescript';
 for (const size of [100, 1000, 5000]) {
   for (const baseline of [true, false]) {
     const data = new Map();
-    let reads = 0, lists = 0, calls = 0;
+    let reads = 0, lists = 0, calls = 0, failKey;
     const kv = {
       async get(key) {
         calls++;
@@ -25,15 +25,18 @@ for (const size of [100, 1000, 5000]) {
         return {keys: keys.slice(Number(cursor), end).map(name => ({name})),
           list_complete: end >= keys.length, cursor: String(end)};
       },
-      async put(key, value) { data.set(key, JSON.parse(value)); }
+      async put(key, value) {
+        if (key === failKey) throw new Error('synthetic interrupted write');
+        data.set(key, JSON.parse(value));
+      }
     };
     const modules = {
       'node:crypto':crypto, 'server-only': {}, 'next/server': {connection: async () => {}},
       react: {cache: fn => fn},
       '@opennextjs/cloudflare': {getCloudflareContext: () => ({env: {ADMIN_CONTENT: kv}})}
     };
-    function load(file) {
-      const source = baseline ? execFileSync('git', ['show', 'b6790c6:' + file], {encoding:'utf8'}) : readFileSync(file,'utf8');
+    function load(file, legacy = baseline) {
+      const source = legacy ? execFileSync('git', ['show', 'b6790c6:' + file], {encoding:'utf8'}) : readFileSync(file,'utf8');
       const result = {};
       const js = ts.transpile(source, {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022});
       new Function('exports','require',js)(result, name => modules[name]);
@@ -81,6 +84,38 @@ for (const size of [100, 1000, 5000]) {
       assert(!all.some(row=>row.id===second.id));
       assert.equal(new Set(all.map(row=>row.id)).size,all.length);
       assert.equal(all.length,modules['./programs'].programs.length-2+expected);
+      // Load the actual original reader against the same indexed namespace.
+      const storage = modules['./storage'];
+      modules['./storage'] = load('lib/server/storage.ts',true);
+      const legacy = load('lib/server/content.ts',true);
+      modules['./storage'] = storage;
+      assert.deepEqual((await legacy.listContent('programs')).map(row=>row.id),all.map(row=>row.id));
+      for (const status of ['live','past']) {
+        const ids = [];
+        let after;
+        do {
+          const page = await content.contentPage('programs',after,false,status);
+          ids.push(...page.rows.map(r=>r.id));
+          after = page.next;
+        } while(after);
+        assert.deepEqual(ids,all.filter(r=>r.status===status).map(r=>r.id));
+      }
+      // Pointer is written first. Simulate failure of the authoritative write.
+      failKey = 'gallery/interrupted.json';
+      const entry = {id:'interrupted',title:'synthetic',category:'retry'};
+      await assert.rejects(content.persist('gallery',entry.id,entry),/interrupted write/);
+      const filtered = async category => (await content.contentPage('gallery',undefined,false,category)).rows;
+      assert.equal((await filtered('retry')).length,0);
+      failKey = undefined;
+      await content.persist('gallery',entry.id,entry);
+      await content.persist('gallery',entry.id,entry);
+      assert.equal((await filtered('retry')).length,1);
+      await Promise.all(['a','b'].map(id=>content.persist('gallery',id,{...entry,id})));
+      assert.deepEqual((await filtered('retry')).map(r=>r.id),['a','b','interrupted']);
+      await content.persist('gallery',entry.id,{...entry,category:'changed'});
+      assert.equal((await filtered('retry')).length,2);
+      await content.persist('gallery',entry.id,null);
+      assert.equal((await filtered('changed')).length,0);
       await content.persist('programs', first.id, null);
       assert(!(await content.programSummaries()).some(row=>row.id===first.id));
       assert.equal(await content.getContentById('programs',first.id),null);
