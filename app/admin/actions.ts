@@ -19,7 +19,10 @@ export async function saveContent(section: Section, id: string, form: FormData):
     
     // Origin validation
     const request = await headers();
-    if (!request.get("origin") || new URL(request.get("origin")!).host !== request.get("host")) {
+    const origin = request.get("origin");
+    const host = request.get("host");
+    const local = host && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+    if (!host || (origin !== "https://" + host && !(local && origin === "http://" + host))) {
       return { success: false, error: "invalid_origin" };
     }
     
@@ -43,20 +46,7 @@ export async function saveContent(section: Section, id: string, form: FormData):
       }
       await persist(section, recordId, null);
       
-      // Revalidate paths
-      revalidatePath("/" + section);
-      revalidatePath("/admin");
-      if (section === "publications") {
-        revalidatePath("/publications");
-      }
-      if (section === "gallery") {
-        revalidatePath("/gallery");
-      }
-      if (section === "programs") {
-        revalidatePath("/", "page");
-        revalidatePath("/(client)", "layout");
-      }
-      
+      invalidate(section);
       return { success: true, operation: "delete", record: { ...existing, id: recordId } };
     }
     
@@ -140,23 +130,21 @@ export async function saveContent(section: Section, id: string, form: FormData):
     
     await persist(section, recordId, finalRecord);
     
-    // Revalidate paths
+    invalidate(section);
+    return { success: true, operation: "save", record: finalRecord };
+  } catch {
+    console.error("Admin save failed");
+    return { success: false, error: "storage" };
+  }
+}
+
+function invalidate(section: Section) {
+  // Persistence already succeeded; do not invite duplicate creates if revalidation fails.
+  try {
     revalidatePath("/" + section);
     revalidatePath("/admin");
-    if (section === "publications") {
-      revalidatePath("/publications");
-    }
-    if (section === "gallery") {
-      revalidatePath("/gallery");
-    }
-    if (section === "programs") {
-      revalidatePath("/", "page");
-      revalidatePath("/(client)", "layout");
-    }
-    
-    return { success: true, operation: "save", record: finalRecord };
-  } catch (error) {
-    console.error("Admin save error:", error);
-    return { success: false, error: "storage" };
+    if (section === "programs") revalidatePath("/(client)", "layout");
+  } catch {
+    console.error("Content revalidation failed", section);
   }
 }

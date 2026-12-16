@@ -9,16 +9,6 @@ export default function SignOut() {
     });
     
     if (response.ok) {
-      // Clear any cached data
-      if ('caches' in window) {
-        caches.keys().then(names => {
-          names.forEach(name => caches.delete(name));
-        });
-      }
-      
-      // Replace history to prevent back navigation
-      window.history.replaceState(null, "", "/login");
-      
       // Redirect to login
       window.location.replace("/login");
     }

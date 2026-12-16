@@ -1,135 +1,58 @@
 import { createHash } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-/**
- * Validate and process image using browser-compatible APIs
- * This works in both Node.js and Cloudflare Workers environments
- */
-async function processImage(source: ArrayBuffer, maxWidth: number, maxHeight: number): Promise<{ buffer: Uint8Array; format: string } | null> {
-  // In Cloudflare Workers environment, we can't use Sharp
-  // Instead, we'll validate the image and store it as-is or use Cloudflare Image Resizing
-  const ctx = getCloudflareContext();
-  
-  if (ctx?.env?.ADMIN_IMAGES) {
-    // Cloudflare Workers: validate image format only
-    const bytes = new Uint8Array(source);
-    
-    // Check magic bytes for supported formats
-    if (bytes.length < 12) return null;
-    
-    // JPEG: FF D8 FF
-    const isJPEG = bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF;
-    // PNG: 89 50 4E 47 0D 0A 1A 0A
-    const isPNG = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47;
-    // WebP: RIFF .... WEBP
-    const isWebP = bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
-                   bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
-    
-    if (!isJPEG && !isPNG && !isWebP) return null;
-    
-    const format = isJPEG ? "jpeg" : isPNG ? "png" : "webp";
-    
-    // Store original image - Cloudflare can resize on-the-fly via Image Resizing API
-    // or we accept larger files and rely on proper cache headers
-    return { buffer: bytes, format };
-  } else {
-    // Development environment: use Sharp for processing if available
-    try {
-      // Dynamic import with type assertion for optional dependency
-      const sharpModule = await import("sharp" as string).catch(() => null);
-      if (!sharpModule) {
-        // Sharp not available, fall back to basic validation
-        const bytes = new Uint8Array(source);
-        if (bytes.length < 12) return null;
-        
-        const isJPEG = bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF;
-        const isPNG = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47;
-        const isWebP = bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
-                       bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
-        
-        if (!isJPEG && !isPNG && !isWebP) return null;
-        const format = isJPEG ? "jpeg" : isPNG ? "png" : "webp";
-        return { buffer: bytes, format };
-      }
-      
-      const sharp = sharpModule.default;
-      const image = sharp(Buffer.from(source), { limitInputPixels: 40000000 });
-      const info = await image.metadata();
-      
-      if (!["jpeg", "png", "webp"].includes(info.format ?? "")) return null;
-      
-      const processed = await image
-        .rotate()
-        .resize({ width: maxWidth, height: maxHeight, fit: "inside", withoutEnlargement: true })
-        .webp({ quality: 86 })
-        .toBuffer();
-      
-      return { buffer: new Uint8Array(processed), format: "webp" };
-    } catch (error) {
-      console.error("Image processing failed:", error);
-      return null;
+// Inspect bounded headers, not decoded pixel buffers, in the Worker.
+function inspect(bytes: Uint8Array) {
+  const n = bytes.length;
+  if (n < 32) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, n);
+  const valid = (w: number, h: number) => w > 0 && h > 0 && w <= 12000 && h <= 12000 && w*h <= 40000000;
+  if (view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0x0d0a1a0a &&
+      view.getUint32(8) === 13 && view.getUint32(12) === 0x49484452 &&
+      n > 57 && view.getUint32(n-8) === 0x49454e44 &&
+      valid(view.getUint32(16),view.getUint32(20))) return "png";
+  if (view.getUint16(0) === 0xffd8 && view.getUint16(n-2) === 0xffd9) {
+    for (let i=2; i+10<n && bytes[i]===255;) {
+      const marker = bytes[i+1];
+      const len = view.getUint16(i+2);
+      if (len < 2 || i+2+len >= n || marker === 0xda) break;
+      if ([0xc0,0xc1,0xc2].includes(marker) && len >= 11 &&
+          valid(view.getUint16(i+7),view.getUint16(i+5))) return "jpeg";
+      i += len+2;
     }
   }
+  if (view.getUint32(0) !== 0x52494646 || view.getUint32(4,true)+8 !== n ||
+      view.getUint32(8) !== 0x57454250 || view.getUint32(16,true) > n-20) return null;
+  const kind = view.getUint32(12);
+  if (kind === 0x56503820 && bytes[23]===157 && bytes[24]===1 && bytes[25]===42 &&
+      valid(view.getUint16(26,true)&16383,view.getUint16(28,true)&16383)) return "webp";
+  const bits = view.getUint32(21,true);
+  if (kind === 0x5650384c && bytes[20]===47 && valid(1+(bits&16383),1+((bits>>>14)&16383))) return "webp";
+  if (kind === 0x56503858 && n>38 && valid(1+(view.getUint32(24,true)&0xffffff),1+(view.getUint32(27,true)&0xffffff))) return "webp";
+  return null;
 }
 
-async function saveImage(file: File, directory: string, maxWidth: number, maxHeight: number, apiPath: string) {
+async function saveImage(file: File, directory: string) {
   if (!file.size || file.size > 5 * 1024 * 1024) return null;
-  
-  const source = await file.arrayBuffer();
-  const processed = await processImage(source, maxWidth, maxHeight);
-  
-  if (!processed) return null;
-  
-  const { buffer, format } = processed;
-  const extension = format === "webp" ? "webp" : format === "png" ? "png" : "jpg";
-  const hash = createHash("sha256").update(buffer).digest("hex");
-  const name = `${hash}.${extension}`;
-  
-  // Try to use R2 in Cloudflare environment
-  try {
-    const ctx = getCloudflareContext();
-    if (ctx?.env?.ADMIN_IMAGES) {
-      const key = `${directory}/${name}`;
-      await ctx.env.ADMIN_IMAGES.put(key, buffer, {
-        httpMetadata: {
-          contentType: `image/${extension === "jpg" ? "jpeg" : extension}`,
-        },
-      });
-      return `${apiPath}${name}`;
-    }
-  } catch (error) {
-    console.error("R2 upload failed:", error);
-    throw new Error("Image storage failed");
+  const buffer = new Uint8Array(await file.arrayBuffer());
+  const format = inspect(buffer);
+  if (!format || file.type !== "image/" + format) return null;
+  const extension = format === "jpeg" ? "jpg" : format;
+  const name = createHash("sha256").update(buffer).digest("hex") + "." + extension;
+  if (process.env.NODE_ENV === "development") {
+    const {mkdir, writeFile} = await import("node:fs/promises");
+    const {join} = await import("node:path");
+    const dir = join(process.env.ADMIN_CONTENT_DIR || ".admin-content",directory);
+    await mkdir(dir,{recursive:true});
+    await writeFile(join(dir,name),buffer);
+  } else {
+    const bucket = getCloudflareContext().env.ADMIN_IMAGES;
+    if (!bucket) throw new Error("ADMIN_IMAGES unavailable");
+    await bucket.put(directory+"/"+name,buffer,{httpMetadata:{contentType:file.type}});
   }
-  
-  // Fallback to local filesystem for development only
-  if (process.env.NODE_ENV !== "production") {
-    try {
-      const path = await import("node:path");
-      const { mkdir, writeFile } = await import("node:fs/promises");
-      const baseDir = process.env.ADMIN_CONTENT_DIR || ".admin-content";
-      const dirPath = path.default.join(process.cwd(), baseDir, directory);
-      await mkdir(dirPath, { recursive: true });
-      await writeFile(path.default.join(dirPath, name), buffer);
-      return `${apiPath}${name}`;
-    } catch (error) {
-      console.error("Local filesystem save failed:", error);
-      return null;
-    }
-  }
-  
-  // Production without R2 binding is a configuration error
-  throw new Error("Storage not configured");
+  return "/api/admin/"+directory+"/"+name;
 }
 
-export async function saveCover(file: File) {
-  return saveImage(file, "covers", 1800, 1800, "/api/admin/covers/");
-}
-
-export async function saveGalleryImage(file: File) {
-  return saveImage(file, "gallery", 2400, 2400, "/api/admin/gallery/");
-}
-
-export async function saveThumbnail(file: File) {
-  return saveImage(file, "thumbnails", 1200, 1200, "/api/admin/thumbnails/");
-}
+export async function saveCover(file: File) { return saveImage(file,"covers"); }
+export async function saveGalleryImage(file: File) { return saveImage(file,"gallery"); }
+export async function saveThumbnail(file: File) { return saveImage(file,"thumbnails"); }

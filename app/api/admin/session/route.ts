@@ -20,7 +20,11 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (req.headers.get("origin") !== req.nextUrl.origin ||
+  // Next normalizes loopback IPs to localhost; compare the original Host too.
+  const host = req.headers.get("host");
+  const origin = req.headers.get("origin");
+  const loopback = host && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+  if (!host || (origin !== "https://" + host && !(loopback && origin === "http://" + host)) ||
       req.headers.get("content-type")?.split(";")[0] !== "application/json") return reply(403);
   if (Number(req.headers.get("content-length")) > 4096) return reply(413);
   const reader = req.body?.getReader();

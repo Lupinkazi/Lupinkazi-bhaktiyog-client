@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { isAdminUploadedImage } from "@/lib/client/image-utils";
+import { isAdminUploadedImage, shrinkUpload } from "@/lib/client/image-utils";
 import { saveContent, type SaveResult } from "./actions";
 import ContentDialog from "./content-dialog";
 
@@ -60,6 +60,7 @@ function Editor({
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isPending) return;
     const form = event.currentTarget;
     const formData = new FormData(form);
 
@@ -67,7 +68,13 @@ function Editor({
     setModalError(null);
 
     startTransition(async () => {
-      const result = await saveContent(section, item?.id ?? "", formData);
+      try {
+        await shrinkUpload(formData);
+      } catch {
+        setModalError(errorMessages.cover);
+        return;
+      }
+      const result = await saveContent(section, item?.id ?? "", formData).catch(() => ({success:false, error:"storage"} as const));
       
       if (result.success) {
         onSuccess(result);
@@ -239,6 +246,7 @@ function DeleteForm({
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isPending) return;
     const formData = new FormData(event.currentTarget);
     
     // Explicitly set delete operation since submitter is not included
@@ -248,7 +256,7 @@ function DeleteForm({
     setModalError(null);
 
     startTransition(async () => {
-      const result = await saveContent(section, item.id, formData);
+      const result = await saveContent(section, item.id, formData).catch(() => ({success:false, error:"storage"} as const));
       
       if (result.success) {
         onSuccess(result);
@@ -319,14 +327,6 @@ export default function AdminDashboardClient({
         operation: operation,
         timestamp: Date.now(),
       });
-      
-      // Also send legacy publications-updated for backward compatibility
-      if (section === "publications") {
-        channel.postMessage({ 
-          type: "publications-updated", 
-          timestamp: Date.now() 
-        });
-      }
       
       channel.close();
     } catch (error) {
