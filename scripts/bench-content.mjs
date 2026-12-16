@@ -8,6 +8,28 @@ for (const size of [100, 1000, 5000]) {
   for (const baseline of [true, false]) {
     const data = new Map();
     let reads = 0, lists = 0, calls = 0, failKey;
+    const stateObjects = new Map(); let stateEtag = 0;
+    const imageBucket = {
+      async get(key) {
+        const entry = stateObjects.get(key);
+        return entry ? {etag: entry.etag, async text() { return entry.body; }} : null;
+      },
+      async put(key, body, options) {
+        const entry = stateObjects.get(key);
+        const onlyIf = options?.onlyIf;
+        if (onlyIf instanceof Headers) {
+          const none = onlyIf.get('if-none-match');
+          const match = onlyIf.get('if-match');
+          if (none === '*' && entry) return null;
+          if (match && (!entry || entry.etag !== match)) return null;
+        } else if (onlyIf && typeof onlyIf === 'object') {
+          if (onlyIf.etagDoesNotMatch === '*' && entry) return null;
+          if (onlyIf.etagMatches && (!entry || entry.etag !== onlyIf.etagMatches)) return null;
+        }
+        stateObjects.set(key, {body: String(body), etag: ++stateEtag + ''});
+        return {etag: String(stateEtag)};
+      }
+    };
     const kv = {
       async get(key) {
         calls++;
@@ -33,7 +55,7 @@ for (const size of [100, 1000, 5000]) {
     const modules = {
       'node:crypto':crypto, 'server-only': {}, 'next/server': {connection: async () => {}},
       react: {cache: fn => fn},
-      '@opennextjs/cloudflare': {getCloudflareContext: () => ({env: {ADMIN_CONTENT: kv}})}
+      '@opennextjs/cloudflare': {getCloudflareContext: () => ({env: {ADMIN_CONTENT: kv, ADMIN_IMAGES: imageBucket}})}
     };
     function load(file, legacy = baseline) {
       const source = legacy ? execFileSync('git', ['show', 'b6790c6:' + file], {encoding:'utf8'}) : readFileSync(file,'utf8');
@@ -45,6 +67,7 @@ for (const size of [100, 1000, 5000]) {
     modules['./programs'] = load('data/programs.ts');
     modules['@/data/content-seed'] = load('data/content-seed.ts');
     modules['./storage'] = load('lib/server/storage.ts');
+    modules['./concurrency'] = load('lib/server/concurrency.ts', false);
     const content = load('lib/server/content.ts');
     const [first,second] = modules['./programs'].programs;
     const put = row => data.set('programs/'+row.id+'.json',row);
@@ -56,7 +79,7 @@ for (const size of [100, 1000, 5000]) {
       for (const row of [...data.values()]) {
         if (row.__deleted) continue;
         if (row.id==='test-98') row.status='live';
-        await content.persist('programs',row.id,row);
+        await content.publishCommitted('programs',row.id,row);
       }
       reads = calls = 0;
     }
@@ -103,20 +126,20 @@ for (const size of [100, 1000, 5000]) {
       // Pointer is written first. Simulate failure of the authoritative write.
       failKey = 'gallery/interrupted.json';
       const entry = {id:'interrupted',title:'synthetic',category:'retry'};
-      await assert.rejects(content.persist('gallery',entry.id,entry),/interrupted write/);
+      await assert.rejects(content.publishCommitted('gallery',entry.id,entry),/interrupted write/);
       const filtered = async category => (await content.contentPage('gallery',undefined,false,category)).rows;
       assert.equal((await filtered('retry')).length,0);
       failKey = undefined;
-      await content.persist('gallery',entry.id,entry);
-      await content.persist('gallery',entry.id,entry);
+      await content.publishCommitted('gallery',entry.id,entry);
+      await content.publishCommitted('gallery',entry.id,entry);
       assert.equal((await filtered('retry')).length,1);
-      await Promise.all(['a','b'].map(id=>content.persist('gallery',id,{...entry,id})));
+      await Promise.all(['a','b'].map(id=>content.publishCommitted('gallery',id,{...entry,id})));
       assert.deepEqual((await filtered('retry')).map(r=>r.id),['a','b','interrupted']);
-      await content.persist('gallery',entry.id,{...entry,category:'changed'});
+      await content.publishCommitted('gallery',entry.id,{...entry,category:'changed'});
       assert.equal((await filtered('retry')).length,2);
-      await content.persist('gallery',entry.id,null);
+      await content.publishCommitted('gallery',entry.id,null);
       assert.equal((await filtered('changed')).length,0);
-      await content.persist('programs', first.id, null);
+      await content.publishCommitted('programs', first.id, null);
       assert(!(await content.programSummaries()).some(row=>row.id===first.id));
       assert.equal(await content.getContentById('programs',first.id),null);
     }

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const rows = JSON.parse(readFileSync(process.argv[2],"utf8"));
 const indexes = new Map();
 for (const {key,value} of rows) {
-  if (/^(lookup|groups)\/v1\//.test(key)) continue;
+  if (/^(lookup|groups)\/v1\//.test(key) || key.startsWith("system/")) continue;
   const match = /^(programs|gallery|publications|jyotish-consultation)\/([a-z0-9-]{1,100})\.json$/.exec(key);
   assert(match,"Unexpected source key; review backup before proceeding");
   const [,section,id] = match;
