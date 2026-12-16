@@ -1,18 +1,17 @@
-import { UseFormRegister } from "react-hook-form";
-import { object } from "zod";
+import type { UseFormRegister, FieldValues, Path } from "react-hook-form";
 
-interface IProps {
+interface IProps<T extends FieldValues> {
   label: string;
   id: string;
-  name: string;
+  name: Path<T>;
   placeholder: string;
   type?: "text" | "email" | "password";
   required?: string;
-  register: UseFormRegister<any>;
+  register: UseFormRegister<T>;
   error?: string;
 }
 
-const Input = ({
+const Input = <T extends FieldValues,>({
   id,
   label,
   name,
@@ -20,7 +19,7 @@ const Input = ({
   type = "text",
   register,
   error,
-}: IProps) => {
+}: IProps<T>) => {
   return (
       <div className="flex flex-col gap-0.4 tracking-wider">
         <label htmlFor={id} className="text-teal-600 font-semibold">

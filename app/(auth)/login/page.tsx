@@ -17,7 +17,7 @@ export default function LoginPage() {
         <Link href="/" className={styles.back}>← गृहपृष्ठ</Link>
         <h1 id="login-title">प्रशासक प्रवेश</h1>
         <p>आफ्नो प्रशासक खाताबाट साइन इन गर्नुहोस्।</p>
-        {process.env.GITHUB_PAGES === "true" ? <p>यस स्थिर संस्करणमा प्रशासक प्रवेश उपलब्ध छैन।</p> : <LoginForm />}
+        <LoginForm />
       </div>
     </section>
   </main>;

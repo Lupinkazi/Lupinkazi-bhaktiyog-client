@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import { TLogin, TRegister } from "@/types/auth.types";
 import api from ".";
 
@@ -16,8 +17,8 @@ export const signup = async (data: TRegister) => {
     }
     const response = await api.post("/auth/register", formData);
     return response.data;
-  } catch (error: any) {
-    throw error?.response?.data;
+  } catch (error) {
+    throw isAxiosError(error) ? error.response?.data : error;
   }
 };
 
@@ -26,8 +27,8 @@ export const login = async (data: TLogin) => {
   try {
     const response = await api.post("/auth/login", data);
     return response.data;
-  } catch (error: any) {
-    throw error?.response?.data;
+  } catch (error) {
+    throw isAxiosError(error) ? error.response?.data : error;
   }
 };
 
@@ -35,8 +36,8 @@ export const getProfile = async () => {
   try {
     const response = await api.get("/auth/profile");
     return response.data;
-  } catch (error: any) {
-    throw error?.response?.data;
+  } catch (error) {
+    throw isAxiosError(error) ? error.response?.data : error;
   }
 };
 
@@ -45,8 +46,7 @@ export const logoutUser = async () => {
   try {
     const response = await api.post("/auth/logout");
     return response.data;
-    /* eslint-disable @typescript-eslint/no-explicit-any */
-  } catch (error: any) {
-    throw error?.response?.data;
+  } catch (error) {
+    throw isAxiosError(error) ? error.response?.data : error;
   }
 };
