@@ -5,7 +5,7 @@ import { BookOpen, Images, CalendarDays, Compass } from "lucide-react";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { validSession, sessionName } from "@/lib/server/admin-session";
-import { contentPage, getContentById, type Section } from "@/lib/server/content";
+import { contentPage, getAdminContentById, type Section } from "@/lib/server/content";
 import SignOut from "./sign-out";
 import AdminDashboardClient from "./admin-dashboard-client";
 
@@ -32,8 +32,10 @@ export default async function Dashboard({
   const {rows,next} = await contentPage(section,cursor,true);
   // KV listing can lag a confirmed write. Resolve that single record without
   // mutating the page, storing private fields in history or moving its cursor.
-  const saved = typeof query.saved === "string" && !rows.some(row => row.id === query.saved)
-    ? await getContentById(section,query.saved) : null;
+  const savedLookup = typeof query.saved === "string" && !rows.some(row => row.id === query.saved)
+    ? await getAdminContentById(section,query.saved) : null;
+  const saved = savedLookup?.record
+    ? {...savedLookup.record, _rev: savedLookup.revision} : null;
   
   return (
     <main className="workspace">

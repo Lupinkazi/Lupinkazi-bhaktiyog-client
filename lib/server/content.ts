@@ -4,9 +4,11 @@ import "server-only";
 import { connection } from "next/server";
 import { seeds } from "@/data/content-seed";
 import { getStorage, isTombstone } from "./storage";
+import { LEGACY_REVISION, readRevisionState, revisionToken } from "./concurrency";
 
 export type Section = keyof typeof seeds;
 export type Entry = Record<string,string>;
+export type AdminEntry = Entry & { _rev?: string };
 export const fields = {
   "jyotish-consultation": ["title","description"],
   publications: ["title","category","cover","description"],
@@ -79,15 +81,37 @@ export const contentPage = cache(async (section: Section, cursor?: string, admin
     if (!defaults.has(key) && /^[a-z0-9-]{1,100}\.json$/.test(key.slice(prefix.length))) keys.push(key);
   }
   const records = keys.length ? await storage.many(keys) : new Map<string, null>();
-  const rows: Entry[] = [];
+  // Admin reads overlay the strongly consistent R2 mutation state so an
+  // editor always receives the exact record and revision token it is editing,
+  // even while KV list/get propagation is still catching up.
+  const stateByKey = new Map<string, Awaited<ReturnType<typeof readRevisionState>>>();
+  if (admin && keys.length) {
+    const states = await Promise.all(keys.map(key =>
+      readRevisionState(section, key.slice(prefix.length, -5))));
+    keys.forEach((key, index) => stateByKey.set(key, states[index]));
+  }
+  const rows: AdminEntry[] = [];
   for (const key of keys) {
-    const item = records.get(key) ?? defaults.get(key);
-    if (!item || isTombstone(item)) continue;
     const id = key.slice(prefix.length,-5);
-    const row: Entry = {id};
+    let item: Entry | null | undefined;
+    let token: string | undefined;
+    const latest = stateByKey.get(key);
+    if (admin && latest) {
+      if (latest.state.deleted) continue;
+      item = latest.state.record;
+      token = revisionToken(latest.state);
+    } else {
+      const stored = records.get(key) ?? defaults.get(key);
+      if (!stored || isTombstone(stored)) continue;
+      item = stored;
+      if (admin) token = LEGACY_REVISION;
+    }
+    if (!item) continue;
+    const row: AdminEntry = {id};
     for (const field of [...fields[section], "icon", "focus"]) {
       if (typeof item[field] === "string") row[field] = item[field];
     }
+    if (admin) row._rev = token;
     if (!group || groupOf(section,row) === group) rows.push(row);
   }
   const result = {rows,next:page.next};
@@ -104,38 +128,62 @@ export const programSummaries = cache(async () => {
       .map(({id,shortTitle,thumbnail}) => ({id,shortTitle,thumbnail,status})));
 });
 
+export async function getLegacyContentById(section: Section, id: string): Promise<Entry | null> {
+  if (!Object.hasOwn(fields, section) || !/^[a-z0-9-]{1,100}$/.test(id)) {
+    return null;
+  }
+  const storage = getStorage();
+  const key = `${section}/${id}.json`;
+  const stored = await storage.get(key);
+  if (isTombstone(stored)) return null;
+  if (stored !== null) return {...stored,id};
+  const seedItem = seeds[section].find((item, index) =>
+    ("id" in item ? item.id : `seed-${index}`) === id
+  );
+  return seedItem ? { ...seedItem, id } as Entry : null;
+}
+
 export async function getContentById(section: Section, id: string): Promise<Entry | null> {
   if (!Object.hasOwn(fields, section) || !/^[a-z0-9-]{1,100}$/.test(id)) {
     return null;
   }
-  
-  const storage = getStorage();
-  const key = `${section}/${id}.json`;
-  const stored = await storage.get(key);
-  
-  // Check if explicitly deleted
-  if (isTombstone(stored)) {
-    return null;
+  const latest = await readRevisionState(section, id);
+  if (latest) {
+    if (latest.state.deleted) return null;
+    return latest.state.record ? {...latest.state.record, id} : null;
   }
-  
-  // Return stored version if exists
-  if (stored !== null) {
-    return {...stored,id};
-  }
-  
-  // Fall back to seed content
-  const seedItem = seeds[section].find((item, index) => 
-    ("id" in item ? item.id : `seed-${index}`) === id
-  );
-  
-  return seedItem ? { ...seedItem, id } as Entry : null;
+  return getLegacyContentById(section, id);
 }
 
-export async function persist(section: Section, id: string, entry: Entry | null) {
+export async function getAdminContentById(
+  section: Section,
+  id: string,
+): Promise<{record: Entry | null; revision: string; deleted: boolean}> {
+  if (!Object.hasOwn(fields, section) || !/^[a-z0-9-]{1,100}$/.test(id)) {
+    return {record: null, revision: "", deleted: false};
+  }
+  const latest = await readRevisionState(section, id);
+  if (latest) {
+    return {
+      record: latest.state.deleted || !latest.state.record
+        ? null : {...latest.state.record, id},
+      revision: revisionToken(latest.state),
+      deleted: latest.state.deleted,
+    };
+  }
+  const legacy = await getLegacyContentById(section, id);
+  return legacy
+    ? {record: legacy, revision: LEGACY_REVISION, deleted: false}
+    : {record: null, revision: "", deleted: false};
+}
+
+// Publish an already-committed R2 revision to KV. Callers must commit the
+// revision in concurrency.ts first; retrying the same operation republishes
+// idempotently after a partial KV failure.
+export async function publishCommitted(section: Section, id: string, entry: Entry | null) {
   if (!Object.hasOwn(fields, section) || !/^[a-z0-9-]{1,100}$/.test(id)) {
     throw new Error("Invalid record");
   }
-  
   const storage = getStorage();
   const key = `${section}/${id}.json`;
   if (entry) await prepareIndex(section,id,entry);
