@@ -1,0 +1,23 @@
+name = "bhaktiyog-foundation-staging"
+main = ".open-next/worker.js"
+compatibility_date = "2026-12-09"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+upload_source_maps = false
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "bhaktiyog-foundation-staging"
+
+[[kv_namespaces]]
+binding = "ADMIN_CONTENT"
+id = "STAGING_NAMESPACE_ID"
+
+[[r2_buckets]]
+binding = "ADMIN_IMAGES"
+bucket_name = "bhaktiyog-foundation-staging-images"
