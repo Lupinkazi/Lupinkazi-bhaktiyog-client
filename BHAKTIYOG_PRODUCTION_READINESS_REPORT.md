@@ -1,5 +1,7 @@
 # Bhakti Yog Foundation Nepal — release assessment · 16 December 2026
 
+> Historical local baseline only. The [staging report](./BHAKTIYOG_STAGING_VALIDATION_REPORT.md) supersedes the resource names, migration, cost and release instructions below. Do not provision another namespace or deploy without index preparation.
+
 **HOLD production. Local candidate ready for authorized isolated staging, not a production sign-off.** No push, merge, remote provisioning, backup, DNS, owner-account changes or access to Janasagar. All data exercises used local synthetic records and shipped seeds. The existing public contact recipient was preserved for production; staging substitutes a non-deliverable recipient.
 
 ## Baseline and diagnosis
