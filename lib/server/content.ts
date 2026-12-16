@@ -56,8 +56,8 @@ let generation = 0;
 // Only completed, public first pages live beyond a render. Never cache admin reads.
 export const contentPage = cache(async (section: Section, cursor?: string, admin = false, group?: string): Promise<Page> => {
   await connection();
-  if (cursor && (typeof cursor !== "string" || cursor.length > 2048)) throw new Error("Invalid cursor");
-  if (group && (typeof group !== "string" || group.length > 2000)) throw new Error("Invalid group");
+  if (cursor && (typeof cursor !== "string" || cursor.length > 2048)) return {rows:[]};
+  if (group && (typeof group !== "string" || group.length > 2000)) return {rows:[]};
   const cacheKey = group ? section + ":" + group : section;
   const cacheable = !admin && !cursor && (!group || section === "programs");
   const previous = recent.get(cacheKey);
@@ -120,7 +120,7 @@ export async function getContentById(section: Section, id: string): Promise<Entr
   
   // Return stored version if exists
   if (stored !== null) {
-    return stored;
+    return {...stored,id};
   }
   
   // Fall back to seed content

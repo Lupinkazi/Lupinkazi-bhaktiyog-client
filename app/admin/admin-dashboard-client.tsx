@@ -341,6 +341,10 @@ export default function AdminDashboardClient({
   }
 
   function handleSuccess(result: SaveResult & { success: true }) {
+    const url = new URL(window.location.href);
+    if (result.operation === "save") url.searchParams.set("saved",result.record.id);
+    else if (url.searchParams.get("saved") === result.record.id) url.searchParams.delete("saved");
+    window.history.replaceState(null,"",url);
     if (result.operation === "delete") {
       // Remove deleted record
       setRows((current) => current.filter((r) => r.id !== result.record.id));

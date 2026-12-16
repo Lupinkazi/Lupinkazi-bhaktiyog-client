@@ -5,7 +5,7 @@ import { BookOpen, Images, CalendarDays, Compass } from "lucide-react";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { validSession, sessionName } from "@/lib/server/admin-session";
-import { contentPage, type Section } from "@/lib/server/content";
+import { contentPage, getContentById, type Section } from "@/lib/server/content";
 import SignOut from "./sign-out";
 import AdminDashboardClient from "./admin-dashboard-client";
 
@@ -19,7 +19,7 @@ const sections = {
 export default async function Dashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ section?: string; cursor?: string }>;
+  searchParams: Promise<{ section?: string; cursor?: string; saved?: string }>;
 }) {
   if (!validSession((await cookies()).get(sessionName)?.value))
     redirect("/login");
@@ -30,6 +30,10 @@ export default async function Dashboard({
       : "jyotish-consultation";
   const {cursor} = query;
   const {rows,next} = await contentPage(section,cursor,true);
+  // KV listing can lag a confirmed write. Resolve that single record without
+  // mutating the page, storing private fields in history or moving its cursor.
+  const saved = typeof query.saved === "string" && !rows.some(row => row.id === query.saved)
+    ? await getContentById(section,query.saved) : null;
   
   return (
     <main className="workspace">
@@ -62,7 +66,7 @@ export default async function Dashboard({
         <AdminDashboardClient
           key={section + (cursor ?? "")}
           section={section}
-          initialRows={rows}
+          initialRows={saved ? [saved,...rows] : rows}
           sectionLink={sections[section].name}
         />
       <ContentPager next={next} cursor={cursor} section={section} />

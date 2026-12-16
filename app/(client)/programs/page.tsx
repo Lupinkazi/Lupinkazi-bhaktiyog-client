@@ -13,8 +13,8 @@ export default async function ProgramsPage({searchParams}: {searchParams: Promis
   const query = await searchParams;
   const {cursor} = query;
   const [live,past] = await Promise.all([
-    contentPage("programs",query.live,false,"live"),
-    contentPage("programs",cursor,false,"past"),
+    contentPage("programs",query.live || undefined,false,"live"),
+    contentPage("programs",cursor || undefined,false,"past"),
   ]);
   const programs = [...live.rows,...past.rows];
 

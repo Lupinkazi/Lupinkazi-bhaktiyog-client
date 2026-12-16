@@ -19,8 +19,11 @@ export function mediaHandler(directory: "covers" | "thumbnails" | "gallery") {
       }
       const bucket = getCloudflareContext().env.ADMIN_IMAGES;
       const key = directory+"/"+name;
-      if (request.headers.get("if-none-match") === headers.ETag && await bucket.head(key))
-        return new Response(null,{status:304,headers});
+      if (request.headers.get("if-none-match") === headers.ETag) {
+        if (process.env.BHAKTI_METRICS === "staging") console.info("by-op","head",1);
+        return await bucket.head(key) ? new Response(null,{status:304,headers}) : new Response(null,{status:404});
+      }
+      if (process.env.BHAKTI_METRICS === "staging") console.info("by-op","get",1);
       const object = await bucket.get(key);
       return object ? new Response(object.body,{headers}) : new Response(null,{status:404});
     } catch (error) {

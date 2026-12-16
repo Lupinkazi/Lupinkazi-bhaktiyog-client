@@ -12,7 +12,7 @@ for (const section of ["gallery","programs","publications","jyotish-consultation
     const category = i%97===0 ? "Rare" : "Group "+i%3;
     const value = {id,title,description:"Test only",...({
       gallery:{category,src:photo,summary:title,focus:"center"},
-      programs:{shortTitle:title,status:i%47===0?"live":"past",thumbnail:photo,videoUrl:"https://www.youtube.com/"},
+      programs:{shortTitle:title,status:i%47===0?"live":"past",thumbnail:photo,videoUrl:"https://www.youtube.com/watch?v=synthetic"},
       publications:{category,cover:photo},
       "jyotish-consultation":{icon:"Heart"}
     })[section]};

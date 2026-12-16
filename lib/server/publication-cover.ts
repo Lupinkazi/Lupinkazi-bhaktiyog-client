@@ -48,6 +48,7 @@ async function saveImage(file: File, directory: string) {
   } else {
     const bucket = getCloudflareContext().env.ADMIN_IMAGES;
     if (!bucket) throw new Error("ADMIN_IMAGES unavailable");
+    if (process.env.BHAKTI_METRICS === "staging") console.info("by-op","put",1);
     await bucket.put(directory+"/"+name,buffer,{httpMetadata:{contentType:file.type}});
   }
   return "/api/admin/"+directory+"/"+name;
