@@ -1,0 +1,45 @@
+name: Bhakti Yog Ubuntu validation
+
+on:
+  push:
+    branches: [optimization/production-ready]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/optimization/production-ready'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0 # Frozen comparison reads a fixed ancestor.
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check source for credentials
+        run: node scripts/check-validation-secrets.mjs
+      - run: node --version && npm --version && npm ci
+      - run: npm run lint
+      - run: ./node_modules/.bin/tsc --noEmit
+      - run: npm audit
+      - run: npm audit --omit=dev
+      - run: node scripts/test-concurrency.mjs
+      - name: Frozen four-section equivalence
+        run: node scripts/test-concurrency.mjs --frozen
+      - name: Isolated loopback backfill rehearsal
+        run: node scripts/rehearse-backfill.mjs
+      - name: Cloudflare production build only
+        run: |
+          node scripts/check-validation-secrets.mjs
+          npm run build:cloudflare
+          node scripts/check-validation-secrets.mjs --build
+          git diff --quiet HEAD -- package.json package-lock.json

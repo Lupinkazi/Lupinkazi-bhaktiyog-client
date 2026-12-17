@@ -7,7 +7,8 @@ import ts from 'typescript';
 
 const data = new Map();
 let failKey;
-let reads = 0, writes = 0;
+let reads = 0, writes = 0, lists = 0;
+let navbarSummaryReads = 0, navbarSummaryLists = 0;
 const kv = {
   async get(key) {
     if (Array.isArray(key)) {
@@ -18,6 +19,7 @@ const kv = {
     return data.get(key) ?? null;
   },
   async list({prefix, cursor = '0', limit = 1000}) {
+    lists++;
     const keys = [...data.keys()].filter(k => k.startsWith(prefix)).sort();
     const end = Number(cursor) + limit;
     return {keys: keys.slice(Number(cursor), end).map(name => ({name})),
@@ -72,8 +74,7 @@ const modules = {
     getCloudflareContext: () => ({env: {ADMIN_CONTENT: kv, ADMIN_IMAGES: imageBucket}}),
   },
 };
-function load(file) {
-  const source = readFileSync(file, 'utf8');
+function load(file, source = readFileSync(file, 'utf8')) {
   const result = {};
   const js = ts.transpile(source, {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022});
   new Function('exports', 'require', js)(result, name => modules[name]);
@@ -111,6 +112,12 @@ async function mutate({section, id, operation = 'save', create = false, expected
     published = false;
   }
   return {commit, published, operationId, payloadHash};
+}
+
+if (process.argv.includes('--frozen')) {
+  const { verifyFrozen } = await import('./verify-frozen.mjs');
+  await verifyFrozen({load, modules, seeds, content, mutate, concurrency});
+  process.exit(0);
 }
 
 const reports = [];
@@ -325,5 +332,57 @@ function pass(name) { reports.push(name); }
   pass('admin overlay serves latest committed R2 state while KV lags');
 }
 
+// 10. Navbar summaries match the legacy seed-first ordering for a frozen Programs fixture.
+{
+  for (const key of data.keys()) {
+    if (key.startsWith('programs/') || key.startsWith('lookup/v1/programs/')) data.delete(key);
+  }
+  for (const key of states.keys()) {
+    if (key.startsWith('system/content-state/v1/programs/')) states.delete(key);
+  }
+
+  const expected = new Map(programs.map(program => [program.id, {...program}]));
+  const overriddenSeed = {...programs[0], shortTitle: 'updated seed title', status: 'live'};
+  await content.publishCommitted('programs', programs[0].id, {...programs[0]});
+  await content.publishCommitted('programs', programs[0].id, overriddenSeed);
+  expected.set(programs[0].id, overriddenSeed);
+
+  await content.publishCommitted('programs', programs[1].id, {...programs[1]});
+  await content.publishCommitted('programs', programs[1].id, null);
+  expected.delete(programs[1].id);
+
+  const syntheticRows = Array.from({length: 30}, (_,index) => {
+    const id = `fixture-${String(index).padStart(2, '0')}`;
+    return {
+      id, title: id, shortTitle: id, thumbnail: `/fixture/${id}.webp`,
+      videoUrl: `https://example.invalid/${id}`, status: index % 2 ? 'past' : 'live',
+    };
+  });
+  const createdRow = {
+    id: 'fixture-new', title: 'fixture-new', shortTitle: 'fixture-new',
+    thumbnail: '/fixture/fixture-new.webp', videoUrl: 'https://example.invalid/fixture-new',
+    status: 'past',
+  };
+  for (const row of [...syntheticRows, createdRow].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) {
+    await content.publishCommitted('programs', row.id, row);
+    expected.set(row.id, row);
+  }
+
+  const readsBefore = reads;
+  const listsBefore = lists;
+  const summary = await content.programSummaries();
+  navbarSummaryReads = reads - readsBefore;
+  navbarSummaryLists = lists - listsBefore;
+  assert.equal(summary.length, 35);
+  assert.deepEqual(summary, [...expected.values()].map(({id,shortTitle,thumbnail,status}) =>
+    ({id,shortTitle,thumbnail,status})));
+  assert.equal(summary.some(row => row.id === programs[1].id), false);
+  assert.equal(new Set(summary.map(row => row.id)).size, 35);
+  assert.equal(lists - listsBefore, 2);
+  assert(reads - readsBefore <= 100, 'navbar summary must keep batched reads bounded');
+  pass('Programs navbar fixture matches all 35 legacy rows, IDs, fields and ordering in two bounded list pages');
+}
+
 console.log(JSON.stringify({passed: reports.length, reports, kvReads: reads, kvWrites: writes,
+  kvLists: lists, navbarSummaryReads, navbarSummaryLists,
   r2StateReads, r2StateWriteAttempts, r2StateWrites}));

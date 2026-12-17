@@ -32,19 +32,19 @@ Click **Environment variables** and add these **5 variables** for **Production**
 
 ```
 ADMIN_EMAIL
-bhaktiyogf@gmail.com
+admin@example.invalid
 [✓] Encrypt
 
 ADMIN_SALT
-c35740620fe0eb3aa73594dfbbff4fae
+SET_SALT
 [✓] Encrypt
 
 ADMIN_HASH
-fdc9d8a3d2df508ab6ca54f27fb386ec6a6441cab8646698e63a6362f93a4c83391d7fb1d5fab3a49a157efb775ab2aafd252f367dcf0583e895ab0345d03258
+SET_HASH
 [✓] Encrypt
 
 ADMIN_SESSION_KEY
-b18a1bace894a94f58d77ca029fa8e2deb05f61ffd237f90f789c3a3fda62af1
+SET_KEY
 [✓] Encrypt
 
 NODE_ENV
@@ -66,7 +66,7 @@ Visit your URL and test:
 ✅ Navigate to other pages  
 ✅ Go to `/login`  
 ✅ Login with:
-   - Email: `bhaktiyogf@gmail.com`
+   - Email: `admin@example.invalid`
    - Password: (your admin password)
 ✅ Access `/admin` dashboard  
 ✅ Test CRUD operations  

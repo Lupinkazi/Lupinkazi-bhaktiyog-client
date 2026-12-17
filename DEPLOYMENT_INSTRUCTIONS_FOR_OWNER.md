@@ -48,10 +48,10 @@
 
    | Variable Name | Value | Type |
    |---------------|-------|------|
-   | `ADMIN_EMAIL` | `bhaktiyogf@gmail.com` | Encrypted ✅ |
-   | `ADMIN_SALT` | `c35740620fe0eb3aa73594dfbbff4fae` | Encrypted ✅ |
-   | `ADMIN_HASH` | `fdc9d8a3d2df508ab6ca54f27fb386ec6a6441cab8646698e63a6362f93a4c83391d7fb1d5fab3a49a157efb775ab2aafd252f367dcf0583e895ab0345d03258` | Encrypted ✅ |
-   | `ADMIN_SESSION_KEY` | `b18a1bace894a94f58d77ca029fa8e2deb05f61ffd237f90f789c3a3fda62af1` | Encrypted ✅ |
+   | `ADMIN_EMAIL` | `admin@example.invalid` | Encrypted ✅ |
+   | `ADMIN_SALT` | `SET_SALT` | Encrypted ✅ |
+   | `ADMIN_HASH` | `SET_HASH` | Encrypted ✅ |
+   | `ADMIN_SESSION_KEY` | `SET_KEY` | Encrypted ✅ |
    | `NODE_ENV` | `production` | Plain Text |
 
    **IMPORTANT**: For each variable (except NODE_ENV), click the **Encrypt** checkbox!
@@ -80,7 +80,7 @@ https://bhaktiyog-foundation.pages.dev
 
 #### ✅ Admin Login (secure authentication)
 1. Go to `/login`
-2. Enter email: `bhaktiyogf@gmail.com`
+2. Enter email: `admin@example.invalid`
 3. Enter your admin password (the one you created)
 4. Click **साइन इन गर्नुहोस्** (Sign In)
 5. You should be redirected to `/admin` dashboard

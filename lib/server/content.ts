@@ -54,13 +54,14 @@ export async function categories(section: "gallery" | "publications", cursor?: s
 type Page = {rows: Entry[]; next?: string};
 const recent = new Map<string, {expires: number; page: Page}>();
 let generation = 0;
+const PROGRAM_SUMMARY_CANDIDATE_LIMIT = 50;
 
 // Only completed, public first pages live beyond a render. Never cache admin reads.
-export const contentPage = cache(async (section: Section, cursor?: string, admin = false, group?: string): Promise<Page> => {
+export const contentPage = cache(async (section: Section, cursor?: string, admin = false, group?: string, candidateLimit?: number): Promise<Page> => {
   await connection();
   if (cursor && (typeof cursor !== "string" || cursor.length > 2048)) return {rows:[]};
   if (group && (typeof group !== "string" || group.length > 2000)) return {rows:[]};
-  const cacheKey = group ? section + ":" + group : section;
+  const cacheKey = (group ? section + ":" + group : section) + (candidateLimit ? ":" + candidateLimit : "");
   const cacheable = !admin && !cursor && (!group || section === "programs");
   const previous = recent.get(cacheKey);
   if (cacheable && previous && previous.expires > Date.now()) return previous.page;
@@ -74,7 +75,7 @@ export const contentPage = cache(async (section: Section, cursor?: string, admin
   });
   const keys = cursor ? [] : [...defaults.keys()];
   const source = group ? "lookup/v1/"+section+"/"+groupToken(group)+"/" : prefix;
-  const limit = group && section === "programs" ? 12 : admin ? 25 : 20;
+  const limit = candidateLimit ?? (group && section === "programs" ? 12 : admin ? 25 : 20);
   const page = await storage.page(source, cursor || undefined, limit - keys.length);
   for (const candidate of page.keys) {
     const key = prefix + candidate.slice(source.length);
@@ -121,11 +122,24 @@ export const contentPage = cache(async (section: Section, cursor?: string, admin
 
 export const programSummaries = cache(async () => {
   const pages = await Promise.all((["live","past"] as const).map(status =>
-    contentPage("programs",undefined,false,status)));
-  const rows = pages.flatMap(page => page.rows);
-  return (["live","past"] as const).flatMap(status =>
-    rows.filter(row => row.status === status).slice(0,8)
-      .map(({id,shortTitle,thumbnail}) => ({id,shortTitle,thumbnail,status})));
+    contentPage("programs",undefined,false,status,PROGRAM_SUMMARY_CANDIDATE_LIMIT)));
+  const rowsById = new Map(pages.flatMap(page => page.rows).map(row => [row.id,row]));
+  const seedIds = new Set(seeds.programs.map((program,index) =>
+    "id" in program ? program.id : "seed-" + index));
+  const orderedRows = [
+    ...seeds.programs.flatMap((program,index) => {
+      const id = "id" in program ? program.id : "seed-" + index;
+      const row = rowsById.get(id);
+      return row ? [row] : [];
+    }),
+    ...[...rowsById.values()]
+      .filter(row => !seedIds.has(row.id))
+      .sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  ];
+  return orderedRows
+    .filter((row): row is Entry & {status: "live" | "past"} =>
+      row.status === "live" || row.status === "past")
+    .map(({id,shortTitle,thumbnail,status}) => ({id,shortTitle,thumbnail,status}));
 });
 
 export async function getLegacyContentById(section: Section, id: string): Promise<Entry | null> {
@@ -192,4 +206,8 @@ export async function publishCommitted(section: Section, id: string, entry: Entr
   recent.delete(section);
   recent.delete(section+":live");
   recent.delete(section+":past");
+  if (section === "programs") {
+    recent.delete("programs:live:"+PROGRAM_SUMMARY_CANDIDATE_LIMIT);
+    recent.delete("programs:past:"+PROGRAM_SUMMARY_CANDIDATE_LIMIT);
+  }
 }
