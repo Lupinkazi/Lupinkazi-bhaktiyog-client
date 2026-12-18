@@ -15,12 +15,10 @@ function galleryLoader({ src, width }: ImageLoaderProps) {
   return encodeURI((process.env.NEXT_PUBLIC_BASE_PATH || "") + src.replace(".webp", `-${size}.webp`));
 }
 
-export default function Gallery({entries}: {entries: Record<string,string>[]}) {
-  const filters = ["सबै तस्बिर", ...new Set(entries.map((entry) => entry.category))];
-  const [filter, setFilter] = useState(filters[0]);
+export default function Gallery({entries,children}: {entries: Record<string,string>[]; children: React.ReactNode}) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const visible = entries.filter(({ category }) => filter === filters[0] || category === filter);
+  const visible = entries;
   
   // Find selected entry by ID for stable selection during updates
   const selectedIndex = selectedId !== null 
@@ -39,17 +37,9 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
   // If selected photograph was deleted, close lightbox gracefully
   useEffect(() => {
     if (selectedId !== null && selectedIndex === -1) {
-      setSelectedId(null);
       dialog.current?.close();
     }
   }, [selectedId, selectedIndex]);
-
-  // If selected category no longer exists, fall back to "all"
-  useEffect(() => {
-    if (filter !== filters[0] && !filters.includes(filter)) {
-      setFilter(filters[0]);
-    }
-  }, [filter, filters]);
 
   function move(offset: number) {
     if (selectedIndex === null || selectedIndex < 0) return;
@@ -70,13 +60,7 @@ export default function Gallery({entries}: {entries: Record<string,string>[]}) {
   return (
     <>
       <div className={styles.filterBar}>
-        <div className={styles.filters} role="group" aria-label="तस्बिरको वर्ग">
-          {filters.map((label) => (
-            <button key={label} type="button" aria-pressed={filter === label} onClick={() => setFilter(label)}>
-              {label}
-            </button>
-          ))}
-        </div>
+        {children}
         <p className={styles.resultCount} aria-live="polite">
           {formatNepaliDigits(visible.length)} तस्बिर
         </p>

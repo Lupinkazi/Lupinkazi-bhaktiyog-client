@@ -50,10 +50,10 @@ Click **Environment variables** → Add for **Production** environment:
 
 | Variable | Value | Encrypt |
 |----------|-------|---------|
-| `ADMIN_EMAIL` | `bhaktiyogf@gmail.com` | ✅ Yes |
-| `ADMIN_SALT` | `c35740620fe0eb3aa73594dfbbff4fae` | ✅ Yes |
-| `ADMIN_HASH` | `fdc9d8a3d2df508ab6ca54f27fb386ec6a6441cab8646698e63a6362f93a4c83391d7fb1d5fab3a49a157efb775ab2aafd252f367dcf0583e895ab0345d03258` | ✅ Yes |
-| `ADMIN_SESSION_KEY` | `b18a1bace894a94f58d77ca029fa8e2deb05f61ffd237f90f789c3a3fda62af1` | ✅ Yes |
+| `ADMIN_EMAIL` | `admin@example.invalid` | ✅ Yes |
+| `ADMIN_SALT` | `SET_SALT` | ✅ Yes |
+| `ADMIN_HASH` | `SET_HASH` | ✅ Yes |
+| `ADMIN_SESSION_KEY` | `SET_KEY` | ✅ Yes |
 | `NODE_ENV` | `production` | ❌ No |
 
 **IMPORTANT**: Check "Encrypt" for the first 4 variables!
@@ -134,16 +134,16 @@ npx wrangler pages project create bhaktiyog-foundation --production-branch=main
 ```bash
 # Set each secret one by one
 npx wrangler pages secret put ADMIN_EMAIL --project-name=bhaktiyog-foundation
-# When prompted, paste: bhaktiyogf@gmail.com
+# When prompted, paste: admin@example.invalid
 
 npx wrangler pages secret put ADMIN_SALT --project-name=bhaktiyog-foundation
-# When prompted, paste: c35740620fe0eb3aa73594dfbbff4fae
+# When prompted, paste: SET_SALT
 
 npx wrangler pages secret put ADMIN_HASH --project-name=bhaktiyog-foundation
-# When prompted, paste: fdc9d8a3d2df508ab6ca54f27fb386ec6a6441cab8646698e63a6362f93a4c83391d7fb1d5fab3a49a157efb775ab2aafd252f367dcf0583e895ab0345d03258
+# When prompted, paste: SET_HASH
 
 npx wrangler pages secret put ADMIN_SESSION_KEY --project-name=bhaktiyog-foundation
-# When prompted, paste: b18a1bace894a94f58d77ca029fa8e2deb05f61ffd237f90f789c3a3fda62af1
+# When prompted, paste: SET_KEY
 
 npx wrangler pages secret put NODE_ENV --project-name=bhaktiyog-foundation
 # When prompted, paste: production
@@ -188,7 +188,7 @@ Test these pages:
 ### Test Admin Authentication
 1. Go to `/login`
 2. Enter:
-   - **Email**: `bhaktiyogf@gmail.com`
+   - **Email**: `admin@example.invalid`
    - **Password**: (your admin password)
 3. Click **साइन इन गर्नुहोस्**
 4. Should redirect to `/admin`

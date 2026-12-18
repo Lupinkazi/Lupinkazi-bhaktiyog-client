@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
-import { listContent } from "@/lib/server/content";
+import { programSummaries } from "@/lib/server/content";
 import { isAdminUploadedImage } from "@/lib/client/image-utils";
 
 type Program = {
   id: string;
-  title: string;
   shortTitle: string;
-  videoUrl: string;
   thumbnail: string;
   status: "live" | "past";
 };
@@ -41,8 +39,8 @@ function ProgramShortcut({ program }: { program: Program }) {
 }
 
 export default async function Hero() {
-  const allPrograms = await listContent("programs");
-  const programs = allPrograms as Program[];
+  const allPrograms = await programSummaries();
+  const programs = allPrograms;
   
   const livePrograms = programs.filter((program) => program.status === "live");
   const pastPrograms = programs.filter((program) => program.status === "past");

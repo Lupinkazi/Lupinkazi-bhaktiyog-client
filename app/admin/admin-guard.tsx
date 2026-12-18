@@ -1,18 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+
 
 /**
  * Client-side guard to prevent accessing admin pages via browser back button after logout
  */
 export default function AdminGuard({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
+
 
   useEffect(() => {
-    // Prevent browser caching of admin pages
-    window.history.replaceState(null, "", window.location.href);
-
     // Check session on mount and when page becomes visible
     const checkSession = async () => {
       try {
@@ -44,21 +41,12 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    // Prevent back navigation to cached page
-    const preventBack = () => {
-      window.history.pushState(null, "", window.location.href);
-    };
-
-    window.addEventListener("popstate", preventBack);
-
-    // Initial push to prevent immediate back
-    window.history.pushState(null, "", window.location.href);
-
+    window.addEventListener("pageshow", checkSession);
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("popstate", preventBack);
+      window.removeEventListener("pageshow", checkSession);
     };
-  }, [router]);
+  }, []);
 
   return <>{children}</>;
 }

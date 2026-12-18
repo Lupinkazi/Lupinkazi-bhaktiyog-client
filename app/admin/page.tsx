@@ -1,10 +1,11 @@
+import ContentPager from "@/components/client/ContentPager";
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, Images, CalendarDays, Compass } from "lucide-react";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { validSession, sessionName } from "@/lib/server/admin-session";
-import { listContent, type Section } from "@/lib/server/content";
+import { contentPage, getAdminContentById, type Section } from "@/lib/server/content";
 import SignOut from "./sign-out";
 import AdminDashboardClient from "./admin-dashboard-client";
 
@@ -18,7 +19,7 @@ const sections = {
 export default async function Dashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ section?: string }>;
+  searchParams: Promise<{ section?: string; cursor?: string; saved?: string }>;
 }) {
   if (!validSession((await cookies()).get(sessionName)?.value))
     redirect("/login");
@@ -27,7 +28,14 @@ export default async function Dashboard({
     query.section && Object.hasOwn(sections, query.section)
       ? (query.section as Section)
       : "jyotish-consultation";
-  const rows = await listContent(section);
+  const {cursor} = query;
+  const {rows,next} = await contentPage(section,cursor,true);
+  // KV listing can lag a confirmed write. Resolve that single record without
+  // mutating the page, storing private fields in history or moving its cursor.
+  const savedLookup = typeof query.saved === "string" && !rows.some(row => row.id === query.saved)
+    ? await getAdminContentById(section,query.saved) : null;
+  const saved = savedLookup?.record
+    ? {...savedLookup.record, _rev: savedLookup.revision} : null;
   
   return (
     <main className="workspace">
@@ -47,7 +55,7 @@ export default async function Dashboard({
         <h1 lang="en">Admin Dashboard</h1>
         <nav aria-label="सामग्रीका विभाग">
           {Object.entries(sections).map(([key, { name, icon: Icon }]) => (
-            <Link
+            <Link prefetch={false}
               key={key}
               href={"/admin?section=" + key}
               aria-current={section === key ? "page" : undefined}
@@ -58,11 +66,12 @@ export default async function Dashboard({
           ))}
         </nav>
         <AdminDashboardClient
-          key={section}
+          key={section + (cursor ?? "")}
           section={section}
-          initialRows={rows}
+          initialRows={saved ? [saved,...rows] : rows}
           sectionLink={sections[section].name}
         />
+      <ContentPager next={next} cursor={cursor} section={section} />
       </div>
     </main>
   );

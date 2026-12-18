@@ -51,7 +51,7 @@ export default function InquiryForm() {
     if (!gmail && !whatsappNumbers.includes(button.value)) return;
     const url = gmail ? new URL("https://mail.google.com/mail/") : new URL(`https://wa.me/${button.value.slice(1)}`);
     url.search = gmail
-      ? new URLSearchParams({ view: "cm", fs: "1", to: "bhaktiyogf@gmail.com", su: subject, body }).toString()
+      ? new URLSearchParams({ view: "cm", fs: "1", to: process.env.NEXT_PUBLIC_CONTACT_RECIPIENT!, su: subject, body }).toString()
       : new URLSearchParams({ text: body }).toString();
     window.open(url.href, "_blank", "noopener,noreferrer");
     if (!gmail) picker.current?.close();

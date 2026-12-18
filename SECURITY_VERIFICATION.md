@@ -23,10 +23,10 @@
 
 #### Sensitive Data in .env.local:
 The following values are safely kept LOCAL and NOT committed:
-- `ADMIN_EMAIL=bhaktiyogf@gmail.com`
-- `ADMIN_SALT=c35740620fe0eb3aa73594dfbbff4fae`
-- `ADMIN_HASH=fdc9d8a3d2df508ab6ca54f27fb386ec6a6441cab8646698e63a6362f93a4c83391d7fb1d5fab3a49a157efb775ab2aafd252f367dcf0583e895ab0345d03258`
-- `ADMIN_SESSION_KEY=b18a1bace894a94f58d77ca029fa8e2deb05f61ffd237f90f789c3a3fda62af1`
+- `ADMIN_EMAIL=admin@example.invalid`
+- `ADMIN_SALT=SET_SALT`
+- `ADMIN_HASH=SET_HASH`
+- `ADMIN_SESSION_KEY=SET_KEY`
 
 #### What .env.example Contains:
 Only example placeholders and setup instructions:

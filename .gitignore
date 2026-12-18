@@ -55,3 +55,8 @@ wrangler.toml.backup
 
 # Build outputs
 .vercel/
+
+.private/
+*.backup.json
+wrangler.staging.local.toml
+*.staging-password*

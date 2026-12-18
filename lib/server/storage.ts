@@ -27,69 +27,53 @@ class MemoryStorage {
     }
   }
 
-  async list(prefix: string): Promise<string[]> {
-    const keys: string[] = [];
-    for (const [key] of this.data) {
-      if (key.startsWith(prefix)) {
-        keys.push(key);
-      }
-    }
-    return keys;
+  async many(keys: string[]) {
+    return new Map(keys.map(key => [key, this.data.get(key) ?? null]));
   }
+
+  async page(prefix: string, cursor: string | undefined, limit: number) {
+    const keys = [...this.data.keys()].filter(k => k.startsWith(prefix) && (!cursor || k > cursor)).sort();
+    return { keys: keys.slice(0, limit), next: keys.length > limit ? keys[limit-1] : undefined };
+  }
+}
+
+// Staging operation counts, never keys, values or request headers.
+function count(op: string, units = 1) {
+  if (process.env.BHAKTI_METRICS === "staging") console.info("by-op",op,units);
 }
 
 class KVStorage {
-  private kv: KVNamespace;
+  constructor(private kv: KVNamespace) {}
 
-  constructor(kv: KVNamespace) {
-    this.kv = kv;
+  async get(key: string) {
+    count("read");
+    return this.kv.get<StorageValue>(key, {type: "json"});
   }
 
-  async get(key: string): Promise<StorageValue> {
-    const value = await this.kv.get(key, {
-      type: "json",
-      cacheTtl: 30,
-    });
-    return value as StorageValue;
+  async many(keys: string[]) {
+    count("read",keys.length);
+    return this.kv.get<StorageValue>(keys, {type: "json"});
   }
 
-  async put(key: string, value: StorageValue): Promise<void> {
-    if (value === null) {
-      // Store tombstone marker instead of deleting
-      await this.kv.put(key, JSON.stringify(TOMBSTONE));
-    } else {
-      await this.kv.put(key, JSON.stringify(value));
-    }
+  async put(key: string, value: StorageValue) {
+    count("write");
+    await this.kv.put(key, JSON.stringify(value ?? TOMBSTONE));
   }
 
-  async list(prefix: string): Promise<string[]> {
-    const keys: string[] = [];
-    let cursor: string | undefined;
-    
-    // Handle KV pagination - iterate until all keys are retrieved
-    do {
-      const result = await this.kv.list({ prefix, cursor });
-      keys.push(...result.keys.map((k) => k.name));
-      cursor = result.list_complete ? undefined : result.cursor;
-    } while (cursor);
-    
-    return keys;
+  async page(prefix: string, cursor: string | undefined, limit: number) {
+    count("list");
+    const result = await this.kv.list({prefix, cursor, limit});
+    return {keys: result.keys.map(k => k.name), next: result.list_complete ? undefined : result.cursor};
   }
 }
 
-// Global in-memory storage for development
 const memoryStorage = new MemoryStorage();
 
 export function getStorage() {
-  try {
-    const ctx = getCloudflareContext();
-    if (ctx?.env?.ADMIN_CONTENT) {
-      return new KVStorage(ctx.env.ADMIN_CONTENT);
-    }
-  } catch {
-    // Not in Cloudflare context, use memory storage
-  }
-  return memoryStorage;
+  if (process.env.NODE_ENV === "development") return memoryStorage;
+  const kv = getCloudflareContext().env.ADMIN_CONTENT;
+  if (!kv) throw new Error("ADMIN_CONTENT unavailable");
+  return new KVStorage(kv);
 }
 
 export function isTombstone(value: StorageValue): value is typeof TOMBSTONE {
