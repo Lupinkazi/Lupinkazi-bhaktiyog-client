@@ -19,26 +19,32 @@ export function useContentSync(path: string) {
       if (!id) return;
       const element = document.getElementById("program-" + id);
       if (element) element.scrollIntoView();
-      else if (new URLSearchParams(location.search).get("program") !== id)
-        location.replace("/programs?program=" + id + location.hash);
+      else if (new URLSearchParams(location.search).get("program") !== id) {
+        const url = new URL(location.href);
+        url.searchParams.set("program", id);
+        location.replace(url.href);
+      }
     }
     resolveAnchor();
-    const channel = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("bhaktiyog-admin-updates");
-    if (channel) channel.onmessage = ({data}) => {
-      if (data?.type !== "content-updated" || (data.section !== "programs" && path !== "/" + data.section)) return;
-      dirty = true;
-      refresh();
-    };
+    const channel =
+      typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("bhaktiyog-admin-updates");
+    if (channel)
+      channel.onmessage = ({ data }) => {
+        if (data?.type !== "content-updated" || (data.section !== "programs" && path !== "/" + data.section))
+          return;
+        dirty = true;
+        refresh();
+      };
     const timer = setInterval(refresh, 90000);
-    window.addEventListener("hashchange",resolveAnchor);
-    window.addEventListener("focus",refresh);
-    document.addEventListener("visibilitychange",refresh);
+    window.addEventListener("hashchange", resolveAnchor);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
       clearInterval(timer);
       channel?.close();
-      window.removeEventListener("hashchange",resolveAnchor);
-      window.removeEventListener("focus",refresh);
-      document.removeEventListener("visibilitychange",refresh);
+      window.removeEventListener("hashchange", resolveAnchor);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
     };
-  }, [path,router]);
+  }, [path, router]);
 }

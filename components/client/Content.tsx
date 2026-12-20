@@ -1,3 +1,6 @@
+import { copy } from "@/data/i18n/Content";
+import type { Localized } from "@/data/locale";
+import { localPath } from "@/data/locale";
 import Link from "next/link";
 import { getSection } from "@/data/site-content";
 
@@ -5,8 +8,19 @@ function clean(text: string) {
   return text.replace(/\*\*/g, "").replace(/[«»]/g, "").trim();
 }
 
-export function CustomerSection({ title, headingLevel = 2, showHeading = true, omitClosingQuote = false }: { title: string; headingLevel?: 2 | 3; showHeading?: boolean; omitClosingQuote?: boolean }) {
-  const section = getSection(title);
+export function CustomerSection({
+  id,
+  locale,
+  headingLevel = 2,
+  showHeading = true,
+  omitClosingQuote = false,
+}: Localized & {
+  id: import("@/data/site-content").SectionId;
+  headingLevel?: 2 | 3;
+  showHeading?: boolean;
+  omitClosingQuote?: boolean;
+}) {
+  const section = getSection(id, locale);
   const blocks = section.body.split(/\n\s*\n/);
   if (omitClosingQuote && blocks.at(-1)?.startsWith("“")) blocks.pop();
   const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -15,11 +29,29 @@ export function CustomerSection({ title, headingLevel = 2, showHeading = true, o
     <div className="customer-section">
       {showHeading && <Heading>{section.title}</Heading>}
       {blocks.map((block, index) => {
-        const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
-        if (lines.every((line) => line.startsWith("- "))) return <ul key={index}>{lines.map((line) => <li key={line}>{clean(line.slice(2))}</li>)}</ul>;
-        if (lines[0]?.startsWith("### ")) return <div key={index}><Subheading>{clean(lines[0].slice(4))}</Subheading>{lines.length > 1 && <p>{clean(lines.slice(1).join(" "))}</p>}</div>;
-        if (block.startsWith("**") && block.endsWith("**")) return <Subheading key={index}>{clean(block)}</Subheading>;
-        if (block.startsWith("“") || block.startsWith("«")) return <blockquote key={index}>{clean(block).replace(/\s*\n\s*/g, " ")}</blockquote>;
+        const lines = block
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+        if (lines.every((line) => line.startsWith("- ")))
+          return (
+            <ul key={index}>
+              {lines.map((line) => (
+                <li key={line}>{clean(line.slice(2))}</li>
+              ))}
+            </ul>
+          );
+        if (lines[0]?.startsWith("### "))
+          return (
+            <div key={index}>
+              <Subheading>{clean(lines[0].slice(4))}</Subheading>
+              {lines.length > 1 && <p>{clean(lines.slice(1).join(" "))}</p>}
+            </div>
+          );
+        if (block.startsWith("**") && block.endsWith("**"))
+          return <Subheading key={index}>{clean(block)}</Subheading>;
+        if (block.startsWith("“") || block.startsWith("«"))
+          return <blockquote key={index}>{clean(block).replace(/\s*\n\s*/g, " ")}</blockquote>;
         return <p key={index}>{clean(block).replace(/\s*\n\s*/g, " ")}</p>;
       })}
     </div>
@@ -27,15 +59,23 @@ export function CustomerSection({ title, headingLevel = 2, showHeading = true, o
 }
 
 export function PageHero({ title, lead }: { title: string; lead: string }) {
-  return <section className="page-hero"><div className="site-container"><h1>{title}</h1><p>{lead}</p></div></section>;
+  return (
+    <section className="page-hero">
+      <div className="site-container">
+        <h1>{title}</h1>
+        <p>{lead}</p>
+      </div>
+    </section>
+  );
 }
 
 export function ContactCallout({
+  locale,
   arrow = false,
-  heading = "सेवा र संकल्पको यात्रामा जोडिनुहोस्",
-  description = "फाउण्डेशनका अभियान र सम्पर्क कार्यालयबारे थप जानकारी लिनुहोस्।",
-  buttonLabel = "सम्पर्क गर्नुहोस्",
-}: {
+  heading = copy[locale].joinUsInService,
+  description = copy[locale].learnMoreAboutTheFoundation,
+  buttonLabel = copy[locale].contactUs,
+}: Localized & {
   arrow?: boolean;
   heading?: string;
   description?: string;
@@ -48,7 +88,7 @@ export function ContactCallout({
           <h2>{heading}</h2>
           <p>{description}</p>
         </div>
-        <Link href="/contact-us#inquiry" className="site-button site-button-light">
+        <Link href={localPath(locale, "/contact-us#inquiry")} className="site-button site-button-light">
           {buttonLabel}
           {arrow && <span aria-hidden="true"> →</span>}
         </Link>
@@ -58,5 +98,10 @@ export function ContactCallout({
 }
 
 export function SectionHeading({ title, children }: { title: string; children?: React.ReactNode }) {
-  return <div className="section-heading"><h2>{title}</h2>{children && <p>{children}</p>}</div>;
+  return (
+    <div className="section-heading">
+      <h2>{title}</h2>
+      {children && <p>{children}</p>}
+    </div>
+  );
 }

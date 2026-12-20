@@ -1,3 +1,4 @@
+import {englishFields} from "@/data/english-fields";
 import { createHash } from "node:crypto";
 import { cache } from "react";
 import "server-only";
@@ -35,20 +36,53 @@ async function prepareIndex(section: Section, id: string, row: Entry) {
   const token = groupToken(value);
   const pointer = "lookup/v1/"+section+"/"+token+"/"+id+".json";
   const catalog = "groups/v1/"+section+"/"+token;
-  if (section !== "programs" && !await kv.get(catalog)) await kv.put(catalog,{value});
+  if (section !== "programs") {
+    const prior = await kv.get(catalog);
+    if (!prior || isTombstone(prior) || (row.categoryEn && row.categoryEn !== prior.valueEn))
+      await kv.put(catalog, row.categoryEn ? {value,valueEn:row.categoryEn} : {value});
+  }
   if (!await kv.get(pointer)) await kv.put(pointer,{id});
 }
 
-export async function categories(section: "gallery" | "publications", cursor?: string) {
+export async function categories(section: "gallery" | "publications", cursor?: string, selected?: string) {
   await connection();
   const kv = getStorage();
   const {keys,next} = await kv.page("groups/v1/"+section+"/",cursor,50);
+  if (selected && typeof selected === "string" && selected.length <= 2000) {
+    const key = "groups/v1/"+section+"/"+groupToken(selected);
+    if (!keys.includes(key)) keys.push(key);
+  }
   const values = keys.length ? await kv.many(keys) : new Map<string,null>();
   const labels = new Set(seeds[section].map(row => row.category));
+  const translations = new Map<string,string>(seeds[section].map(row => [row.category,row.categoryEn] as const));
   for (const entry of values.values()) {
-    if (entry && !isTombstone(entry) && entry.value) labels.add(entry.value);
+    if (entry && !isTombstone(entry) && entry.value) {
+      labels.add(entry.value);
+      if (entry.valueEn) translations.set(entry.value,entry.valueEn);
+    }
   }
-  return {labels:[...labels],next};
+  return {labels:[...labels],translations:[...translations],next};
+}
+
+// Keep the catalog authoritative even when a card belongs to a later catalog page.
+// Only look up missing labels for this bounded page, never enumerate all groups.
+export async function categoryRows(
+  section: "gallery" | "publications",
+  rows: Entry[],
+  catalog: Awaited<ReturnType<typeof categories>>,
+  locale: "ne" | "en",
+): Promise<Entry[]> {
+  if (locale === "ne") return rows;
+  const names = new Map(catalog.translations);
+  const missing = new Set(rows.map(row => row.category).filter(value => value && !catalog.labels.includes(value)));
+  if (missing.size) {
+    const keys = [...missing].map(value => "groups/v1/" + section + "/" + groupToken(value));
+    for (const entry of (await getStorage().many(keys)).values()) {
+      if (entry && !isTombstone(entry) && entry.value && entry.valueEn)
+        names.set(entry.value, entry.valueEn);
+    }
+  }
+  return rows.map(row => ({...row, categoryEn: names.get(row.category) || row.categoryEn}));
 }
 
 type Page = {rows: Entry[]; next?: string};
@@ -109,7 +143,7 @@ export const contentPage = cache(async (section: Section, cursor?: string, admin
     }
     if (!item) continue;
     const row: AdminEntry = {id};
-    for (const field of [...fields[section], "icon", "focus"]) {
+    for (const field of [...fields[section], ...englishFields[section].map(key => key + "En"), "icon", "focus"]) {
       if (typeof item[field] === "string") row[field] = item[field];
     }
     if (admin) row._rev = token;
@@ -139,7 +173,7 @@ export const programSummaries = cache(async () => {
   return orderedRows
     .filter((row): row is Entry & {status: "live" | "past"} =>
       row.status === "live" || row.status === "past")
-    .map(({id,shortTitle,thumbnail,status}) => ({id,shortTitle,thumbnail,status}));
+    .map(({id,shortTitle,shortTitleEn,thumbnail,status}) => ({id,shortTitle,shortTitleEn,thumbnail,status}));
 });
 
 export async function getLegacyContentById(section: Section, id: string): Promise<Entry | null> {

@@ -1,4 +1,5 @@
 "use server";
+import {englishFields} from "@/data/english-fields";
 import { createHash, randomUUID } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { revalidatePath } from "next/cache";
@@ -207,6 +208,17 @@ export async function saveContent(section: Section, id: string, form: FormData):
       values[key] = value;
     }
 
+    for (const field of englishFields[section]) {
+      const key = field + "En";
+      const raw = form.get(key);
+      if (raw !== null && (typeof raw !== "string" || raw.length > 2000))
+        return {success:false,error:"invalid"};
+      const value = raw?.trim() || existing?.[key];
+      if (!value && create && (key !== "descriptionEn" || values.description))
+        return {success:false,error:"invalid"};
+      if (value) values[key] = value;
+    }
+
     if (section === "publications") {
       const file = form.get("coverFile");
       const cover = file instanceof File && file.size > 0 ? await saveCover(file) : existing?.cover;
@@ -285,8 +297,9 @@ function invalidate(section: Section) {
   // Persistence already succeeded; do not invite duplicate creates if revalidation fails.
   try {
     revalidatePath("/" + section);
+    revalidatePath("/en/" + section);
     revalidatePath("/admin");
-    if (section === "programs") revalidatePath("/(client)", "layout");
+    if (section === "programs") { revalidatePath("/(client)", "layout"); revalidatePath("/en", "layout"); }
   } catch {
     console.error("Content revalidation failed", section);
   }

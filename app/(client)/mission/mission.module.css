@@ -6,6 +6,9 @@
 }
 
 .mission p, .mission blockquote, .mission figure { margin: 0; }
+.mission:lang(en) :is(.heroLead, .centeredHeading > p, .closingMotto > p) {
+  margin-inline: auto;
+}
 .mission h1, .mission h2 { margin: 0; font-weight: 700; }
 .mission h2 { font-size: var(--mission-heading-type); }
 .mission .eyebrow { color: var(--color-gold-deep); font-size: 1.125rem; font-weight: 600; }

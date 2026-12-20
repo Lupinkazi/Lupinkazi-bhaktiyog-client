@@ -1,3 +1,4 @@
+import Document from "../Document";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { sessionName, validSession } from "@/lib/server/admin-session";
@@ -8,5 +9,5 @@ export const metadata = {title:"प्रशासन | भक्ति यो�
 
 export default async function AdminLayout({children}:{children:React.ReactNode}) {
   if (!validSession((await cookies()).get(sessionName)?.value)) redirect("/login");
-  return <AdminGuard>{children}</AdminGuard>;
+  return <Document><AdminGuard>{children}</AdminGuard></Document>;
 }

@@ -40,7 +40,7 @@ export async function verifyFrozen({load, modules, seeds, content, mutate, concu
         rows.push(...page.rows);
         cursor = page.next;
       } while (cursor);
-      const exposed = new Set(['id',...content.fields[section],'focus','icon']);
+      const exposed = new Set(['id',...content.fields[section],...modules['@/data/english-fields'].englishFields[section].map(key => key + 'En'),'focus','icon']);
       assert.deepEqual(rows.map(row => {
         const copy = {...row};
         delete copy._rev;
@@ -57,7 +57,7 @@ export async function verifyFrozen({load, modules, seeds, content, mutate, concu
     for (const group of groups) await compare(false,group);
     if (section === 'programs') {
       assert.deepEqual(await content.programSummaries(),
-        expected.map(({id,shortTitle,thumbnail,status}) => ({id,shortTitle,thumbnail,status})));
+        expected.map(({id,shortTitle,shortTitleEn,thumbnail,status}) => ({id,shortTitle,shortTitleEn,thumbnail,status})));
     } else if (groups.size) {
       assert.deepEqual(new Set((await content.categories(section)).labels),
         new Set([...groups,...base.map(row => row.category)]));

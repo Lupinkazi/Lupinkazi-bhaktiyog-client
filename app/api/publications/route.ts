@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     // Return only public fields
     const publicData = publications.map((pub) => ({
       id: pub.id,
-      title: pub.title,
+      title: pub.title, titleEn:pub.titleEn, categoryEn:pub.categoryEn, descriptionEn:pub.descriptionEn,
       category: pub.category,
       cover: pub.cover,
       description: pub.description || "",

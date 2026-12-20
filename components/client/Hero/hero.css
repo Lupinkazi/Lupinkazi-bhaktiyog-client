@@ -3,7 +3,8 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: clamp(520px, 72svh, 740px);
+  /* Reserve the sticky navigation and its bottom border. */
+  min-height: calc(100dvh - var(--nav-height) - 1px);
   overflow: clip;
   background: var(--color-maroon-deep);
 }
@@ -40,7 +41,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
   align-items: center;
   gap: clamp(28px, 5vw, 68px);
-  padding-block: 48px;
+  padding-block: clamp(16px, 4vh, 48px);
 }
 .heroContent { max-width: 440px; color: var(--color-on-dark); }
 .foundation-site .heroContent h1 {
