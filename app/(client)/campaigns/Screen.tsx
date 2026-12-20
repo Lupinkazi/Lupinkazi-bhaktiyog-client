@@ -1,4 +1,7 @@
 import { copy } from "@/data/i18n/campaigns";
+import { copy as contact } from "@/data/i18n/contact-us";
+import { localPath } from "@/data/locale";
+import Link from "next/link";
 import type { Localized } from "@/data/locale";
 import Image from "next/image";
 import type { SectionId } from "@/data/site-content";
@@ -182,7 +185,11 @@ export default function CampaignsPage({ locale }: Localized) {
           </div>
         </div>
       </section>
-      <ContactCallout locale={locale} />
+      <ContactCallout locale={locale}>
+        <Link href={localPath(locale, "/contact-us#support")} className="site-button site-button-light">
+          {contact[locale].support}
+        </Link>
+      </ContactCallout>
     </main>
   );
 }

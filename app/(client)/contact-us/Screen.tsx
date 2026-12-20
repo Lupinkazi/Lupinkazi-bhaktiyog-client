@@ -5,6 +5,7 @@ import { PageHero } from "@/components/client/Content";
 import { getOffices } from "@/data/site-content";
 import styles from "./contact.module.css";
 import InquiryForm from "./InquiryForm";
+import Support from "./Support";
 
 export default function ContactPage({ locale }: Localized) {
   const t = copy[locale];
@@ -54,6 +55,7 @@ export default function ContactPage({ locale }: Localized) {
           ))}
         </div>
         <InquiryForm />
+        <Support locale={locale} />
         <span aria-hidden="true" className="mandala-seal motif-star" />
       </section>
     </main>

@@ -1,15 +1,22 @@
 import { copy } from "@/data/i18n/footer";
+import { copy as contact } from "@/data/i18n/contact-us";
 import type { Localized } from "@/data/locale";
 import { localPath } from "@/data/locale";
 import Image from "next/image";
 import Link from "next/link";
-import { FaFacebookF } from "react-icons/fa";
-import { facebookPageUrl } from "@/data/social";
+import { FaFacebook, FaTiktok, FaYoutube } from "react-icons/fa6";
+import { facebookPageUrl, facebookProfileUrl, tiktokProfileUrl, youtubeChannelUrl } from "@/data/social";
 import { getOffices } from "@/data/site-content";
 
 export default function Footer({ locale }: Localized) {
   const t = copy[locale];
   const offices = getOffices(locale);
+  const socials = [
+    { href: facebookPageUrl, label: t.foundation, platform: "Facebook", Icon: FaFacebook },
+    { href: facebookProfileUrl, label: t.narayanSanjel, platform: "Facebook", Icon: FaFacebook },
+    { href: youtubeChannelUrl, label: "YouTube", platform: "YouTube", Icon: FaYoutube },
+    { href: tiktokProfileUrl, label: "TikTok", platform: "TikTok", Icon: FaTiktok },
+  ];
 
   return (
     <footer className="site-footer" id="contact">
@@ -25,15 +32,24 @@ export default function Footer({ locale }: Localized) {
             <br />
             {t.theWorldIsOneFamily}
           </p>
-          <a
-            className="footer-social-link"
-            href={facebookPageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t.facebookPageOpensInA}
-          >
-            <FaFacebookF size={20} aria-hidden="true" focusable="false" />
-          </a>
+          <h2 className="footer-social-heading">{t.connectWithUs}</h2>
+          <div className="footer-socials">
+            {socials.map(({ href, label, platform, Icon }) => (
+              <a
+                key={href}
+                className="footer-social-link"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${label === platform ? label : label + " · " + platform} (${t.opensInNewTab})`}
+              >
+                <span className="footer-social-icon" data-platform={platform}>
+                  <Icon size={24} aria-hidden="true" focusable="false" />
+                </span>
+                {label}
+              </a>
+            ))}
+          </div>
         </div>
         <div>
           <h2>{t.explore}</h2>
@@ -69,6 +85,9 @@ export default function Footer({ locale }: Localized) {
             </li>
             <li>
               <Link href={localPath(locale, "/campaigns#initiatives")}>{t.otherInitiatives}</Link>
+            </li>
+            <li>
+              <Link href={localPath(locale, "/contact-us#support")}>{contact[locale].support}</Link>
             </li>
           </ul>
         </div>

@@ -2,7 +2,7 @@
 import { copy } from "@/data/i18n/InquiryForm";
 import { useLocale } from "@/lib/client/use-locale";
 
-import { useRef, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import styles from "./contact.module.css";
 
 const whatsappNumbers = ["+9779844804563", "+918445114751"];
@@ -56,16 +56,35 @@ export default function InquiryForm() {
   }
 
   const picker = useRef<HTMLDialogElement>(null);
-  function openDraft(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!validateInquiry(event.currentTarget)) return;
+    if (status === "sending" || !validateInquiry(event.currentTarget)) return;
     const fields = new FormData(event.currentTarget);
+    const button = (event.nativeEvent as SubmitEvent).submitter;
+    if (!(button instanceof HTMLButtonElement)) return;
+    if (button.value === "email") {
+      const form = event.currentTarget;
+      setStatus("sending");
+      try {
+        const result = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(fields)),
+        });
+        if (result.status !== 204) throw new Error("Inquiry failed");
+        const current = new FormData(form);
+        if (Array.from(fields).every(([key, value]) => current.get(key) === value)) form.reset();
+        setStatus("sent");
+      } catch {
+        setStatus("failed");
+      }
+      return;
+    }
     const subject = String(fields.get("topic"));
     const contactPhone = String(fields.get("contactPhone")).trim();
     const phoneLine = contactPhone ? `\n${locale === "en" ? "Phone" : "फोन"}: ${contactPhone}` : "";
     const body = `${locale === "en" ? "Name" : "नाम"}: ${String(fields.get("name")).trim()}\nGmail: ${fields.get("contactEmail")}${phoneLine}\n${locale === "en" ? "Topic" : "विषय"}: ${subject}\n\n${String(fields.get("message")).trim()}`;
-    const button = (event.nativeEvent as SubmitEvent).submitter;
-    if (!(button instanceof HTMLButtonElement)) return;
     const gmail = button.value === "gmail";
     if (!gmail && !whatsappNumbers.includes(button.value)) return;
     const url = gmail
@@ -90,7 +109,8 @@ export default function InquiryForm() {
       noValidate
       id="inquiry"
       className={styles.inquiry}
-      onSubmit={openDraft}
+      onSubmit={submitInquiry}
+      onInput={() => status === "sent" && setStatus("idle")}
       aria-labelledby="inquiry-heading"
     >
       <h2 id="inquiry-heading">{t.sendAnInquiry}</h2>
@@ -157,10 +177,12 @@ export default function InquiryForm() {
         >
           WhatsApp
         </button>
-        <button type="submit" value="gmail">
-          Gmail
+        <button type="submit" value="email" disabled={status === "sending"}>
+          {status === "sending" ? t.sending : t.sendEmail}
         </button>
       </div>
+      <p role="status">{status === "sent" ? t.sent : status === "failed" ? t.failed : ""}</p>
+      {status === "failed" && <button type="submit" value="gmail">Gmail</button>}
       <dialog ref={picker} className={styles.picker} aria-labelledby="office-picker-title" closedby="any">
         <header>
           <h3 id="office-picker-title">{t.chooseAWhatsappNumber}</h3>

@@ -70,6 +70,7 @@ export function PageHero({ title, lead }: { title: string; lead: string }) {
 }
 
 export function ContactCallout({
+  children,
   locale,
   arrow = false,
   heading = copy[locale].joinUsInService,
@@ -77,6 +78,7 @@ export function ContactCallout({
   buttonLabel = copy[locale].contactUs,
 }: Localized & {
   arrow?: boolean;
+  children?: React.ReactNode;
   heading?: string;
   description?: string;
   buttonLabel?: string;
@@ -88,10 +90,13 @@ export function ContactCallout({
           <h2>{heading}</h2>
           <p>{description}</p>
         </div>
-        <Link href={localPath(locale, "/contact-us#inquiry")} className="site-button site-button-light">
-          {buttonLabel}
-          {arrow && <span aria-hidden="true"> →</span>}
-        </Link>
+        <div className="flex flex-wrap gap-3 shrink-0">
+          {children}
+          <Link href={localPath(locale, "/contact-us#inquiry")} className="site-button site-button-light">
+            {buttonLabel}
+            {arrow && <span aria-hidden="true"> →</span>}
+          </Link>
+        </div>
       </div>
     </section>
   );
