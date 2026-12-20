@@ -1,5 +1,9 @@
 "use client";
+import { copy } from "@/data/i18n/navbar";
+import { useLocale } from "@/lib/client/use-locale";
+import { publicPath, localPath } from "@/data/locale";
 
+import LanguageSwitcher from "./LanguageSwitcher";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,35 +15,20 @@ import { isAdminUploadedImage } from "@/lib/client/image-utils";
 type Program = {
   id: string;
   shortTitle: string;
+  shortTitleEn?: string;
   thumbnail: string;
   status: "live" | "past";
 };
 
-const links = [
-  ["गृहपृष्ठ", "/"],
-  ["हाम्रो परिचय", "/about-us"],
-  ["उद्देश्य", "/mission"],
-  ["अभियान", "/campaigns"],
-  ["ज्योतिष परामर्श", "/jyotish-consultation"],
-  ["कार्यक्रम", "/programs"],
-  ["कृतिहरू", "/publications"],
-  ["तस्बिरसङ्ग्रह", "/gallery"],
-  ["सम्पर्क गर्नुहोस्", "/contact-us"],
-];
-
-function ProgramShortcut({
-  program,
-  onSelect,
-}: {
-  program: Program;
-  onSelect: () => void;
-}) {
+function ProgramShortcut({ program, onSelect }: { program: Program; onSelect: () => void }) {
+  const locale = useLocale();
   return (
     <li className="heroProgramItem">
       <Link
         className="heroProgramLink"
-        prefetch={false} href={`/programs#program-${program.id}`}
-        aria-label={`कार्यक्रम पृष्ठमा हेर्नुहोस्: ${program.shortTitle}`}
+        prefetch={false}
+        href={localPath(locale, "/programs#program-" + program.id)}
+        aria-label={`${locale === "en" ? "View program:" : "कार्यक्रम पृष्ठमा हेर्नुहोस्:"} ${(locale === "en" && program.shortTitleEn) || program.shortTitle}`}
         onClick={onSelect}
       >
         <span className="heroProgramThumbnail">
@@ -52,7 +41,9 @@ function ProgramShortcut({
             unoptimized={isAdminUploadedImage(program.thumbnail)}
           />
         </span>
-        <span className="heroProgramLabel">{program.shortTitle}</span>
+        <span lang={locale === "en" && program.shortTitleEn ? "en" : "ne"} className="heroProgramLabel">
+          {(locale === "en" && program.shortTitleEn) || program.shortTitle}
+        </span>
         <span className="heroProgramPlay" aria-hidden="true">
           <Play size={14} fill="currentColor" strokeWidth={1.5} />
         </span>
@@ -76,12 +67,14 @@ function ProgramSection({
   onSelect: () => void;
   isLive?: boolean;
 }) {
+  const locale = useLocale();
+  const t = copy[locale];
   return (
     <section className="heroProgramSection" aria-labelledby={id}>
       <h3 id={id}>
         {title}
         {isLive && (
-          <span className="liveBadge" aria-label="प्रत्यक्ष प्रसारण">
+          <span className="liveBadge" aria-label={t.liveBroadcast}>
             <span className="liveDot" aria-hidden="true"></span>
             Live
           </span>
@@ -90,11 +83,7 @@ function ProgramSection({
       {items.length > 0 ? (
         <ul className="heroProgramList">
           {items.map((program) => (
-            <ProgramShortcut
-              key={program.id}
-              program={program}
-              onSelect={onSelect}
-            />
+            <ProgramShortcut key={program.id} program={program} onSelect={onSelect} />
           ))}
         </ul>
       ) : (
@@ -105,12 +94,26 @@ function ProgramSection({
 }
 
 export default function Navbar({ programs = [] }: { programs?: Program[] }) {
+  const locale = useLocale();
+  const t = copy[locale];
+  const links = [
+    [t.home, "/"],
+    [t.aboutUs, "/about-us"],
+    [t.objectives, "/mission"],
+    [t.campaigns, "/campaigns"],
+    [t.vedicAstrology, "/jyotish-consultation"],
+    [t.programs, "/programs"],
+    [t.publications, "/publications"],
+    [t.gallery, "/gallery"],
+    [t.contactUs, "/contact-us"],
+  ];
+
   const [open, setOpen] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const programsButton = useRef<HTMLButtonElement>(null);
   const programsPanel = useRef<HTMLElement>(null);
-  const pathname = (usePathname() ?? "/").replace(/\/$/, "") || "/";
+  const pathname = publicPath(usePathname() ?? "/").replace(/\/$/, "") || "/";
   useContentSync(pathname);
   const showProgramsShortcut = pathname !== "/programs";
 
@@ -178,8 +181,8 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
         }
       }}
     >
-      <nav className="site-nav site-container" aria-label="मुख्य नेभिगेसन">
-        <Link className="site-brand" href="/" onClick={closeMenus}>
+      <nav className="site-nav site-container" aria-label={t.mainNavigation}>
+        <Link className="site-brand" href={localPath(locale, "/")} onClick={closeMenus}>
           <span className="site-brand-mark">
             <Image
               src="/images/bhakti-yoga-foundation-nepal-seal.webp"
@@ -189,7 +192,10 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
               preload
             />
           </span>
-          <span><strong>भक्ति योग फाउण्डेशन नेपाल</strong><small>भक्ति • ज्ञान • सेवा • संस्कार</small></span>
+          <span>
+            <strong>{t.bhaktiYogFoundationNepal}</strong>
+            <small>{t.devotionKnowledgeServiceValues}</small>
+          </span>
         </Link>
         {showProgramsShortcut && (
           <>
@@ -197,7 +203,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
               ref={programsButton}
               className="site-programs-toggle"
               type="button"
-              aria-label={programsOpen ? "कार्यक्रम सूची बन्द गर्नुहोस्" : "कार्यक्रम सूची खोल्नुहोस्"}
+              aria-label={programsOpen ? t.closeProgramList : t.openProgramList}
               aria-expanded={programsOpen}
               aria-controls="home-programs-panel"
               onClick={togglePrograms}
@@ -211,34 +217,30 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
               aria-labelledby="mobile-programs-title"
             >
               <div className="heroProgramsHeader">
-                <h2 id="mobile-programs-title">कार्यक्रम</h2>
-                <Link
-                  href="/programs"
-                  className="heroProgramsAll"
-                  onClick={closeMenus}
-                >
-                  सबै कार्यक्रम
+                <h2 id="mobile-programs-title">{t.programs}</h2>
+                <Link href={localPath(locale, "/programs")} className="heroProgramsAll" onClick={closeMenus}>
+                  {t.allPrograms}
                 </Link>
               </div>
               <div
                 className={`heroProgramsScroll${hasScrollableProgramList ? " isScrollable" : ""}`}
                 role="region"
-                aria-label="प्रत्यक्ष र सम्पन्न कार्यक्रमहरू"
+                aria-label={t.liveAndCompletedPrograms}
                 tabIndex={hasScrollableProgramList ? 0 : undefined}
               >
                 <ProgramSection
                   id="mobile-live-programs-title"
-                  title="प्रत्यक्ष कार्यक्रम"
+                  title={t.livePrograms}
                   items={livePrograms}
-                  emptyMessage="अहिले कुनै प्रत्यक्ष कार्यक्रम प्रसारण भइरहेको छैन।"
+                  emptyMessage={t.noProgramsAreLiveRight}
                   onSelect={closeMenus}
                   isLive={true}
                 />
                 <ProgramSection
                   id="mobile-past-programs-title"
-                  title="सम्पन्न कार्यक्रमहरू"
+                  title={t.completedPrograms}
                   items={pastPrograms}
-                  emptyMessage="अहिले सम्पन्न कार्यक्रमहरू उपलब्ध छैनन्।"
+                  emptyMessage={t.noCompletedProgramsAreAvailable}
                   onSelect={closeMenus}
                 />
               </div>
@@ -249,7 +251,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
           ref={menuButton}
           className="site-menu-toggle"
           type="button"
-          aria-label={open ? "मेनु बन्द गर्नुहोस्" : "मेनु खोल्नुहोस्"}
+          aria-label={open ? t.closeMenu : t.openMenu}
           aria-expanded={open}
           aria-controls="site-navigation"
           onClick={() => {
@@ -261,8 +263,20 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
         </button>
         <div id="site-navigation" className={`site-nav-links ${open ? "is-open" : ""}`}>
           {links.map(([label, href], index) => (
-            <Link prefetch={false} key={href} href={href} onClick={closeMenus} className={index === links.length - 1 ? "site-button site-button-primary nav-contact" : "site-nav-link"} aria-current={pathname === href.split("#")[0] ? "page" : undefined}>{label}</Link>
+            <Link
+              prefetch={false}
+              key={href}
+              href={localPath(locale, href)}
+              onClick={closeMenus}
+              className={
+                index === links.length - 1 ? "site-button site-button-primary nav-contact" : "site-nav-link"
+              }
+              aria-current={pathname === href.split("#")[0] ? "page" : undefined}
+            >
+              {label}
+            </Link>
           ))}
+          <LanguageSwitcher locale={locale} path={pathname} close={closeMenus} />
         </div>
       </nav>
     </header>

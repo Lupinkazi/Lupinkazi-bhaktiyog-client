@@ -276,6 +276,7 @@ function loadReader(entries) {
     "@opennextjs/cloudflare": { getCloudflareContext: () => ({ env }) },
     "./programs": programsModule,
     "@/data/content-seed": { seeds },
+    "@/data/english-fields": loadTs("data/english-fields.ts"),
   };
   const load = file => {
     const js = ts.transpile(readFileSync(file, "utf8"), {

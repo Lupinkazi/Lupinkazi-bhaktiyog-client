@@ -71,7 +71,7 @@ export default async function Dashboard({
           initialRows={saved ? [saved,...rows] : rows}
           sectionLink={sections[section].name}
         />
-      <ContentPager next={next} cursor={cursor} section={section} />
+      <ContentPager locale="ne" next={next} cursor={cursor} section={section} />
       </div>
     </main>
   );

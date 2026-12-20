@@ -13,6 +13,7 @@ type Entry = Record<string, string>;
 type AdminEntry = Entry & { _rev?: string };
 type LatestRecord = { record: Entry | null; revision: string; deleted: boolean };
 
+import {englishFields} from "@/data/english-fields";
 const fields: Record<Section, string[]> = {
   "jyotish-consultation": ["title", "description"],
   publications: ["title", "category", "cover", "description"],
@@ -158,6 +159,11 @@ function Editor({
     if (conflict) return;
     const form = event.currentTarget;
     const formData = new FormData(form);
+    // After a conflict reload, do not submit stale, untouched English controls.
+    if (item) for (const field of englishFields[section]) {
+      const key = field + "En";
+      if (formData.get(key) === (item[key] ?? "")) formData.delete(key);
+    }
     const opId = operationId || crypto.randomUUID();
     if (opId !== operationId) setOperationId(opId);
     formData.set("operationId", opId);
@@ -343,6 +349,17 @@ function Editor({
           )}
         </label>
       ))}
+      <fieldset>
+        <legend>अङ्ग्रेजी सामग्री</legend>
+        {englishFields[section].map(field => {
+          const name = field + "En";
+          const Control = field === "description" ? "textarea" : "input";
+          return <label key={name}>{labels[field]} (अङ्ग्रेजी)
+            <Control lang="en" name={name} defaultValue={item?.[name]} maxLength={2000}
+              disabled={isPending} required={!item && !(section === "publications" && field === "description")} />
+          </label>;
+        })}
+      </fieldset>
       <button
         className="publish"
         disabled={isPending || reloading || Boolean(conflict)}
@@ -582,8 +599,9 @@ export default function AdminDashboardClient({
         </ContentDialog>
       </div>
       {rows.map((item) => (
-        <article className="content-row" key={item.id}>
+        <article className="content-row" key={item.id + ":" + item._rev}>
           <h3>{item.title}</h3>
+          {englishFields[section].some(field => item[field] && !item[field+"En"]) && <small>अङ्ग्रेजी अनुवाद अपूर्ण</small>}
           <div className="row-actions">
             <ContentDialog mode="edit" title={item.title}>
               {({ closeDialog }) => (

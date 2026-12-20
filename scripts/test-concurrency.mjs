@@ -80,6 +80,7 @@ function load(file, source = readFileSync(file, 'utf8')) {
   new Function('exports', 'require', js)(result, name => modules[name]);
   return result;
 }
+modules['@/data/english-fields'] = load('data/english-fields.ts');
 modules['./programs'] = load('data/programs.ts');
 modules['@/data/content-seed'] = load('data/content-seed.ts');
 modules['./storage'] = load('lib/server/storage.ts');
@@ -374,13 +375,106 @@ function pass(name) { reports.push(name); }
   navbarSummaryReads = reads - readsBefore;
   navbarSummaryLists = lists - listsBefore;
   assert.equal(summary.length, 35);
-  assert.deepEqual(summary, [...expected.values()].map(({id,shortTitle,thumbnail,status}) =>
-    ({id,shortTitle,thumbnail,status})));
+  assert.deepEqual(summary, [...expected.values()].map(({id,shortTitle,shortTitleEn,thumbnail,status}) =>
+    ({id,shortTitle,shortTitleEn,thumbnail,status})));
   assert.equal(summary.some(row => row.id === programs[1].id), false);
   assert.equal(new Set(summary.map(row => row.id)).size, 35);
   assert.equal(lists - listsBefore, 2);
   assert(reads - readsBefore <= 100, 'navbar summary must keep batched reads bounded');
   pass('Programs navbar fixture matches all 35 legacy rows, IDs, fields and ordering in two bounded list pages');
+}
+
+{
+  const category = 'नयाँ समूह';
+  const row = {id:'new-group', category, categoryEn:'New group', title:'शीर्षक', titleEn:'Title'};
+  await content.publishCommitted('gallery',row.id,row);
+  const catalog = await content.categories('gallery',undefined,category);
+  assert.equal(new Map(catalog.translations).get(category), 'New group');
+  assert(!catalog.labels.includes('New group'));
+  assert.equal((await content.contentPage('gallery',undefined,false,category)).rows[0].titleEn,'Title');
+  await content.publishCommitted('gallery',row.id,{...row,categoryEn:'Updated group'});
+  const translated = await content.categoryRows('gallery',[row],{labels:[],translations:[]},'en');
+  assert.equal(translated[0].categoryEn,'Updated group');
+  assert.equal(translated[0].category,category);
+  assert.equal(row.categoryEn,'New group');
+  pass('English catalog labels, canonical grouping and bounded off-page translation');
+}
+
+// Exercise actual form validation and publishing against the in-memory bindings.
+{
+  const paths = [];
+  let authenticated = false;
+  let origin = 'https://example.invalid';
+  Object.assign(modules, {
+    '@/lib/server/content': content,
+    '@/lib/server/concurrency': concurrency,
+    '@/lib/server/admin-session': {validSession: () => authenticated},
+    '@/lib/server/publication-cover': {},
+    'next/headers': {cookies: async () => new Map(), headers: async () => new Headers({origin,host:'localhost'})},
+    'next/cache': {revalidatePath: path => paths.push(path)},
+  });
+  const {saveContent} = load('app/admin/actions.ts');
+  const section = 'jyotish-consultation';
+  const id = crypto.randomUUID();
+  const form = new FormData();
+  form.set('recordId', id);
+  form.set('operationId', nextOp());
+  form.set('title', 'परामर्श');
+  form.set('description', 'विवरण');
+  const create = () => saveContent(section, '', form);
+  assert.equal((await create()).error, 'unauthorized');
+  authenticated = true;
+  assert.equal((await create()).error, 'invalid_origin');
+  origin = 'http://localhost';
+  assert.equal((await create()).error, 'invalid');
+  form.set('titleEn', 'Guidance');
+  form.set('descriptionEn', 'Details');
+  const saved = await create();
+  assert(saved.success);
+  assert.equal((await create()).revision, saved.revision);
+  assert(paths.includes('/'+section) && paths.includes('/en/'+section));
+  form.set('operationId', nextOp());
+  form.set('baseRevision', saved.revision);
+  form.delete('titleEn');
+  form.delete('descriptionEn');
+  form.set('title', 'ज्योतिष');
+  const edited = await saveContent(section, id, form);
+  assert(edited.success);
+  assert.equal(edited.record.titleEn, 'Guidance');
+  assert.equal((await content.getContentById(section,id)).descriptionEn, 'Details');
+  form.set('operationId', nextOp());
+  form.set('baseRevision', edited.revision);
+  form.set('operation','delete');
+  form.set('confirm','yes');
+  assert((await saveContent(section, id, form)).success);
+  assert.equal(await content.getContentById(section,id), null);
+  pass('Bilingual action: authorization, origin, required fields, retry, both paths, Nepali-only edit and delete');
+
+  for (const [kind, defaults] of Object.entries(seeds)) {
+    const legacyId = 'audit-legacy';
+    const original = Object.fromEntries(Object.entries(defaults[0]).filter(([key]) => !key.endsWith('En')));
+    original.id = legacyId;
+    const key = kind + '/' + legacyId + '.json';
+    data.set(key, original);
+    const edit = new FormData();
+    for (const field of content.fields[kind]) edit.set(field, original[field] ?? '');
+    for (const source of ['KV', 'R2']) {
+      const current = await content.getAdminContentById(kind, legacyId);
+      assert.equal(current.record.titleEn, undefined);
+      assert.equal(current.revision === concurrency.LEGACY_REVISION, source === 'KV');
+      edit.set('operationId',nextOp());
+      edit.set('baseRevision',current.revision);
+      edit.set('title',original.title + ' परीक्षण');
+      if (source === 'R2') edit.set('titleEn','Reviewed title');
+      const result = await saveContent(kind,legacyId,edit);
+      assert(result.success,kind + ': ' + source);
+      for (const field of ['id','src','cover','thumbnail','videoUrl','icon','focus','status','category'])
+        assert.equal(result.record[field],original[field]);
+      assert.equal(data.get(key).titleEn, source === 'KV' ? undefined : 'Reviewed title');
+      assert.equal((await content.getContentById(kind,legacyId)).titleEn,data.get(key).titleEn);
+    }
+    pass(kind + ': legacy KV edit, untranslated R2 edit, media and identity preserved');
+  }
 }
 
 console.log(JSON.stringify({passed: reports.length, reports, kvReads: reads, kvWrites: writes,

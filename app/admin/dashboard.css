@@ -13,6 +13,7 @@
 .section-head span {color:#6c574a}.section-head a,.desk summary {color:#873006}.desk summary {cursor:pointer;padding:12px 0;min-height:44px}
 .new-item {background:#fff4e4;padding:0 16px;margin:18px 0;border-radius:8px}
 .desk article {padding:16px 0;border-top:1px solid #ede2d3}
+.editor fieldset {display:grid;gap:12px;min-width:0;border:1px solid #d7c2a6;border-radius:10px;padding:12px}
 .editor,.editor label,.remove {display:grid;gap:8px}.editor,.remove {gap:16px;padding:12px 0 20px}
 .editor :is(input,textarea,select) {background:white;color:#3d271c;border:1px solid #92785f;border-radius:6px;padding:10px;width:100%;min-width:0;font-size:16px}
 .publish,.remove button {justify-self:start;background:#a43a08;color:white;border-radius:7px;padding:12px 20px;cursor:pointer}

@@ -64,6 +64,7 @@ for (const size of [100, 1000, 5000]) {
       new Function('exports','require',js)(result, name => modules[name]);
       return result;
     }
+    modules['@/data/english-fields'] = load('data/english-fields.ts', false);
     modules['./programs'] = load('data/programs.ts');
     modules['@/data/content-seed'] = load('data/content-seed.ts');
     modules['./storage'] = load('lib/server/storage.ts');
@@ -92,9 +93,18 @@ for (const size of [100, 1000, 5000]) {
     console.log(JSON.stringify({size,baseline,reads,lists,calls,ms:ms.toFixed(2),nodeCpuUs:elapsed.user+elapsed.system,
       heapDelta:process.memoryUsage().heapUsed-heap,bytes:Buffer.byteLength(JSON.stringify(rows))}));
     if (!baseline) {
-      assert(reads <= 24 && lists === 2);
+      // The navbar has a separate 50-candidate budget per status. This
+      // fixture has only one live pointer, plus five seeds in both batches.
+      assert.equal(reads, 55);
+      assert.equal(lists, 2);
+      assert.equal(calls, 2);
       await content.programSummaries();
       assert.equal(lists,2);
+      assert.equal(reads,55);
+      const beforePages = {reads, lists};
+      await Promise.all(['live','past'].map(status =>
+        content.contentPage('programs',undefined,false,status)));
+      assert(reads - beforePages.reads <= 24 && lists - beforePages.lists === 2);
       assert(rows.some(r=>r.id==="test-98"));
       const all = [];
       let cursor;

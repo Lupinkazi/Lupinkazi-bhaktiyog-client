@@ -3,67 +3,116 @@
   "sections": [
     {
       "title": "हाम्रो परिचय",
-      "body": "भक्ति योग फाउण्डेशन नेपाल सनातन वैदिक ज्ञान, आध्यात्मिक साधना, योग, ध्यान, संस्कार, शिक्षा, स्वास्थ्य, गौसेवा, गुरुकुल, मानव सेवा, धर्म जागरण, संस्कृति संरक्षण तथा वातावरण संरक्षणलाई एकीकृत गर्दै सम्पूर्ण मानव जातिको कल्याणका लागि समर्पित आध्यात्मिक एवं सामाजिक संस्था हो।\n\nवि.सं. २०७३ साल श्रीकृष्ण जन्माष्टमीको पावन अवसरमा स्थापित यस फाउण्डेशनले आध्यात्मिक जागृतिद्वारा मानव आत्माको कल्याण, वैदिक संस्कारद्वारा चरित्र निर्माण, शिक्षाद्वारा ज्ञानको विस्तार, सेवाद्वारा मानव उत्थान तथा प्रकृति र गौसंरक्षणद्वारा सनातन जीवनदर्शनको संरक्षण गर्ने दीर्घकालीन संकल्प लिएको छ।\n\nफाउण्डेशनको मूल भावना हो—\n\n«“आत्माको जागरणदेखि समाजको उत्थानसम्म, संस्कारदेखि संस्कृतिको संरक्षणसम्म र मानव सेवादेखि समस्त जीवप्रतिको करुणासम्म—समग्र कल्याणको अभियान।”»"
+      "body": "भक्ति योग फाउण्डेशन नेपाल सनातन वैदिक ज्ञान, आध्यात्मिक साधना, योग, ध्यान, संस्कार, शिक्षा, स्वास्थ्य, गौसेवा, गुरुकुल, मानव सेवा, धर्म जागरण, संस्कृति संरक्षण तथा वातावरण संरक्षणलाई एकीकृत गर्दै सम्पूर्ण मानव जातिको कल्याणका लागि समर्पित आध्यात्मिक एवं सामाजिक संस्था हो।\n\nवि.सं. २०७३ साल श्रीकृष्ण जन्माष्टमीको पावन अवसरमा स्थापित यस फाउण्डेशनले आध्यात्मिक जागृतिद्वारा मानव आत्माको कल्याण, वैदिक संस्कारद्वारा चरित्र निर्माण, शिक्षाद्वारा ज्ञानको विस्तार, सेवाद्वारा मानव उत्थान तथा प्रकृति र गौसंरक्षणद्वारा सनातन जीवनदर्शनको संरक्षण गर्ने दीर्घकालीन संकल्प लिएको छ।\n\nफाउण्डेशनको मूल भावना हो—\n\n«“आत्माको जागरणदेखि समाजको उत्थानसम्म, संस्कारदेखि संस्कृतिको संरक्षणसम्म र मानव सेवादेखि समस्त जीवप्रतिको करुणासम्म—समग्र कल्याणको अभियान।”»",
+      "id": "about",
+      "titleEn": "About Us",
+      "bodyEn": "Bhakti Yog Foundation Nepal is a spiritual and social organization dedicated to the welfare of all humanity. It brings together timeless Vedic knowledge, spiritual practice, yoga, meditation, moral and spiritual values, education, health, Gausewa (cow welfare and protection), traditional Vedic education in a Gurukul, service to humanity, spiritual renewal, and the protection of culture and the environment.\n\nFounded on the sacred occasion of Shri Krishna Janmashtami in 2073 B.S., the Foundation has made a lasting commitment to fostering the welfare of the soul through spiritual awakening, building character through Vedic values, spreading knowledge through education, uplifting people through service, and preserving the Sanatan way of life by protecting nature and cows.\n\nAt the heart of the Foundation is this belief:\n\n«“From awakening the soul to uplifting society, from nurturing values to preserving culture, from serving humanity to showing compassion for all living beings—our work embraces the welfare of all.”»"
     },
     {
       "title": "संस्थागत विवरण",
-      "body": "स्थापना: वि.सं. २०७३, श्रीकृष्ण जन्माष्टमी  \nमुख्य कार्यालय: राँझा एयर्पोर्ट, नेपालगञ्ज–२०, बाँके, लुम्बिनी प्रदेश, नेपाल  \nदर्ता नं.: १४७६  \nस.क.प.आ. नं.: ४८१११  \nसम्पर्क - 9848223717\n\n### संस्थापकाचार्य / अध्यक्ष\n\nआचार्य श्री श्री नारायण शरण सञ्जेल जी महाराज\n\n### काठमाडौं सम्पर्क तथा समन्वय कार्यालय\n\nसोरखुट्टे, काठमाडौं–१६, काठमाडौं  \nसम्पर्क: 9851458711\n\n### लण्डन\n\nहिथ्राे एयर्पाेर्ट नजिक , सिप्सन भिलेज , लण्डन, यूके  \nप्रबन्धक भीम वश्याल सम्पर्क•+447912695821\n\n### दिल्ली\n\nऔचन्दी ॐकारेश्वर महादेव मन्दिर , बवाना दिल्ली  \nसम्पर्क +918445114751"
+      "body": "स्थापना: वि.सं. २०७३, श्रीकृष्ण जन्माष्टमी  \nमुख्य कार्यालय: राँझा एयर्पोर्ट, नेपालगञ्ज–२०, बाँके, लुम्बिनी प्रदेश, नेपाल  \nदर्ता नं.: १४७६  \nस.क.प.आ. नं.: ४८१११  \nसम्पर्क - 9848223717\n\n### संस्थापकाचार्य / अध्यक्ष\n\nआचार्य श्री श्री नारायण शरण सञ्जेल जी महाराज\n\n### काठमाडौं सम्पर्क तथा समन्वय कार्यालय\n\nसोरखुट्टे, काठमाडौं–१६, काठमाडौं  \nसम्पर्क: 9851458711\n\n### लण्डन\n\nहिथ्राे एयर्पाेर्ट नजिक , सिप्सन भिलेज , लण्डन, यूके  \nप्रबन्धक भीम वश्याल सम्पर्क•+447912695821\n\n### दिल्ली\n\nऔचन्दी ॐकारेश्वर महादेव मन्दिर , बवाना दिल्ली  \nसम्पर्क +918445114751",
+      "id": "institution",
+      "titleEn": "Institutional Details",
+      "bodyEn": "Established: Shri Krishna Janmashtami, 2073 B.S.\nHead office: Ranjha Airport, Nepalgunj–20, Banke, Lumbini Province, Nepal\nRegistration no.: 1476\nSocial Welfare Council affiliation no.: 48111\nContact: 9848223717\n\n### Founding Acharya / President\n\nAcharya Shri Shri Narayan Sharan Sanjel Ji Maharaj\n\n### Kathmandu Contact and Coordination Office\n\nSorhakhutte, Kathmandu–16, Kathmandu\nContact: 9851458711\n\n### London\n\nSipson Village, near Heathrow Airport, London, UK\nManager: Bhim Bashyal · Contact: +447912695821\n\n### Delhi\n\nAuchandi Omkareshwar Mahadev Temple, Bawana, Delhi\nContact: +918445114751"
     },
     {
       "title": "गौसेवा तथा गौसंरक्षण — हाम्रो विशेष अभियान",
-      "body": "सनातन वैदिक परम्परामा गौमाताको स्थान अत्यन्त श्रद्धापूर्ण र महत्वपूर्ण रहेको छ। गौसंरक्षण केवल धार्मिक आस्थाको विषय मात्र नभई करुणा, जीवदया, जैविक कृषि, प्राकृतिक जीवनशैली तथा सनातन संस्कृतिसँग जोडिएको विषय हो।\n\nयसै भावनाका साथ भक्ति योग फाउण्डेशन नेपालले गौसेवा तथा गौसंरक्षणलाई आफ्ना प्रमुख दीर्घकालीन अभियानमध्ये एकका रूपमा अघि बढाउने लक्ष्य राखेको छ।\n\n### गौसेवा अभियानअन्तर्गत दीर्घकालीन लक्ष्य\n\n- गौशाला तथा गौसंरक्षण केन्द्र स्थापना\n- असहाय, वृद्ध तथा संरक्षण आवश्यक गाईहरूको संरक्षण\n- नियमित आहार, पानी तथा स्वास्थ्य उपचारको व्यवस्था\n- गौसेवामा आधारित जनचेतना कार्यक्रम\n- गौआधारित जैविक एवं प्राकृतिक जीवनशैलीको प्रवर्द्धन\n- गौसंरक्षणसँग सम्बन्धित वैदिक ज्ञानको अध्ययन तथा प्रचार\n- धार्मिक एवं सामाजिक संस्थासँग सहकार्य गरी गौसेवा विस्तार\n- गौसेवालाई सेवा, करुणा र पर्यावरण संरक्षणसँग जोड्ने अभियान\n\n“गौसेवा केवल गाईको सेवा होइन—करुणा, जीवदया र सनातन संस्कृतिप्रतिको हाम्रो जिम्मेवारी हो।”"
+      "body": "सनातन वैदिक परम्परामा गौमाताको स्थान अत्यन्त श्रद्धापूर्ण र महत्वपूर्ण रहेको छ। गौसंरक्षण केवल धार्मिक आस्थाको विषय मात्र नभई करुणा, जीवदया, जैविक कृषि, प्राकृतिक जीवनशैली तथा सनातन संस्कृतिसँग जोडिएको विषय हो।\n\nयसै भावनाका साथ भक्ति योग फाउण्डेशन नेपालले गौसेवा तथा गौसंरक्षणलाई आफ्ना प्रमुख दीर्घकालीन अभियानमध्ये एकका रूपमा अघि बढाउने लक्ष्य राखेको छ।\n\n### गौसेवा अभियानअन्तर्गत दीर्घकालीन लक्ष्य\n\n- गौशाला तथा गौसंरक्षण केन्द्र स्थापना\n- असहाय, वृद्ध तथा संरक्षण आवश्यक गाईहरूको संरक्षण\n- नियमित आहार, पानी तथा स्वास्थ्य उपचारको व्यवस्था\n- गौसेवामा आधारित जनचेतना कार्यक्रम\n- गौआधारित जैविक एवं प्राकृतिक जीवनशैलीको प्रवर्द्धन\n- गौसंरक्षणसँग सम्बन्धित वैदिक ज्ञानको अध्ययन तथा प्रचार\n- धार्मिक एवं सामाजिक संस्थासँग सहकार्य गरी गौसेवा विस्तार\n- गौसेवालाई सेवा, करुणा र पर्यावरण संरक्षणसँग जोड्ने अभियान\n\n“गौसेवा केवल गाईको सेवा होइन—करुणा, जीवदया र सनातन संस्कृतिप्रतिको हाम्रो जिम्मेवारी हो।”",
+      "id": "gausewa",
+      "titleEn": "Gausewa — Our Campaign for Cow Welfare and Protection",
+      "bodyEn": "In the Sanatan Vedic tradition, the cow is revered as Gau Mata. Protecting cows is not solely a matter of faith. It connects compassion for all living beings with organic farming, natural living and Sanatan culture.\n\nIn this spirit, Bhakti Yog Foundation Nepal aims to make cow welfare and protection one of its principal long-term campaigns.\n\n### Long-term goals of the Gausewa campaign\n\n- Establish a Gaushala (cow shelter) and a cow protection centre\n- Protect abandoned and elderly cows and others in need of care\n- Provide regular food, water and veterinary care\n- Raise public awareness of Gausewa\n- Encourage organic and natural ways of living centred on cow care\n- Study and share Vedic knowledge about protecting cows\n- Extend Gausewa in partnership with religious and social organizations\n- Connect cow care with service, compassion and environmental protection\n\n“Gausewa is more than caring for cows. It is our responsibility to uphold compassion, kindness to all beings and Sanatan culture.”"
     },
     {
       "title": "गुरुकुल स्थापना — वैदिक शिक्षा र संस्कारको पुनर्जागरण",
-      "body": "आधुनिक शिक्षासँगै चरित्र, संस्कार, अनुशासन, नैतिकता, आध्यात्मिक चेतना तथा वैदिक जीवनदृष्टिको शिक्षा आवश्यक छ भन्ने मान्यताका साथ फाउण्डेशनले वैदिक गुरुकुल स्थापनालाई विशेष प्राथमिकता दिएको छ।\n\nगुरुकुललाई केवल विद्यालयका रूपमा नभई ज्ञान, संस्कार, साधना, सेवा, अनुशासन र चरित्र निर्माणको केन्द्रका रूपमा विकास गर्ने लक्ष्य राखिएको छ।\n\n### प्रस्तावित गुरुकुलका प्रमुख आधार\n\nवेद • वेदाङ्ग • संस्कृत • योग • ध्यान • दर्शन • ज्योतिष • संस्कार • नैतिक शिक्षा • संगीत • आध्यात्मिक साधना\n\nगुरुकुलमा आधुनिक आवश्यकतासँग समन्वय गर्दै बालबालिका तथा युवालाई—\n\n- वैदिक तथा संस्कृत शिक्षा\n- नैतिक एवं चरित्र शिक्षा\n- योग तथा ध्यान\n- शारीरिक अनुशासन\n- आध्यात्मिक साधना\n- सनातन संस्कार\n- वातावरण तथा प्रकृति संरक्षण\n- गौसेवा\n- सेवा भावना तथा सामाजिक उत्तरदायित्व\n\nजस्ता विषयसँग जोड्ने दीर्घकालीन परिकल्पना रहेको छ।\n\n“शिक्षित मात्र होइन, संस्कारित र चरित्रवान् पुस्ता निर्माण गर्नु हाम्रो गुरुकुल अभियानको लक्ष्य हो।”"
+      "body": "आधुनिक शिक्षासँगै चरित्र, संस्कार, अनुशासन, नैतिकता, आध्यात्मिक चेतना तथा वैदिक जीवनदृष्टिको शिक्षा आवश्यक छ भन्ने मान्यताका साथ फाउण्डेशनले वैदिक गुरुकुल स्थापनालाई विशेष प्राथमिकता दिएको छ।\n\nगुरुकुललाई केवल विद्यालयका रूपमा नभई ज्ञान, संस्कार, साधना, सेवा, अनुशासन र चरित्र निर्माणको केन्द्रका रूपमा विकास गर्ने लक्ष्य राखिएको छ।\n\n### प्रस्तावित गुरुकुलका प्रमुख आधार\n\nवेद • वेदाङ्ग • संस्कृत • योग • ध्यान • दर्शन • ज्योतिष • संस्कार • नैतिक शिक्षा • संगीत • आध्यात्मिक साधना\n\nगुरुकुलमा आधुनिक आवश्यकतासँग समन्वय गर्दै बालबालिका तथा युवालाई—\n\n- वैदिक तथा संस्कृत शिक्षा\n- नैतिक एवं चरित्र शिक्षा\n- योग तथा ध्यान\n- शारीरिक अनुशासन\n- आध्यात्मिक साधना\n- सनातन संस्कार\n- वातावरण तथा प्रकृति संरक्षण\n- गौसेवा\n- सेवा भावना तथा सामाजिक उत्तरदायित्व\n\nजस्ता विषयसँग जोड्ने दीर्घकालीन परिकल्पना रहेको छ।\n\n“शिक्षित मात्र होइन, संस्कारित र चरित्रवान् पुस्ता निर्माण गर्नु हाम्रो गुरुकुल अभियानको लक्ष्य हो।”",
+      "id": "gurukul",
+      "titleEn": "Establishing a Gurukul — Reviving Vedic Education and Values",
+      "bodyEn": "The Foundation gives special priority to establishing a Vedic Gurukul, a traditional Vedic educational institution. We believe modern education should be accompanied by instruction in character, values, discipline, ethics, spiritual awareness and the Vedic outlook on life.\n\nWe envision a Gurukul that is more than a school: a centre for knowledge, values, spiritual practice, service, discipline and character development.\n\n### Foundations of the proposed Gurukul\n\nVedas • Vedangas • Sanskrit • Yoga • Meditation • Philosophy • Jyotish • Sanskar • Ethics • Music • Spiritual practice\n\nAlongside modern learning, children and young people would explore:\n\n- Vedic and Sanskrit studies\n- Ethics and character development\n- Yoga and meditation\n- Physical discipline\n- Sadhana (spiritual practice)\n- Sanatan moral and spiritual values\n- Environmental and nature conservation\n- Gausewa (cow welfare and protection)\n- Service and social responsibility\n\nBringing these subjects together is our long-term vision for the Gurukul.\n\n“Our Gurukul campaign aims to nurture a generation distinguished not only by education but also by values and character.”"
     },
     {
       "title": "वैदिक गुरुकुल — भविष्यको संस्कार केन्द्र",
-      "body": "फाउण्डेशनले भविष्यमा विभिन्न क्षेत्रको आवश्यकता र सम्भावनाअनुसार आवासीय तथा गैरआवासीय वैदिक गुरुकुल स्थापना र विस्तार गर्ने लक्ष्य राखेको छ।\n\nविशेषगरी ग्रामीण तथा पहुँचबाट टाढा रहेका क्षेत्रका बालबालिका र युवालाई वैदिक ज्ञान, आधुनिक शिक्षा, योग, संस्कार तथा व्यावहारिक जीवनोपयोगी सीपसँग जोड्ने वातावरण निर्माण गर्ने उद्देश्य राखिएको छ।\n\nगुरुकुलमा ज्ञान मात्र होइन—जीवन जिउने कला सिकाइनेछ।"
+      "body": "फाउण्डेशनले भविष्यमा विभिन्न क्षेत्रको आवश्यकता र सम्भावनाअनुसार आवासीय तथा गैरआवासीय वैदिक गुरुकुल स्थापना र विस्तार गर्ने लक्ष्य राखेको छ।\n\nविशेषगरी ग्रामीण तथा पहुँचबाट टाढा रहेका क्षेत्रका बालबालिका र युवालाई वैदिक ज्ञान, आधुनिक शिक्षा, योग, संस्कार तथा व्यावहारिक जीवनोपयोगी सीपसँग जोड्ने वातावरण निर्माण गर्ने उद्देश्य राखिएको छ।\n\nगुरुकुलमा ज्ञान मात्र होइन—जीवन जिउने कला सिकाइनेछ।",
+      "id": "future",
+      "titleEn": "A Vedic Gurukul — A Future Centre for Values",
+      "bodyEn": "The Foundation aims to establish and expand residential and day Gurukuls according to local needs and opportunities.\n\nWe particularly want children and young people in rural and underserved areas to have access to Vedic knowledge, modern education, yoga, values and practical life skills.\n\nAt the Gurukul, students will gain knowledge and learn the art of living."
     },
     {
       "title": "गौसेवा, गुरुकुल र प्रकृति संरक्षणको समन्वय",
-      "body": "फाउण्डेशनको दीर्घकालीन परिकल्पनामा गुरुकुल, गौशाला, योग–साधना केन्द्र, प्राकृतिक कृषि, वृक्षरोपण तथा वातावरण संरक्षणलाई एकीकृत गर्दै एउटा आदर्श वैदिक–आध्यात्मिक सेवा केन्द्रको विकास गर्ने अवधारणा रहेको छ।\n\nजहाँ—\n\nबालबालिकाले वैदिक शिक्षा पाऊन्,  \nगाईले संरक्षण पाऊन्,  \nप्रकृतिले सम्मान पाओस्,  \nसाधकले साधनाको वातावरण पाऊन्,  \nर समाजले संस्कार र सेवाको प्रेरणा पाओस्।"
+      "body": "फाउण्डेशनको दीर्घकालीन परिकल्पनामा गुरुकुल, गौशाला, योग–साधना केन्द्र, प्राकृतिक कृषि, वृक्षरोपण तथा वातावरण संरक्षणलाई एकीकृत गर्दै एउटा आदर्श वैदिक–आध्यात्मिक सेवा केन्द्रको विकास गर्ने अवधारणा रहेको छ।\n\nजहाँ—\n\nबालबालिकाले वैदिक शिक्षा पाऊन्,  \nगाईले संरक्षण पाऊन्,  \nप्रकृतिले सम्मान पाओस्,  \nसाधकले साधनाको वातावरण पाऊन्,  \nर समाजले संस्कार र सेवाको प्रेरणा पाओस्।",
+      "id": "integration",
+      "titleEn": "Bringing Together Gausewa, Gurukul Education and Nature Conservation",
+      "bodyEn": "Our long-term vision is a model centre for Vedic spiritual service, bringing together a Gurukul, a Gaushala, a yoga and Sadhana centre, natural farming, tree planting and environmental protection.\n\nWe envision a place where\n\nchildren receive a Vedic education,\ncows receive protection,\nnature is respected,\npractitioners find a setting for Sadhana,\nand society finds inspiration in values and service."
     },
     {
       "title": "योग, ध्यान एवं आध्यात्मिक जागृति",
-      "body": "फाउण्डेशनले योग शिविर, हठयोग, प्राणायाम, ध्यान, साधना, सत्संग तथा आध्यात्मिक जागरण कार्यक्रम सञ्चालन गर्दै स्वस्थ शरीर, शान्त मन र जागृत चेतना निर्माण गर्ने लक्ष्य राखेको छ।\n\nआध्यात्मिक जागृतिद्वारा मानव आत्माको कल्याण—हाम्रो मूल संकल्प।"
+      "body": "फाउण्डेशनले योग शिविर, हठयोग, प्राणायाम, ध्यान, साधना, सत्संग तथा आध्यात्मिक जागरण कार्यक्रम सञ्चालन गर्दै स्वस्थ शरीर, शान्त मन र जागृत चेतना निर्माण गर्ने लक्ष्य राखेको छ।\n\nआध्यात्मिक जागृतिद्वारा मानव आत्माको कल्याण—हाम्रो मूल संकल्प।",
+      "id": "yoga",
+      "titleEn": "Yoga, Meditation and Spiritual Awakening",
+      "bodyEn": "Through yoga camps, Hatha Yoga, pranayama, meditation, Sadhana, satsang and spiritual awakening programs, the Foundation seeks to nurture healthy bodies, peaceful minds and awakened consciousness.\n\nOur central commitment is the welfare of the soul through spiritual awakening."
     },
     {
       "title": "निःशुल्क औषधालय तथा स्वास्थ्य सेवा",
-      "body": "मानव सेवाको महत्वपूर्ण पक्ष स्वास्थ्य सेवा हो। आर्थिक अभावका कारण आधारभूत स्वास्थ्य सेवाबाट वञ्चित हुन नपरोस् भन्ने उद्देश्यले निःशुल्क औषधालय, स्वास्थ्य शिविर तथा स्वास्थ्य जनचेतना कार्यक्रम स्थापना एवं सञ्चालन गर्ने लक्ष्य राखिएको छ।"
+      "body": "मानव सेवाको महत्वपूर्ण पक्ष स्वास्थ्य सेवा हो। आर्थिक अभावका कारण आधारभूत स्वास्थ्य सेवाबाट वञ्चित हुन नपरोस् भन्ने उद्देश्यले निःशुल्क औषधालय, स्वास्थ्य शिविर तथा स्वास्थ्य जनचेतना कार्यक्रम स्थापना एवं सञ्चालन गर्ने लक्ष्य राखिएको छ।",
+      "id": "health",
+      "titleEn": "Free Dispensary and Health Services",
+      "bodyEn": "Health care is an essential part of serving humanity. We aim to establish a free dispensary and run health camps and public health education programs so that financial hardship does not deny anyone basic care."
     },
     {
       "title": "बाल कल्याण तथा संस्कार केन्द्र",
-      "body": "बालबालिकालाई शिक्षा मात्र होइन, संस्कार, स्वास्थ्य, सुरक्षा, आत्मविश्वास र जीवनमूल्य प्रदान गर्ने उद्देश्यले बाल कल्याण केन्द्र तथा बाल संस्कार कार्यक्रम सञ्चालन गर्ने लक्ष्य राखिएको छ।"
+      "body": "बालबालिकालाई शिक्षा मात्र होइन, संस्कार, स्वास्थ्य, सुरक्षा, आत्मविश्वास र जीवनमूल्य प्रदान गर्ने उद्देश्यले बाल कल्याण केन्द्र तथा बाल संस्कार कार्यक्रम सञ्चालन गर्ने लक्ष्य राखिएको छ।",
+      "id": "children",
+      "titleEn": "Child Welfare and Values Centre",
+      "bodyEn": "We aim to run a child welfare centre and Sanskar programs that offer children not only education but also moral and spiritual values, health, safety, confidence and principles for life."
     },
     {
       "title": "ज्येष्ठ नागरिक संरक्षण केन्द्र",
-      "body": "ज्येष्ठ नागरिकलाई सम्मान, संरक्षण, स्वास्थ्य, आत्मीयता र सुरक्षित जीवन प्रदान गर्ने उद्देश्यले ज्येष्ठ नागरिक संरक्षण केन्द्र स्थापना गर्ने दीर्घकालीन लक्ष्य राखिएको छ।"
+      "body": "ज्येष्ठ नागरिकलाई सम्मान, संरक्षण, स्वास्थ्य, आत्मीयता र सुरक्षित जीवन प्रदान गर्ने उद्देश्यले ज्येष्ठ नागरिक संरक्षण केन्द्र स्थापना गर्ने दीर्घकालीन लक्ष्य राखिएको छ।",
+      "id": "seniors",
+      "titleEn": "Care Centre for Older Adults",
+      "bodyEn": "Our long-term goal is to establish a centre where older adults can live in safety and dignity, with protection, health care and companionship."
     },
     {
       "title": "असहाय सेवा तथा संरक्षण केन्द्र",
-      "body": "परिवारविहीन, असहाय तथा विपन्न व्यक्तिहरूलाई आवश्यक संरक्षण, भोजन, स्वास्थ्य सहयोग, आवास तथा मानवीय सहारा प्रदान गर्न असहाय सेवा तथा संरक्षण केन्द्र स्थापना गर्ने उद्देश्य राखिएको छ।"
+      "body": "परिवारविहीन, असहाय तथा विपन्न व्यक्तिहरूलाई आवश्यक संरक्षण, भोजन, स्वास्थ्य सहयोग, आवास तथा मानवीय सहारा प्रदान गर्न असहाय सेवा तथा संरक्षण केन्द्र स्थापना गर्ने उद्देश्य राखिएको छ।",
+      "id": "shelter",
+      "titleEn": "Care and Shelter for People in Need",
+      "bodyEn": "We aim to establish a centre offering protection, food, health support, shelter and human companionship to people without family, those without support and those living in poverty."
     },
     {
       "title": "वृक्षरोपण तथा वातावरण संरक्षण",
-      "body": "“प्रकृति सुरक्षित भए मात्र मानव जीवन सुरक्षित हुन्छ।”\n\nयस भावनाका साथ वृक्षरोपण, हरित अभियान, जलस्रोत संरक्षण तथा वातावरणीय जनचेतना कार्यक्रम सञ्चालन गर्दै भावी पुस्ताका लागि स्वस्थ र हरित वातावरण निर्माणमा योगदान गर्ने लक्ष्य राखिएको छ।"
+      "body": "“प्रकृति सुरक्षित भए मात्र मानव जीवन सुरक्षित हुन्छ।”\n\nयस भावनाका साथ वृक्षरोपण, हरित अभियान, जलस्रोत संरक्षण तथा वातावरणीय जनचेतना कार्यक्रम सञ्चालन गर्दै भावी पुस्ताका लागि स्वस्थ र हरित वातावरण निर्माणमा योगदान गर्ने लक्ष्य राखिएको छ।",
+      "id": "nature",
+      "titleEn": "Tree Planting and Environmental Protection",
+      "bodyEn": "“Human life is secure only when nature is protected.”\n\nIn this spirit, we aim to help create a healthy, green environment for future generations through tree planting, green initiatives, water conservation and environmental education."
     },
     {
       "title": "धर्म जागरण तथा सनातन संस्कृति संरक्षण",
-      "body": "वेद, उपनिषद्, पुराण, श्रीमद्भागवत, भगवद्गीता तथा सनातन दर्शनका जीवनोपयोगी शिक्षालाई कथा, प्रवचन, सत्संग, अध्ययन तथा आध्यात्मिक कार्यक्रममार्फत समाजमा विस्तार गर्ने लक्ष्य राखिएको छ।\n\nधर्मलाई सत्य, सदाचार, करुणा, सेवा, आत्मजागरण र मानव एकताको प्रेरणाको स्रोतका रूपमा प्रस्तुत गर्नु फाउण्डेशनको मूल दृष्टिकोण हो।"
+      "body": "वेद, उपनिषद्, पुराण, श्रीमद्भागवत, भगवद्गीता तथा सनातन दर्शनका जीवनोपयोगी शिक्षालाई कथा, प्रवचन, सत्संग, अध्ययन तथा आध्यात्मिक कार्यक्रममार्फत समाजमा विस्तार गर्ने लक्ष्य राखिएको छ।\n\nधर्मलाई सत्य, सदाचार, करुणा, सेवा, आत्मजागरण र मानव एकताको प्रेरणाको स्रोतका रूपमा प्रस्तुत गर्नु फाउण्डेशनको मूल दृष्टिकोण हो।",
+      "id": "culture",
+      "titleEn": "Renewing Dharma and Preserving Sanatan Culture",
+      "bodyEn": "Through storytelling, discourses, satsang, study and spiritual programs, we aim to share practical teachings from the Vedas, Upanishads, Puranas, Shrimad Bhagavatam, Bhagavad Gita and Sanatan philosophy.\n\nThe Foundation views Dharma as a source of inspiration for truth, integrity, compassion, service, self-awareness and human unity."
     },
     {
       "title": "सम्पूर्ण मानव जातिको कल्याण",
-      "body": "फाउण्डेशनको सेवा कुनै जात, वर्ग, क्षेत्र, भाषा वा समुदायमा सीमित छैन।\n\nमानवता नै हाम्रो पहिलो परिचय हो।\n\nबालबालिकादेखि ज्येष्ठ नागरिकसम्म, असहायदेखि विपन्नसम्म, विद्यार्थीदेखि साधकसम्म र मानवदेखि प्रकृतिसम्म—सबैको संरक्षण, उत्थान र कल्याणका लागि आवश्यकता र स्रोतअनुसार कार्यक्रम विस्तार गर्दै लैजाने हाम्रो संकल्प हो।"
+      "body": "फाउण्डेशनको सेवा कुनै जात, वर्ग, क्षेत्र, भाषा वा समुदायमा सीमित छैन।\n\nमानवता नै हाम्रो पहिलो परिचय हो।\n\nबालबालिकादेखि ज्येष्ठ नागरिकसम्म, असहायदेखि विपन्नसम्म, विद्यार्थीदेखि साधकसम्म र मानवदेखि प्रकृतिसम्म—सबैको संरक्षण, उत्थान र कल्याणका लागि आवश्यकता र स्रोतअनुसार कार्यक्रम विस्तार गर्दै लैजाने हाम्रो संकल्प हो।",
+      "id": "welfare",
+      "titleEn": "The Welfare of All Humanity",
+      "bodyEn": "The Foundation’s service knows no barriers of caste, class, region, language or community.\n\nOur shared humanity comes first.\n\nFrom children to older adults, from those without support to those living in poverty, from students to spiritual seekers, and from humanity to nature—we pledge to expand our programs as needs and resources allow, for the protection, upliftment and welfare of all."
     },
     {
       "title": "हाम्रो दीर्घकालीन परिकल्पना",
-      "body": "भविष्यमा—\n\n**गुरुकुल**\n\nज्ञान, संस्कार र चरित्र निर्माणको केन्द्र।\n\n**गौशाला**\n\nगौसेवा, गौसंरक्षण र करुणाको केन्द्र।\n\n**योग–साधना केन्द्र**\n\nशरीर, मन र चेतनाको सन्तुलनको केन्द्र।\n\n**बाल कल्याण केन्द्र**\n\nबाल संरक्षण, शिक्षा र संस्कारको केन्द्र।\n\n**ज्येष्ठ नागरिक केन्द्र**\n\nसम्मान, संरक्षण र आत्मीय सेवाको केन्द्र।\n\n**असहाय सेवा केन्द्र**\n\nसहारा र मानवीय सेवाको केन्द्र।\n\n**निःशुल्क औषधालय**\n\nस्वास्थ्य सेवा र जनकल्याणको केन्द्र।\n\n**हरित अभियान**\n\nप्रकृति र भावी पुस्ताको संरक्षणको अभियान।\n\nयी सबैलाई एकीकृत गर्दै आध्यात्मिकता, शिक्षा, स्वास्थ्य, सेवा, संस्कार, गौसंरक्षण र प्रकृति संरक्षणको आदर्श केन्द्र निर्माण गर्ने हाम्रो दीर्घकालीन परिकल्पना हो।"
+      "body": "भविष्यमा—\n\n**गुरुकुल**\n\nज्ञान, संस्कार र चरित्र निर्माणको केन्द्र।\n\n**गौशाला**\n\nगौसेवा, गौसंरक्षण र करुणाको केन्द्र।\n\n**योग–साधना केन्द्र**\n\nशरीर, मन र चेतनाको सन्तुलनको केन्द्र।\n\n**बाल कल्याण केन्द्र**\n\nबाल संरक्षण, शिक्षा र संस्कारको केन्द्र।\n\n**ज्येष्ठ नागरिक केन्द्र**\n\nसम्मान, संरक्षण र आत्मीय सेवाको केन्द्र।\n\n**असहाय सेवा केन्द्र**\n\nसहारा र मानवीय सेवाको केन्द्र।\n\n**निःशुल्क औषधालय**\n\nस्वास्थ्य सेवा र जनकल्याणको केन्द्र।\n\n**हरित अभियान**\n\nप्रकृति र भावी पुस्ताको संरक्षणको अभियान।\n\nयी सबैलाई एकीकृत गर्दै आध्यात्मिकता, शिक्षा, स्वास्थ्य, सेवा, संस्कार, गौसंरक्षण र प्रकृति संरक्षणको आदर्श केन्द्र निर्माण गर्ने हाम्रो दीर्घकालीन परिकल्पना हो।",
+      "id": "vision",
+      "titleEn": "Our Long-Term Vision",
+      "bodyEn": "Looking ahead:\n\n**Gurukul**\n\nA centre for knowledge, values and character development.\n\n**Gaushala**\n\nA centre for cow care, protection and compassion.\n\n**Yoga and Sadhana Centre**\n\nA place to balance body, mind and consciousness.\n\n**Child Welfare Centre**\n\nA centre for child protection, education and values.\n\n**Centre for Older Adults**\n\nA place of dignity, protection and compassionate care.\n\n**Support Centre**\n\nA place of refuge and humanitarian service.\n\n**Free Dispensary**\n\nA centre for health care and public welfare.\n\n**Green Initiative**\n\nA campaign to protect nature and future generations.\n\nOur long-term vision is to bring these together in a model centre for spirituality, education, health, service, values, cow welfare and nature conservation."
     },
     {
       "title": "हाम्रो महान् संकल्प",
-      "body": "«“आध्यात्मिक जागृतिद्वारा आत्माको कल्याण,  \nयोगद्वारा शरीर–मनको सन्तुलन,  \nज्ञानद्वारा जीवनको मार्गदर्शन,  \nगुरुकुलद्वारा संस्कारित पुस्ताको निर्माण,  \nगौसेवाद्वारा करुणा र जीवदया,  \nस्वास्थ्य सेवाबाट मानव संरक्षण,  \nवृक्षरोपणद्वारा प्रकृति संरक्षण,  \nसेवाबाट मानव उत्थान  \nर अन्ततः सम्पूर्ण मानव जातिको कल्याण।”»\n\n🕉️ भक्ति योग फाउण्डेशन नेपाल\n\nधर्म जागरण • आध्यात्मिक जागृति • आत्मकल्याण • वैदिक गुरुकुल • गौसेवा • योग एवं ध्यान • स्वास्थ्य सेवा • बाल कल्याण • बाल संस्कार • ज्येष्ठ नागरिक संरक्षण • असहाय सेवा • वातावरण संरक्षण • मानव उत्थान • सनातन संस्कृति संरक्षण\n\n“वसुधैव कुटुम्बकम्”\n\nसम्पूर्ण विश्व एउटै परिवार हो।\n\nराधे राधे । जयश्रीकृष्ण । जयगुरुदेव । हर हर महादेव।।"
+      "body": "«“आध्यात्मिक जागृतिद्वारा आत्माको कल्याण,  \nयोगद्वारा शरीर–मनको सन्तुलन,  \nज्ञानद्वारा जीवनको मार्गदर्शन,  \nगुरुकुलद्वारा संस्कारित पुस्ताको निर्माण,  \nगौसेवाद्वारा करुणा र जीवदया,  \nस्वास्थ्य सेवाबाट मानव संरक्षण,  \nवृक्षरोपणद्वारा प्रकृति संरक्षण,  \nसेवाबाट मानव उत्थान  \nर अन्ततः सम्पूर्ण मानव जातिको कल्याण।”»\n\n🕉️ भक्ति योग फाउण्डेशन नेपाल\n\nधर्म जागरण • आध्यात्मिक जागृति • आत्मकल्याण • वैदिक गुरुकुल • गौसेवा • योग एवं ध्यान • स्वास्थ्य सेवा • बाल कल्याण • बाल संस्कार • ज्येष्ठ नागरिक संरक्षण • असहाय सेवा • वातावरण संरक्षण • मानव उत्थान • सनातन संस्कृति संरक्षण\n\n“वसुधैव कुटुम्बकम्”\n\nसम्पूर्ण विश्व एउटै परिवार हो।\n\nराधे राधे । जयश्रीकृष्ण । जयगुरुदेव । हर हर महादेव।।",
+      "id": "commitment",
+      "titleEn": "Our Solemn Pledge",
+      "bodyEn": "«“Through spiritual awakening, the welfare of the soul; through yoga, balance of body and mind; through knowledge, guidance in life; through the Gurukul, a generation rooted in values; through Gausewa, compassion and kindness to living beings; through health care, protection of human life; through tree planting, protection of nature; through service, human upliftment; and ultimately, the welfare of all humanity.”»\n\n🕉️ Bhakti Yog Foundation Nepal\n\nRenewal of Dharma • Spiritual awakening • Welfare of the soul • Vedic Gurukul • Gausewa • Yoga and meditation • Health care • Child welfare • Sanskar for children • Care for older adults • Service to people in need • Environmental protection • Human upliftment • Preservation of Sanatan culture\n\n“वसुधैव कुटुम्बकम्”\n\nThe world is one family.\n\nRadhe Radhe. Jai Shri Krishna. Jai Gurudev. Har Har Mahadev."
     }
-  ]
+  ],
+  "introEn": "# Bhakti Yog Foundation Nepal\n\nAn initiative for spiritual awakening, Vedic values, human upliftment, and the welfare of all humanity.\n\n“Devotion • Yoga • Meditation • Knowledge • Tapas • Sadhana • Service • Sanskar • Gausewa • Gurukul • Cultural preservation”"
 }

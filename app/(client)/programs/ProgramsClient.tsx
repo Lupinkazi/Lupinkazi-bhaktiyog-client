@@ -1,25 +1,24 @@
 "use client";
+import { copy } from "@/data/i18n/ProgramsClient";
+import { useLocale } from "@/lib/client/use-locale";
 
 import Image from "next/image";
 import { ExternalLink, Play, Radio } from "lucide-react";
 import { FaFacebookF } from "react-icons/fa";
 import { isAdminUploadedImage } from "@/lib/client/image-utils";
-import { facebookPageUrl } from "@/data/site-content";
+import { facebookPageUrl } from "@/data/social";
 import styles from "./programs.module.css";
 
 type Program = Record<string, string>;
 
 function ProgramCard({ program }: { program: Program }) {
+  const locale = useLocale();
   return (
-    <article
-      id={`program-${program.id}`}
-      className={styles.programCard}
-      tabIndex={-1}
-    >
+    <article id={`program-${program.id}`} className={styles.programCard} tabIndex={-1}>
       <a
         className={styles.thumbnailLink}
         href={program.videoUrl}
-        aria-label={`${program.title} - भिडियो हेर्नुहोस्`}
+        aria-label={`${(locale === "en" && program.titleEn) || program.title} - ${locale === "en" ? "Watch video" : "भिडियो हेर्नुहोस्"}`}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -35,19 +34,26 @@ function ProgramCard({ program }: { program: Program }) {
         </span>
       </a>
       <div className={styles.programContent}>
-        <h3>{program.title}</h3>
+        <h3 lang={locale === "en" && program.titleEn ? "en" : "ne"}>
+          {(locale === "en" && program.titleEn) || program.title}
+        </h3>
       </div>
     </article>
   );
 }
 
 export default function ProgramsClient({
-  initialPrograms, livePager, pastPager,
+  initialPrograms,
+  livePager,
+  pastPager,
 }: {
   initialPrograms: Program[];
   livePager: React.ReactNode;
   pastPager: React.ReactNode;
 }) {
+  const locale = useLocale();
+  const t = copy[locale];
+
   const programs = initialPrograms;
   const livePrograms = programs.filter((program) => program.status === "live");
   const pastPrograms = programs.filter((program) => program.status === "past");
@@ -58,9 +64,9 @@ export default function ProgramsClient({
         <div className="site-container">
           <div className={styles.liveHeading}>
             <h2 id="live-programs-title">
-              प्रत्यक्ष कार्यक्रम
+              {t.livePrograms}
               {livePrograms.length > 0 && (
-                <span className={styles.liveBadge} aria-label="प्रत्यक्ष प्रसारण">
+                <span className={styles.liveBadge} aria-label={t.liveBroadcast}>
                   <span className={styles.liveDot} aria-hidden="true"></span>
                   Live
                 </span>
@@ -80,7 +86,7 @@ export default function ProgramsClient({
               <span className={styles.liveEmptyIcon} aria-hidden="true">
                 <Radio size={22} strokeWidth={1.75} />
               </span>
-              <p>अहिले कुनै प्रत्यक्ष कार्यक्रम प्रसारण भइरहेको छैन।</p>
+              <p>{t.noProgramsAreLiveRight}</p>
             </div>
           )}
         </div>
@@ -90,8 +96,8 @@ export default function ProgramsClient({
         <div className="site-container">
           <header className={styles.archiveHeading}>
             <div>
-              <p className={styles.archiveEyebrow}>भक्ति र सेवाका स्मरणीय क्षणहरू</p>
-              <h2 id="past-programs-title">सम्पन्न कार्यक्रमहरू</h2>
+              <p className={styles.archiveEyebrow}>{t.memorableMomentsOfDevotionAnd}</p>
+              <h2 id="past-programs-title">{t.completedPrograms}</h2>
             </div>
             <div className={styles.archiveAction}>
               <a
@@ -101,7 +107,7 @@ export default function ProgramsClient({
                 rel="noopener noreferrer"
               >
                 <FaFacebookF size={17} aria-hidden="true" focusable="false" />
-                <span>थप भिडियोहरू हेर्नुहोस्</span>
+                <span>{t.watchMoreVideos}</span>
                 <ExternalLink size={16} aria-hidden="true" focusable="false" />
               </a>
             </div>
@@ -114,6 +120,9 @@ export default function ProgramsClient({
             ))}
           </ul>
         </div>
+        {!pastPrograms.length && (
+          <p>{locale === "en" ? "No completed programs on this page." : "यस पृष्ठमा सम्पन्न कार्यक्रमहरू छैनन्।"}</p>
+        )}
         {pastPager}
       </section>
     </>

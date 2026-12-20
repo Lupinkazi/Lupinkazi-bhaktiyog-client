@@ -825,3 +825,28 @@ Extend the bridge to cover all tokens actually used by the application. Keep one
 ## Known gaps and verification requirements
 
 This is a proposed design system derived from the user-provided sample, screenshots and customer requirements, not an extraction of the live project's CSS. The source repository, original font files, actual mobile screenshots and production domain were not inspected. Confirm existing stack, route names, official logo, exact public spelling, founder photograph identity and gallery permissions before publishing. Form backend, verified map coordinates, email, social accounts and donation details were not established; implement only approved functionality. Photo-overlay contrast depends on actual assets and must be checked in the browser. Light theme is the default; a separate dark theme is not specified or required.
+
+## Bilingual public website
+
+Nepali remains the default at existing paths. Keep its Devanagari fonts, root scaling, imagery, animation, colors and hierarchy. English uses the same screens under /en. Use the registered name **Bhakti Yog Foundation Nepal** and the brand line **Devotion • Knowledge • Service • Values**.
+
+English uses Latin variable Noto Serif (Georgia, serif) for the hero, principal headings and spiritual quotations. Use Latin variable Noto Sans (system-ui, Arial, sans-serif) for other text. Use Devanagari for Sanskrit and Nepali fallback text. The English root stays at 100% of the browser preference; do not multiply its rem tokens by the Nepali large-screen scale.
+
+| Role | Weight / leading | 320–767 | 768–1100 | 1101–1599 | 1600–2399 | 2400+ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hero | 700 / 1.17 | 32–40 | 42–52 | 56–64 | 64–72 | 76–88 |
+| Page title | 700 / 1.25 | 30–36 | 38–44 | 44–48 | 48–56 | 60–68 |
+| Section | 650 / 1.25 | 26–30 | 32–36 | 36–40 | 40–48 | 48–56 |
+| Card | 600 / 1.3 | 19–21 | 21–23 | 22–24 | 24–26 | 28–32 |
+| Body | 400 / 1.7 | 16 | 17 | 17 | 18–20 | 22–24 |
+| Navigation | 600 / 1.45 | 16 | 16 | 15–16 | 17–18 | 20–22 |
+| Buttons | 600 / 1.45 | 15–16 | 16 | 16 | 17–18 | 20–22 |
+| Captions | 500 / 1.55 | 13 | 14 | 14 | 15–16 | 17–18 |
+
+Sizes are CSS pixels at default zoom. Use bounded rem tokens and clamp, not physical screen dimensions. Keep long paragraphs within 75ch, and allow cards and program titles to grow. The English content container stops at 100rem; TV navigation may use up to 108rem.
+
+### Language control and navigation
+
+Keep Contact Us as the primary saffron action. Immediately follow it with the secondary language group: नेपाली and EN on desktop, नेपाली and English in the expanded menu through 87.5em (1400px by default). Keep the mobile program shortcut and hamburger. Allow brand text to wrap. Use the short label Vedic Astrology in navigation and Vedic Astrology Consultation on the page.
+
+Use 44px minimum targets, 600 weight, own-script fonts, a surface background, 1px #D7C2A6 border and 10px corners. Selected: white on #783022. Inactive: #783022; hover: #F8EDD0. Provide a maroon focus outline, native buttons and an accessible pressed state. The URL, not a stored preference, determines selection. Keep the path, query and fragment when switching.

@@ -1,4 +1,6 @@
 "use client";
+import { copy } from "@/data/i18n/Gallery";
+import { useLocale } from "@/lib/client/use-locale";
 
 import { useRef, useState, useEffect } from "react";
 import Image, { type ImageLoaderProps } from "next/image";
@@ -7,32 +9,40 @@ import styles from "@/app/(client)/gallery/gallery.module.css";
 import { formatNepaliDigits } from "@/utils/format-nepali-digits";
 import { isAdminUploadedImage } from "@/lib/client/image-utils";
 
-
-
 function galleryLoader({ src, width }: ImageLoaderProps) {
   if (!/^\/bhaktiyog gallery\/[1-6]-gallery\.webp$/.test(src)) return encodeURI(src);
   const size = width <= 128 ? 96 : width <= 640 ? 640 : 1440;
   return encodeURI((process.env.NEXT_PUBLIC_BASE_PATH || "") + src.replace(".webp", `-${size}.webp`));
 }
 
-export default function Gallery({entries,children}: {entries: Record<string,string>[]; children: React.ReactNode}) {
+export default function Gallery({
+  entries,
+  children,
+}: {
+  entries: Record<string, string>[];
+  children: React.ReactNode;
+}) {
+  const locale = useLocale();
+  const digits = locale === "en" ? String : formatNepaliDigits;
+  const t = copy[locale];
+
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const visible = entries;
-  
+
   // Find selected entry by ID for stable selection during updates
-  const selectedIndex = selectedId !== null 
-    ? visible.findIndex(entry => entry.id === selectedId)
-    : null;
+  const selectedIndex = selectedId !== null ? visible.findIndex((entry) => entry.id === selectedId) : null;
   const selected = selectedIndex !== null && selectedIndex >= 0 ? visible[selectedIndex] : undefined;
-  
+
   const adjacentIndexes =
     selectedIndex === null || selectedIndex < 0 || visible.length < 2
       ? []
-      : [...new Set([
-          (selectedIndex + visible.length - 1) % visible.length,
-          (selectedIndex + 1) % visible.length,
-        ])];
+      : [
+          ...new Set([
+            (selectedIndex + visible.length - 1) % visible.length,
+            (selectedIndex + 1) % visible.length,
+          ]),
+        ];
 
   // If selected photograph was deleted, close lightbox gracefully
   useEffect(() => {
@@ -62,23 +72,23 @@ export default function Gallery({entries,children}: {entries: Record<string,stri
       <div className={styles.filterBar}>
         {children}
         <p className={styles.resultCount} aria-live="polite">
-          {formatNepaliDigits(visible.length)} तस्बिर
+          {digits(visible.length)} {locale === "en" ? (visible.length === 1 ? "photo" : "photos") : "तस्बिर"}
         </p>
       </div>
-      <ul className={styles.galleryGrid} aria-label="फाउण्डेशनका गतिविधिका तस्बिरहरू">
+      <ul className={styles.galleryGrid} aria-label={t.photographsOfFoundationActivities}>
         {visible.map((entry, position) => (
           <li className={styles.galleryItem} key={entry.id}>
             <figure>
               <button
                 className={styles.photoButton}
                 type="button"
-                aria-label={`विस्तारमा हेर्नुहोस्: ${entry.title}`}
+                aria-label={`${locale === "en" ? "View photo:" : "विस्तारमा हेर्नुहोस्:"} ${(locale === "en" && entry.titleEn) || entry.title}`}
                 onClick={() => openLightbox(entry.id)}
               >
                 <Image
                   loader={isAdminUploadedImage(entry.src) ? undefined : galleryLoader}
                   src={entry.src}
-                  alt=""
+                  alt={(locale === "en" && entry.summaryEn) || entry.summary}
                   fill
                   loading={position === 0 ? "eager" : "lazy"}
                   fetchPriority={position === 0 ? "high" : undefined}
@@ -88,9 +98,15 @@ export default function Gallery({entries,children}: {entries: Record<string,stri
                 />
               </button>
               <figcaption className={styles.caption}>
-                <p className={styles.category}>{entry.category}</p>
-                <h3>{entry.title}</h3>
-                <p className={styles.summary}>{entry.summary}</p>
+                <p className={styles.category} lang={locale === "en" && entry.categoryEn ? "en" : "ne"}>
+                  {(locale === "en" && entry.categoryEn) || entry.category}
+                </p>
+                <h3 lang={locale === "en" && entry.titleEn ? "en" : "ne"}>
+                  {(locale === "en" && entry.titleEn) || entry.title}
+                </h3>
+                <p className={styles.summary} lang={locale === "en" && entry.summaryEn ? "en" : "ne"}>
+                  {(locale === "en" && entry.summaryEn) || entry.summary}
+                </p>
               </figcaption>
             </figure>
           </li>
@@ -111,12 +127,12 @@ export default function Gallery({entries,children}: {entries: Record<string,stri
           <>
             <div className={styles.lightboxHeader}>
               <p className={styles.lightboxCount}>
-                {formatNepaliDigits(selectedIndex + 1)} / {formatNepaliDigits(visible.length)}
+                {digits(selectedIndex + 1)} / {digits(visible.length)}
               </p>
               <button
                 className={styles.lightboxButton}
                 type="button"
-                aria-label="बन्द गर्नुहोस्"
+                aria-label={t.close}
                 autoFocus
                 onClick={closeLightbox}
               >
@@ -128,7 +144,7 @@ export default function Gallery({entries,children}: {entries: Record<string,stri
                 <Image
                   loader={isAdminUploadedImage(selected.src) ? undefined : galleryLoader}
                   src={selected.src}
-                  alt=""
+                  alt={(locale === "en" && selected.summaryEn) || selected.summary}
                   fill
                   loading="eager"
                   sizes="(max-width: 700px) 100vw, 65vw"
@@ -137,16 +153,19 @@ export default function Gallery({entries,children}: {entries: Record<string,stri
                 />
               </div>
               <figcaption className={styles.lightboxCaption}>
-                <div
-                  className={styles.lightboxText}
-                  role="region"
-                  aria-label="तस्बिरको विवरण"
-                  tabIndex={0}
-                >
-                  <p className={styles.category}>{selected.category}</p>
-                  <h1 id="gallery-dialog-title">{selected.title}</h1>
-                  <p>{selected.summary}</p>
-                  <p>{selected.description}</p>
+                <div className={styles.lightboxText} role="region" aria-label={t.photoDetails} tabIndex={0}>
+                  <p className={styles.category} lang={locale === "en" && selected.categoryEn ? "en" : "ne"}>
+                    {(locale === "en" && selected.categoryEn) || selected.category}
+                  </p>
+                  <h1 id="gallery-dialog-title" lang={locale === "en" && selected.titleEn ? "en" : "ne"}>
+                    {(locale === "en" && selected.titleEn) || selected.title}
+                  </h1>
+                  <p lang={locale === "en" && selected.summaryEn ? "en" : "ne"}>
+                    {(locale === "en" && selected.summaryEn) || selected.summary}
+                  </p>
+                  <p lang={locale === "en" && selected.descriptionEn ? "en" : "ne"}>
+                    {(locale === "en" && selected.descriptionEn) || selected.description}
+                  </p>
                 </div>
               </figcaption>
             </figure>
@@ -165,11 +184,11 @@ export default function Gallery({entries,children}: {entries: Record<string,stri
                 />
               ))}
             </div>
-            <div className={styles.lightboxControls} role="group" aria-label="तस्बिरहरू बदल्नुहोस्">
+            <div className={styles.lightboxControls} role="group" aria-label={t.browsePhotos}>
               <button
                 className={styles.lightboxButton}
                 type="button"
-                aria-label="अघिल्लो तस्बिर"
+                aria-label={t.previousPhoto}
                 disabled={visible.length < 2}
                 onClick={() => move(-1)}
               >
@@ -178,7 +197,7 @@ export default function Gallery({entries,children}: {entries: Record<string,stri
               <button
                 className={styles.lightboxButton}
                 type="button"
-                aria-label="अर्को तस्बिर"
+                aria-label={t.nextPhoto}
                 disabled={visible.length < 2}
                 onClick={() => move(1)}
               >

@@ -1,0 +1,108 @@
+export const copy = {
+  ne: {
+    gausewa: "गौसेवा",
+    compassionKindnessToLivingBeings: "करुणा, जीवदया र गौसंरक्षण",
+    gurukul: "गुरुकुल",
+    knowledgeValuesAndCharacterDevelopment: "ज्ञान, संस्कार र चरित्र निर्माण",
+    natureConservation: "प्रकृति संरक्षण",
+    aGreenerMoreBalancedLife: "हरित र सन्तुलित जीवन",
+    aCentreForKnowledgeValues: "ज्ञान, संस्कार र चरित्र निर्माणको केन्द्र।",
+    gaushala: "गौशाला",
+    aCentreForCowCare: "गौसेवा, गौसंरक्षण र करुणाको केन्द्र।",
+    yogaAndSadhanaCentre: "योग–साधना केन्द्र",
+    aPlaceToBalanceBody: "शरीर, मन र चेतनाको सन्तुलनको केन्द्र।",
+    childWelfareCentre: "बाल कल्याण केन्द्र",
+    aCentreForChildProtection: "बाल संरक्षण, शिक्षा र संस्कारको केन्द्र।",
+    centreForOlderAdults: "ज्येष्ठ नागरिक केन्द्र",
+    aPlaceOfDignityProtection: "सम्मान, संरक्षण र आत्मीय सेवाको केन्द्र।",
+    supportCentre: "असहाय सेवा केन्द्र",
+    aPlaceOfRefugeAnd: "सहारा र मानवीय सेवाको केन्द्र।",
+    freeDispensary: "निःशुल्क औषधालय",
+    aCentreForHealthCare: "स्वास्थ्य सेवा र जनकल्याणको केन्द्र।",
+    greenInitiative: "हरित अभियान",
+    aCampaignToProtectNature: "प्रकृति र भावी पुस्ताको संरक्षणको अभियान।",
+    ourObjectives: "हाम्रो उद्देश्य",
+    spiritualAwakeningVedicValuesHuman: "आध्यात्मिक जागृति, वैदिक संस्कार, मानव उत्थान र सम्पूर्ण मानव कल्याण।",
+    ourCentralAim: "हाम्रो मूल उद्देश्य",
+    unitingGausewaGurukulEducation: "गौसेवा, गुरुकुल र प्रकृति",
+    andNatureConservation: "संरक्षणको समन्वय",
+    ourLongTermVisionIs:
+      "फाउण्डेशनको दीर्घकालीन परिकल्पनामा गुरुकुल, गौशाला, योग–साधना केन्द्र, प्राकृतिक कृषि, वृक्षरोपण तथा वातावरण संरक्षणलाई एकीकृत गर्दै एउटा आदर्श वैदिक–आध्यात्मिक सेवा केन्द्रको विकास गर्ने अवधारणा रहेको छ।",
+    weWantChildrenToReceive:
+      "बालबालिकाले वैदिक शिक्षा पाऊन्, गाईले संरक्षण पाऊन्, प्रकृतिले सम्मान पाओस्, साधकले साधनाको वातावरण पाऊन् र समाजले संस्कार र सेवाको प्रेरणा पाओस्।",
+    theBasisOfService: "सेवाको आधार",
+    theWelfareOfAllHumanity: "सम्पूर्ण मानव जातिको कल्याण",
+    ourServiceKnowsNoBarriers:
+      "फाउण्डेशनको सेवा कुनै जात, वर्ग, क्षेत्र, भाषा वा सम्प्रदायमा सीमित छैन। मानवता नै हाम्रो पहिलो परिचय हो।",
+    fromChildrenToOlderAdults:
+      "बालबालिकादेखि ज्येष्ठ नागरिकसम्म, असहायदेखि विपन्नसम्म, विद्यार्थी देखि साधकसम्म — सबैको संरक्षण, उत्थान र कल्याणका लागि सेवा गर्ने हाम्रो संकल्प हो।",
+    theWorldIsOneFamily: "सम्पूर्ण विश्व एउटै परिवार हो।",
+    lookingAhead: "भविष्यको दिशा",
+    ourLongTermVision: "हाम्रो दीर्घकालीन परिकल्पना",
+    servicesWeEnvisionEstablishingAnd: "भविष्यमा स्थापना र विकास गर्ने परिकल्पना गरिएका सेवा क्षेत्रहरू",
+    ourLongTermVisionIsText:
+      "यी सबैलाई एकीकृत गर्दै आध्यात्मिकता, शिक्षा, स्वास्थ्य, सेवा, संस्कार, गौसंरक्षण र प्रकृति संरक्षणको आदर्श केन्द्र निर्माण गर्ने हाम्रो दीर्घकालीन परिकल्पना हो।",
+    ourCommitment: "हाम्रो प्रतिबद्धता",
+    ourSolemnPledge: "हाम्रो महान् संकल्प",
+    throughSpiritualAwakeningTheWelfare:
+      "आध्यात्मिक जागृतिद्वारा आत्माको कल्याण, योगद्वारा शरीर–मनको सन्तुलन, ज्ञानद्वारा जीवनको मार्गदर्शन, गुरुकुलद्वारा संस्कारित पुस्ताको निर्माण, गौसेवाद्वारा करुणा र जीवदया, स्वास्थ्य सेवाबाट मानव संरक्षण, वृक्षरोपणद्वारा प्रकृति संरक्षण, सेवाबाट मानव उत्थान र अन्ततः सम्पूर्ण मानव जातिको कल्याण।",
+    bhaktiYogFoundationNepal: "— भक्ति योग फाउण्डेशन नेपाल",
+    gausewaIsMoreThanCaring: "गौसेवा केवल गाईको सेवा होइन—करुणा, जीवदया र सनातन संस्कृतिप्रतिको हाम्रो जिम्मेवारी हो।",
+    ourGurukulCampaignAimsTo:
+      "शिक्षित मात्र होइन, संस्कारित र चरित्रवान् पुस्ता निर्माण गर्नु हाम्रो गुरुकुल अभियानको लक्ष्य हो।",
+  },
+  en: {
+    gausewa: "Gausewa",
+    compassionKindnessToLivingBeings: "Compassion, kindness to living beings and cow protection",
+    gurukul: "Gurukul",
+    knowledgeValuesAndCharacterDevelopment: "Knowledge, values and character development",
+    natureConservation: "Nature Conservation",
+    aGreenerMoreBalancedLife: "A greener, more balanced life",
+    aCentreForKnowledgeValues: "A centre for knowledge, values and character development.",
+    gaushala: "Gaushala",
+    aCentreForCowCare: "A centre for cow care, protection and compassion.",
+    yogaAndSadhanaCentre: "Yoga and Sadhana Centre",
+    aPlaceToBalanceBody: "A place to balance body, mind and consciousness.",
+    childWelfareCentre: "Child Welfare Centre",
+    aCentreForChildProtection: "A centre for child protection, education and values.",
+    centreForOlderAdults: "Centre for Older Adults",
+    aPlaceOfDignityProtection: "A place of dignity, protection and compassionate care.",
+    supportCentre: "Support Centre",
+    aPlaceOfRefugeAnd: "A place of refuge and humanitarian service.",
+    freeDispensary: "Free Dispensary",
+    aCentreForHealthCare: "A centre for health care and public welfare.",
+    greenInitiative: "Green Initiative",
+    aCampaignToProtectNature: "A campaign to protect nature and future generations.",
+    ourObjectives: "Our Objectives",
+    spiritualAwakeningVedicValuesHuman:
+      "Spiritual awakening, Vedic values, human upliftment and the welfare of all humanity.",
+    ourCentralAim: "Our Central Aim",
+    unitingGausewaGurukulEducation: "Uniting Gausewa, Gurukul Education",
+    andNatureConservation: "and Nature Conservation",
+    ourLongTermVisionIs:
+      "Our long-term vision is a model centre for Vedic spiritual service, bringing together a Gurukul, a Gaushala, a yoga and Sadhana centre, natural farming, tree planting and environmental protection.",
+    weWantChildrenToReceive:
+      "We want children to receive a Vedic education, cows to find protection, nature to be respected, practitioners to have a place for Sadhana and society to find inspiration in values and service.",
+    theBasisOfService: "The Basis of Service",
+    theWelfareOfAllHumanity: "The Welfare of All Humanity",
+    ourServiceKnowsNoBarriers:
+      "Our service knows no barriers of caste, class, region, language or religious tradition. Our shared humanity comes first.",
+    fromChildrenToOlderAdults:
+      "From children to older adults, from those without support to those living in poverty, from students to spiritual seekers—we pledge to serve, protect and uplift everyone.",
+    theWorldIsOneFamily: "The world is one family.",
+    lookingAhead: "Looking Ahead",
+    ourLongTermVision: "Our Long-Term Vision",
+    servicesWeEnvisionEstablishingAnd: "Services we envision establishing and developing in the years ahead",
+    ourLongTermVisionIsText:
+      "Our long-term vision is to bring these together in a model centre for spirituality, education, health, service, values, cow welfare and nature conservation.",
+    ourCommitment: "Our Commitment",
+    ourSolemnPledge: "Our Solemn Pledge",
+    throughSpiritualAwakeningTheWelfare:
+      "Through spiritual awakening, the welfare of the soul; through yoga, balance of body and mind; through knowledge, guidance in life; through the Gurukul, a generation rooted in values; through Gausewa, compassion and kindness to living beings; through health care, protection of human life; through tree planting, protection of nature; through service, human upliftment; and ultimately, the welfare of all humanity.",
+    bhaktiYogFoundationNepal: "— Bhakti Yog Foundation Nepal",
+    gausewaIsMoreThanCaring:
+      "Gausewa is more than caring for cows. It is our responsibility to uphold compassion, kindness to all beings and Sanatan culture.",
+    ourGurukulCampaignAimsTo:
+      "Our Gurukul campaign aims to nurture a generation distinguished not only by education but also by values and character.",
+  },
+} as const;
