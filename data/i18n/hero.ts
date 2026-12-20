@@ -5,7 +5,7 @@ export const copy = {
     foundation: "फाउण्डेशन",
     nepal: "नेपाल",
     anInitiativeForSpiritualAwakening: "आध्यात्मिक जागृति, वैदिक संस्कार, मानव उत्थान र सम्पूर्ण मानव कल्याणको अभियान।",
-    aboutUs: "हाम्रो परिचय",
+    founder: "संस्थापकको परिचय",
     connectWithUs: "हामीसँग जोडिनुहोस्",
     programs: "कार्यक्रम",
     allPrograms: "सबै कार्यक्रम",
@@ -23,7 +23,7 @@ export const copy = {
     nepal: "Nepal",
     anInitiativeForSpiritualAwakening:
       "An initiative for spiritual awakening, Vedic values, human upliftment, and the welfare of all humanity.",
-    aboutUs: "About Us",
+    founder: "About the Founder",
     connectWithUs: "Connect with us",
     programs: "Programs",
     allPrograms: "All programs",

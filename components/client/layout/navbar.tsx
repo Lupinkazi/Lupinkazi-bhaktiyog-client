@@ -4,12 +4,13 @@ import { useLocale } from "@/lib/client/use-locale";
 import { publicPath, localPath } from "@/data/locale";
 
 import LanguageSwitcher from "./LanguageSwitcher";
+import AboutLinks from "./AboutLinks";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useContentSync } from "@/lib/client/use-content-sync";
 import { usePathname } from "next/navigation";
-import { Clapperboard, Menu, Play, X } from "lucide-react";
+import { ChevronDown, Clapperboard, Menu, Play, X } from "lucide-react";
 import { isAdminUploadedImage } from "@/lib/client/image-utils";
 
 type Program = {
@@ -109,6 +110,8 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
   ];
 
   const [open, setOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const aboutButton = useRef<HTMLButtonElement>(null);
   const [programsOpen, setProgramsOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const programsButton = useRef<HTMLButtonElement>(null);
@@ -146,6 +149,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
   };
 
   const togglePrograms = () => {
+    setAboutOpen(false);
     setOpen(false);
     const panel = programsPanel.current;
     if (!panel) return;
@@ -163,6 +167,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
   };
 
   const closeMenus = () => {
+    setAboutOpen(false);
     setOpen(false);
     closePrograms();
   };
@@ -172,7 +177,10 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
       className="site-header"
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
-        if (programsOpen) {
+        if (aboutOpen) {
+          setAboutOpen(false);
+          aboutButton.current?.focus();
+        } else if (programsOpen) {
           event.preventDefault();
           closePrograms();
         } else if (open) {
@@ -256,13 +264,35 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
           aria-controls="site-navigation"
           onClick={() => {
             setOpen((current) => !current);
+            setAboutOpen(false);
             setProgramsOpen(false);
           }}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         <div id="site-navigation" className={`site-nav-links ${open ? "is-open" : ""}`}>
-          {links.map(([label, href], index) => (
+          {links.map(([label, href], index) => href === "/about-us" ? (
+            <div key={href} className="site-about" onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setAboutOpen(false);
+            }}>
+              <button
+                ref={aboutButton}
+                type="button"
+                className="site-nav-link"
+                aria-expanded={aboutOpen}
+                aria-controls="about-submenu"
+                onClick={(event) => {
+                  event.currentTarget.focus();
+                  setAboutOpen(!aboutOpen);
+                }}
+              >
+                {label}<ChevronDown size={16} aria-hidden="true" />
+              </button>
+              <div id="about-submenu" hidden={!aboutOpen}>
+                <AboutLinks locale={locale} current={pathname} onSelect={closeMenus} />
+              </div>
+            </div>
+          ) : (
             <Link
               prefetch={false}
               key={href}

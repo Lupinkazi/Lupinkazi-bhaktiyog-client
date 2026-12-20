@@ -53,8 +53,7 @@ export default function MissionPage({ locale }: Localized) {
           <div className={styles.integratedCopy}>
             <p className={styles.eyebrow}>{t.ourCentralAim}</p>
             <h2>
-              {t.unitingGausewaGurukulEducation} <br className={styles.desktopBreak} />
-              {t.andNatureConservation}
+              {t.bhaktiyogDham}
             </h2>
             <p className={styles.missionBody}>{t.ourLongTermVisionIs}</p>
             <p className={styles.missionBody}>{t.weWantChildrenToReceive}</p>

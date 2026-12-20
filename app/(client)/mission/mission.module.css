@@ -140,7 +140,6 @@
 .mission :global(.contact-callout .site-button) { min-width: 176px; flex-shrink: 0; }
 
 @media (max-width: 1000px) {
-  .desktopBreak { display: none; }
   .visionCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .visionCards .card, .visionCards .card:nth-child(7) { grid-column: auto; }
 }

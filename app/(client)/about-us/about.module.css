@@ -41,6 +41,7 @@
 .institution dl div:last-child { padding-bottom: 0; border-bottom: 0; }
 .institution dt { color: var(--color-muted); font-size: 1.125rem; font-weight: 600; }
 .institution dd { font-size: 1.25rem; margin: 4px 0 0; color: var(--color-ink); }
+.institution .founder { color: var(--color-maroon); text-decoration: underline; }
 .welfare { background: var(--color-sand); }
 .welfareIntro { display: flex; max-width: 900px; margin: 0 auto; flex-direction: column; gap: 16px; text-align: center; }
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.8vw, 55px); margin-top: 48px; }

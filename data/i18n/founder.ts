@@ -1,0 +1,268 @@
+export const copy = {
+  ne: {
+    role: "परमपूज्य संस्थापकाचार्य एवं परमाध्यक्ष",
+    name: "पूज्य गुरुदेव आचार्य श्री नारायण प्रसाद उपाध्याय",
+    title: "सञ्जेल जी महाराज",
+    honors: ["अन्तर्राष्ट्रिय भागवत भूषण", "परम भागवताचार्य", "व्याकरणाचार्य", "दैवज्ञ ज्योतिर्विद्"],
+    lead: "दिव्य जीवनयात्रा, आध्यात्मिक साधना, वैदिक चिन्तन एवं विश्वमानव कल्याणको संकल्प",
+    contents: "जीवनयात्राका आयामहरू",
+    introduction: "दिव्य जीवनयात्रा",
+    intro: [
+      "सनातन वैदिक धर्मदर्शनको गौरवशाली परम्परा, गुरु–शिष्य संस्कारको पवित्र उत्तराधिकार तथा श्रीमद्भागवत महापुराणको दिव्य ज्ञानधारालाई जीवनको साधना, चिन्तन र लोकमङ्गलको आधार बनाउँदै अघि बढ्नुभएका परमपूज्य आचार्य श्री श्री नारायण शरण सञ्जेल जी महाराज एक विशिष्ट आध्यात्मिक व्यक्तित्व, भागवत दर्शनका अध्येता एवं व्याख्याता तथा धर्म, संस्कृति र मानवकल्याणका अभियन्ता हुनुहुन्छ।",
+      "वेद–वेदान्तको तात्त्विक गाम्भीर्य, उपनिषद्को आत्मबोध, श्रीमद्भागवतको भक्तिरस, योगदर्शनको अनुशासन र निष्काम कर्मको लोककल्याणकारी भावनालाई जीवनदर्शनका रूपमा आत्मसात् गर्दै उहाँ देश–विदेशमा भक्ति योग, भागवत प्रवचन, आध्यात्मिक सत्सङ्ग तथा वैदिक सनातन संस्कृतिको संरक्षण र संवर्द्धनको अभियानमा समर्पित हुनुहुन्छ।",
+      "उहाँको जीवनयात्रा केवल व्यक्तिगत साधना र शास्त्रीय अध्ययनको परिचयमा सीमित छैन; यो ज्ञानलाई चेतनामा, भक्तिलाई आचरणमा, योगलाई जीवनशैलीमा र धर्मलाई मानवसेवामा रूपान्तरण गर्ने आध्यात्मिक संकल्पको यात्रा हो।",
+    ],
+    chapters: [
+      {
+        title: "जन्म, कुलपरम्परा एवं आध्यात्मिक चेतनाको प्रारम्भ",
+        paragraphs: [
+          "वि.सं. २०४१ साल श्रावण शुक्ल एकादशीका पावन दिन नेपालको सुदूरपश्चिम प्रदेशस्थित बाजुरा जिल्लाको बुढीनन्दा क्षेत्रअन्तर्गत हुडिखुच्चा गाउँमा पिता भूमिनन्द उपाध्याय तथा माता मनपूर्णा उपाध्यायका ज्येष्ठ सुपुत्रका रूपमा उहाँको जन्म भएको हो। आठ सन्तानमध्ये ज्येष्ठ सुपुत्रका रूपमा जन्मनुभएका उहाँको बाल्यकाल सामान्य ग्रामीण परिवेशमा बिते पनि चेतनाको धरातलमा आध्यात्मिक जिज्ञासा, धर्मप्रतिको अनुराग र जीवनको परम उद्देश्यप्रतिको खोजी विकसित हुँदै गयो।",
+          "बाल्यकालदेखि नै सांसारिक आकर्षणभन्दा ज्ञान, साधना, वैराग्य र आत्मचिन्तनप्रति विशेष अभिरुचि राख्नुहुने उहाँले किशोरावस्थामै आध्यात्मिक ज्ञानको खोजीमा जीवनको नयाँ यात्रा प्रारम्भ गर्नुभयो।",
+        ],
+      },
+      {
+        title: "वैराग्य, तपस्या एवं शास्त्रीय ज्ञानको अन्वेषण",
+        paragraphs: [
+          "करिब १४ वर्षको किशोरावस्थामै आध्यात्मिक ज्ञान र आत्मबोधको अन्वेषणमा घरपरिवारबाट बाहिरिनुभएका उहाँको साधनायात्राले भारतको पवित्र ज्ञानभूमि काशीमा महत्वपूर्ण आयाम प्राप्त गर्‍यो।",
+          "काशीमा करिब छ वर्षसम्म वेद, वेदान्त, संस्कृत व्याकरण तथा विभिन्न शास्त्रीय विद्याको अध्ययन गर्नुभयो। तत्पश्चात् हरिद्वारलगायत विभिन्न तीर्थभूमिमा सत्सङ्ग, साधना, आध्यात्मिक चिन्तन र शास्त्रानुशीलनलाई निरन्तरता दिनुभयो।",
+          "उहाँको जीवनमा वैराग्य पलायनको माध्यम नभई आत्मानुशासन, ज्ञानप्राप्ति र लोकमङ्गलको साधनाका रूपमा विकसित भएको छ।",
+        ],
+      },
+      {
+        title: "गुरु परम्परा एवं आध्यात्मिक संस्कार",
+        paragraphs: ["सनातन धर्मपरम्परामा गुरुको स्थान सर्वोपरि मानिन्छ। गुरु कृपा, शास्त्रनिष्ठा र साधनाको अनुशासनलाई आफ्नो आध्यात्मिक जीवनको आधार बनाउनुभएका आचार्यश्रीको जीवनमा निम्न गुरुजनको विशिष्ट मार्गदर्शन र प्रेरणा रहेको छ।"],
+        items: [
+          "शिक्षा गुरु: तपोमूर्ति डा. लेखनाथ आचार्य (स्वामी चिद्घन चैतन्य), पोखरा केदारेश्वर पीठाधीश्वर।",
+          "दीक्षा गुरु: पूज्य श्री खेमराज केशव शरण जी महाराज।",
+          "आध्यात्मिक प्रेरणास्रोत: विश्वप्रसिद्ध भागवत मर्मज्ञ भाईश्री रमेशभाई ओझा।",
+        ],
+        after: "गुरुजनको सान्निध्य, शास्त्रको गहन अध्ययन र निरन्तर साधनाले उहाँको आध्यात्मिक व्यक्तित्वलाई ज्ञान, भक्ति र दर्शनको समन्वयात्मक धरातलमा स्थापित गरेको छ।",
+      },
+      {
+        title: "श्रीमद्भागवत महापुराणको कथा, प्रवचन एवं भक्ति योग अभियान",
+        paragraphs: [
+          "करिब १९ वर्षको उमेरदेखि श्रीमद्भागवत महापुराणको कथा प्रवचनलाई जीवनको प्रमुख आध्यात्मिक सेवाका रूपमा अङ्गीकार गर्नुभएका उहाँले भागवत दर्शनलाई जनमानससम्म पुर्‍याउने अभियानलाई निरन्तरता दिँदै आउनुभएको छ।",
+          "उहाँको प्रवचनको मूल विशेषता भागवतका दिव्य आख्यानहरूको वर्णनमा मात्र सीमित नरही तिनको गूढ तात्पर्य, वेदान्तीय रहस्य, आत्मतत्त्व, परमात्मतत्त्व, भक्तियोग, ज्ञानयोग तथा कर्मयोगको व्यावहारिक विवेचन गर्नु हो।",
+          "भक्ति योगलाई उहाँले केवल उपासनाको एउटा विधिका रूपमा नभई मानव चेतनाको परिष्कार, मनको शुद्धीकरण, आत्मानुशासन र परमात्मासँगको आध्यात्मिक सम्बन्धबोध गराउने समग्र जीवनपद्धतिका रूपमा व्याख्या गर्नुहुन्छ।",
+          "देश तथा विदेशका विभिन्न धार्मिक, आध्यात्मिक एवं सांस्कृतिक मञ्चहरूमा भक्ति योग प्रवचन, श्रीमद्भागवत कथा, सत्सङ्ग, शास्त्रीय व्याख्यान र आध्यात्मिक जागरणका माध्यमबाट सनातन वैदिक धर्मदर्शनको महिमा, मौलिक संस्कार, जीवनमूल्य तथा सांस्कृतिक चेतनाको प्रचार–प्रसार र प्रवर्द्धनमा उहाँ समर्पित हुनुहुन्छ।",
+          "विशेषगरी नयाँ पुस्तामा वैदिक संस्कारप्रतिको अभिरुचि अभिवृद्धि, प्रवासमा रहेका नेपाली तथा भारतीय मूलका समुदायमा सांस्कृतिक आत्मीयता सुदृढीकरण, आध्यात्मिक एकता र विश्वबन्धुत्वको भावना जागृत गर्नु उहाँको प्रवचन अभियानका महत्वपूर्ण पक्ष हुन्।",
+          "उहाँको आध्यात्मिक चिन्तनमा ज्ञानले विवेक प्रदान गर्नुपर्छ, भक्तिले हृदयलाई निर्मल बनाउनुपर्छ र कर्मले समाजमा कल्याणकारी परिणाम ल्याउनुपर्छ भन्ने समन्वयात्मक दर्शन प्रतिबिम्बित हुन्छ।",
+        ],
+      },
+      {
+        title: "सनातन वैदिक संस्कृति संरक्षण एवं विश्वव्यापी संवर्द्धन",
+        paragraphs: [
+          "सनातन संस्कृति मानव सभ्यताको प्राचीनतम आध्यात्मिक ज्ञानपरम्परामध्ये एक हो। यसले मानव जीवनलाई केवल भौतिक उन्नतितर्फ मात्र नभई नैतिकता, आत्मबोध, करुणा, सहअस्तित्व, प्रकृतिप्रेम र विश्वबन्धुत्वतर्फ अभिप्रेरित गर्दछ।",
+          "आचार्यश्री सञ्जेल जी महाराजको आध्यात्मिक अभियानको एउटा प्रमुख अभीष्ट यही सनातन जीवनदर्शनलाई देश–विदेशमा भक्ति योग, भागवत कथा, शास्त्रीय प्रवचन, योग, ध्यान तथा सांस्कृतिक कार्यक्रममार्फत जीवन्त राख्नु र भावी पुस्तासम्म हस्तान्तरण गर्नु हो।",
+          "यस अभियानअन्तर्गत उहाँले विशेष महत्व दिनुभएका विषयहरू:",
+        ],
+        items: [
+          "वैदिक सनातन धर्मको मौलिक दर्शन र आध्यात्मिक ज्ञानको प्रचार–प्रसार।",
+          "श्रीमद्भागवत तथा श्रीमद्भगवद्गीताको जीवनोपयोगी सन्देशको विस्तार।",
+          "वैदिक संस्कार, परम्परा, संस्कृत भाषा र गुरुकुलीय शिक्षाको संरक्षण।",
+          "भक्ति योग, ध्यान तथा आत्मिक अनुशासनको प्रवर्द्धन।",
+          "देश–विदेशमा धार्मिक तथा सांस्कृतिक चेतनाको अभिवृद्धि।",
+          "प्रवासी नेपाली समुदायमा मातृभूमि, धर्म, भाषा र संस्कृतिप्रतिको आत्मीयता जागरण।",
+          "अन्तरधार्मिक सद्भाव, सामाजिक एकता र विश्वबन्धुत्वको भावना प्रवर्द्धन।",
+          "युवा पुस्तामा नैतिक मूल्य, आध्यात्मिक चेतना र सांस्कृतिक उत्तरदायित्वको विकास।",
+        ],
+        after: "उहाँको दृष्टिमा सनातन संस्कृतिको संरक्षण भनेको केवल प्राचीन परम्पराको स्मरण गर्नु होइन; त्यसका जीवनोपयोगी मूल्यहरूलाई वर्तमान समाजमा स्थापित गर्दै भावी पुस्ताको चेतनामा सुरक्षित राख्नु हो।",
+      },
+      {
+        title: "गृहस्थ सन्त : साधना, संस्कार र उत्तरदायित्वको समन्वय",
+        paragraphs: [
+          "आचार्यश्रीको जीवनको अर्को विशिष्ट आयाम उहाँको गृहस्थ सन्त स्वरूप हो।",
+          "उहाँले गृहस्थ जीवन र आध्यात्मिक साधनालाई परस्पर विरोधी नभई एकअर्काका पूरकका रूपमा ग्रहण गर्नुभएको छ।",
+          "धर्मपत्नी श्रीमती सत्यदेवी उपाध्याय (अपेक्षा पौडेल) तथा सुपुत्रद्वय प्रियव्रत उपाध्याय र सत्यव्रत उपाध्यायसहितको पारिवारिक जीवन उहाँको गृहस्थ आश्रमको परिचय हो।",
+          "उहाँको जीवनदर्शनमा गृहस्थ आश्रम पनि त्याग, तपस्या, संयम, सेवा, कर्तव्यनिष्ठा र ईश्वरसमर्पणको पवित्र साधनास्थली बन्न सक्छ भन्ने वैदिक आदर्श प्रतिबिम्बित हुन्छ।",
+        ],
+      },
+      {
+        title: "भक्ति योग फाउण्डेशन नेपाल : आध्यात्मिक दर्शनको संस्थागत अभियान",
+        paragraphs: [
+          "वि.सं. २०७३ साल श्रीकृष्ण जन्माष्टमीका पावन अवसरमा आचार्यश्रीको परिकल्पना, आध्यात्मिक मार्गदर्शन एवं संस्थागत नेतृत्वमा भक्ति योग फाउण्डेशन नेपाल स्थापना भएको हो।",
+          "उहाँ यस संस्थाका संस्थापकाचार्य एवं परमाध्यक्ष हुनुहुन्छ।",
+          "संस्थाको मूल उद्देश्य सनातन वैदिक धर्मदर्शनको संरक्षण, आध्यात्मिक चेतनाको जागरण, संस्कारयुक्त समाजको निर्माण र मानवकल्याणका कार्यलाई संस्थागत रूपमा अघि बढाउनु हो।",
+          "उहाँको परिकल्पनामा भक्ति योग फाउण्डेशन नेपाल केवल धार्मिक गतिविधिमा सीमित संस्था नभई धर्म, अध्यात्म, शिक्षा, योग, सामाजिक सद्भाव, संस्कार र मानवसेवालाई एकीकृत गर्ने व्यापक अभियान हो।",
+          "संस्थाका प्रमुख कार्यदिशाहरू:",
+        ],
+        numbered: true,
+        items: [
+          "सनातन वैदिक धर्म, संस्कृति एवं परम्पराको संरक्षण र संवर्द्धन।",
+          "भक्ति योग समागम तथा आध्यात्मिक जागरण।",
+          "बालसंस्कार, नैतिक शिक्षा तथा वैदिक संस्कारको प्रवर्द्धन।",
+          "गुरुकुल स्थापना एवं वैदिक शिक्षा प्रणालीको विकास।",
+          "छुवाछुत, जातीय विभेद तथा सामाजिक कुरीतिहरूको उन्मूलन।",
+          "ज्येष्ठ नागरिक संरक्षण तथा असहाय मानवसेवा।",
+          "गौसेवा, पशुपक्षी संरक्षण तथा पर्यावरणीय चेतना।",
+          "वृक्षरोपण एवं प्राकृतिक सम्पदाको संरक्षण।",
+          "निःशुल्क औषधालय तथा स्वास्थ्य सेवाको विस्तार।",
+          "योग, ध्यान, हठयोग तथा आत्मिक अनुशासनको प्रवर्द्धन।",
+          "बालकल्याण केन्द्र तथा सामाजिक उत्थानका कार्यक्रम।",
+          "धार्मिक तीर्थस्थल, देवस्थल एवं सांस्कृतिक सम्पदाको संरक्षण।",
+        ],
+      },
+      {
+        title: "धार्मिक महोत्सव, तीर्थ संरक्षण एवं गुरुकुल विकास",
+        paragraphs: [
+          "धार्मिक महोत्सव, वैदिक अनुष्ठान, श्रीमद्भागवत सप्ताह, भक्ति योग समागम तथा आध्यात्मिक सत्सङ्गमार्फत समाजमा धर्म र संस्कृतिको चेतना अभिवृद्धि गर्नु उहाँको अभियानको महत्वपूर्ण पक्ष हो।",
+          "विशेषगरी बाजुरा तथा कर्णाली क्षेत्रका धार्मिक तीर्थस्थल, देवस्थल, मौलिक संस्कार र वैदिक ज्ञानपरम्पराको संरक्षण एवं प्रवर्द्धनमा उहाँको विशेष अभिरुचि रहेको छ।",
+          "श्री कर्णाली पादुका त्रिवेणी धाम, पिलुचौर तथा धुलाचौरलगायतका क्षेत्रमा आयोजित ज्ञान–विज्ञान धार्मिक महोत्सव र गुरुकुल विकासका अभियानहरू यसै आध्यात्मिक चिन्तनसँग सम्बन्धित छन्।",
+          "उहाँ धार्मिक महोत्सवलाई समाजमा आध्यात्मिक जागरण ल्याउने, सांस्कृतिक एकता सुदृढ गर्ने, शिक्षा र संस्कारको महत्व स्थापित गर्ने तथा सामूहिक लोककल्याणको भावना विकास गर्ने पवित्र माध्यमका रूपमा लिनुहुन्छ।",
+        ],
+      },
+      {
+        title: "शास्त्रीय परिचय एवं आध्यात्मिक व्यक्तित्व",
+        paragraphs: ["आचार्यश्रीको परिचय निम्न शास्त्रीय तथा आध्यात्मिक आयामहरूसँग सम्बन्धित छ:"],
+        items: [
+          "अन्तर्राष्ट्रिय भागवत भूषण।", "परम भागवताचार्य।", "व्याकरणाचार्य।", "दैवज्ञ ज्योतिर्विद्।",
+          "वेद–वेदान्तका अध्येता एवं व्याख्याता।", "गृहस्थ सन्त।", "आध्यात्मिक चिन्तक एवं प्रवचनकर्ता।",
+          "सनातन धर्म तथा संस्कृति संरक्षणका अभियन्ता।", "भक्ति योग फाउण्डेशन नेपालका संस्थापकाचार्य एवं परमाध्यक्ष।",
+        ],
+      },
+      {
+        title: "परमाध्यक्षका रूपमा जीवनको परम संकल्प",
+        paragraphs: [
+          "संस्थापकाचार्य एवं परमाध्यक्षका रूपमा उहाँको मूल संकल्प सनातन वैदिक ज्ञानपरम्पराको संरक्षण, आध्यात्मिक चेतनाको अभ्युदय, नैतिक एवं संस्कारयुक्त समाजको निर्माण र सम्पूर्ण मानवताको कल्याणमा केन्द्रित छ।",
+          "उहाँको जीवनदर्शनले धर्मलाई मानवताको आधार, भक्तिलाई आत्मिक शुद्धताको माध्यम, ज्ञानलाई विवेकको प्रकाश र सेवालाई परमात्माप्रतिको समर्पणको व्यावहारिक अभिव्यक्तिका रूपमा ग्रहण गर्दछ।",
+          "उहाँको आध्यात्मिक अभीष्टलाई निम्न दिव्य भावले अभिव्यक्त गर्न सकिन्छ—",
+        ],
+      },
+    ],
+    dedication: "आफ्नो मोक्षसँगै समस्त जगतको हित, सुख, शान्ति र कल्याणका लागि समर्पित जीवन नै आध्यात्मिक जीवनको परम सार हो।",
+    philosophy: "दिव्य जीवनदर्शन",
+    values: ["ज्ञान", "भक्ति", "योग", "सेवा"],
+    signature: ["परमपूज्य आचार्य श्री श्री नारायण शरण सञ्जेल जी महाराज", "संस्थापकाचार्य एवं परमाध्यक्ष", "भक्ति योग फाउण्डेशन नेपाल"],
+    mission: "सनातन धर्मको संरक्षण, आध्यात्मिक चेतनाको जागरण एवं विश्वमानव कल्याण।",
+  },
+  en: {
+    role: "Founder and President",
+    name: "Pujya Gurudev Acharya Shri Narayan Prasad Upadhyay",
+    title: "Sanjel Ji Maharaj",
+    honors: ["International Bhagavat Bhushan", "Param Bhagavatacharya", "Vyakaranacharya", "Daivajna Jyotirvid"],
+    lead: "A life of spiritual practice, Vedic reflection and service to humanity",
+    contents: "Chapters of his life",
+    introduction: "A spiritual journey",
+    intro: [
+      "Acharya Shri Shri Narayan Sharan Sanjel Ji Maharaj is a scholar and interpreter of the Shrimad Bhagavat Mahapurana. His teaching and service draw on the Vedic tradition and the knowledge passed from teacher to student.",
+      "His work in Nepal and abroad brings together Vedanta, the self-knowledge of the Upanishads, the devotion of the Bhagavat, the discipline of yoga and the practice of selfless action.",
+      "His journey extends beyond personal practice and study. He seeks to turn knowledge into awareness, devotion into conduct, yoga into a way of life and faith into service.",
+    ],
+    chapters: [
+      {
+        title: "Birth, family and early spiritual life",
+        paragraphs: [
+          "He was born on Shrawan Shukla Ekadashi in 2041 BS in Hudikhuchha village, Budhinanda, Bajura, in Nepal’s Sudurpashchim Province. He was the eldest of eight children of Bhuminanda and Manapurna Upadhyay.",
+          "Growing up in a rural community, he developed an early interest in faith and the purpose of life. As a teenager, he began a search for spiritual knowledge through study, reflection and renunciation.",
+        ],
+      },
+      {
+        title: "Renunciation, discipline and scriptural study",
+        paragraphs: [
+          "At about fourteen, he left home in search of spiritual knowledge and self-realisation. His journey took him to Kashi, India.",
+          "For about six years he studied the Vedas, Vedanta, Sanskrit grammar and other scriptural disciplines in Kashi. He continued his studies, meditation and satsang in Haridwar and other places of pilgrimage.",
+          "For him, renunciation became a means of learning, self-discipline and service rather than a retreat from the world.",
+        ],
+      },
+      {
+        title: "Teachers and spiritual influences",
+        paragraphs: ["He credits his teachers, the study of scripture and daily practice as the foundations of his spiritual life."],
+        items: [
+          "Teacher: Dr. Lekhnath Acharya (Swami Chidghana Chaitanya), head of Kedareshwar Peeth, Pokhara.",
+          "Initiating guru: Shri Khemraj Keshav Sharan Ji Maharaj.",
+          "Spiritual inspiration: Bhagavat scholar Bhaishri Rameshbhai Oza.",
+        ],
+        after: "Their guidance helped him bring knowledge, devotion and philosophy together in his teaching.",
+      },
+      {
+        title: "Bhagavat discourses and Bhakti Yog",
+        paragraphs: [
+          "At about nineteen, he began sharing the Shrimad Bhagavat Mahapurana through public storytelling and discourses.",
+          "He explores what its stories teach about the self, the divine and Vedanta, and how to practise the paths of devotion, knowledge and action.",
+          "He teaches Bhakti Yog as a way of life that cultivates clarity, discipline and a relationship with the divine.",
+          "Through talks, satsang and cultural gatherings in Nepal and abroad, he introduces young people to Vedic traditions and helps Nepali and Indian communities abroad stay connected to their heritage.",
+          "His teaching asks that knowledge foster discernment, devotion purify the heart and action benefit society.",
+        ],
+      },
+      {
+        title: "Preserving Vedic culture around the world",
+        paragraphs: [
+          "The Sanatan tradition encourages ethical conduct, self-knowledge, compassion, coexistence, care for nature and universal fellowship.",
+          "Through storytelling, yoga, meditation and cultural programmes, he works to pass these values on to future generations. His priorities include:",
+        ],
+        items: [
+          "Sharing Vedic philosophy and spiritual knowledge.",
+          "Applying the teachings of the Bhagavat and Bhagavad Gita in everyday life.",
+          "Preserving Vedic traditions, Sanskrit and Gurukul education.",
+          "Encouraging Bhakti Yog, meditation and spiritual discipline.",
+          "Building cultural awareness in Nepal and abroad.",
+          "Helping Nepalis abroad stay connected to their homeland, language, faith and culture.",
+          "Promoting interfaith harmony, social unity and universal fellowship.",
+          "Helping young people develop ethical judgement and cultural responsibility.",
+        ],
+        after: "For him, preservation means putting these values into practice today so the next generation can carry them forward.",
+      },
+      {
+        title: "Family life and spiritual responsibility",
+        paragraphs: [
+          "As a householder saint, he regards family life and spiritual practice as complementary.",
+          "He shares his family life with his wife, Satyadevi Upadhyay (Apeksha Poudel), and their sons Priyavrat and Satyavrat Upadhyay.",
+          "His approach reflects the Vedic ideal that family life can be a place to practise sacrifice, restraint, service, responsibility and devotion.",
+        ],
+      },
+      {
+        title: "Bhakti Yog Foundation Nepal",
+        paragraphs: [
+          "Bhakti Yog Foundation Nepal was established on Shri Krishna Janmashtami in 2073 BS under his spiritual guidance and leadership. He serves as its founding Acharya and President.",
+          "The Foundation brings together Vedic learning, yoga, education, social harmony and service to humanity. Its principal areas of work are:",
+        ],
+        numbered: true,
+        items: [
+          "Preserving Vedic religion, culture and traditions.",
+          "Organising Bhakti Yog gatherings and encouraging spiritual awareness.",
+          "Teaching children ethical values and Vedic traditions.",
+          "Establishing Gurukuls and developing Vedic education.",
+          "Ending untouchability, caste discrimination and harmful social practices.",
+          "Caring for older people and those without support.",
+          "Protecting cows, other animals, birds and the environment.",
+          "Planting trees and conserving natural resources.",
+          "Expanding free clinics and healthcare.",
+          "Promoting yoga, meditation, Hatha Yoga and self-discipline.",
+          "Supporting child welfare centres and community development.",
+          "Protecting pilgrimage sites, shrines and cultural heritage.",
+        ],
+      },
+      {
+        title: "Festivals, pilgrimage sites and Gurukul development",
+        paragraphs: [
+          "He encourages spiritual and cultural learning through festivals, Vedic rituals, week-long Bhagavat readings, Bhakti Yog gatherings and satsang.",
+          "He takes a special interest in the shrines, traditions and Vedic heritage of Bajura and Karnali.",
+          "This work includes Gyan–Vigyan religious festivals and Gurukul initiatives in Shri Karnali Paduka Triveni Dham, Piluchaur and Dhulachaur.",
+          "He sees festivals as opportunities to strengthen community ties, support education and inspire collective service.",
+        ],
+      },
+      {
+        title: "Scholarship and spiritual identity",
+        paragraphs: ["His titles, studies and responsibilities include:"],
+        items: [
+          "International Bhagavat Bhushan", "Param Bhagavatacharya", "Vyakaranacharya", "Daivajna Jyotirvid",
+          "Scholar and interpreter of the Vedas and Vedanta", "Householder saint", "Spiritual thinker and speaker",
+          "Advocate for Sanatan religion and culture", "Founding Acharya and President of Bhakti Yog Foundation Nepal",
+        ],
+      },
+      {
+        title: "His commitment as President",
+        paragraphs: [
+          "As founding Acharya and President, he is committed to preserving Vedic knowledge, encouraging spiritual awareness, building an ethical society and serving humanity.",
+          "He sees faith as a foundation for humanity, devotion as a path to inner purity, knowledge as a source of discernment and service as a practical expression of devotion to the divine.",
+          "The following verse expresses this commitment:",
+        ],
+      },
+    ],
+    dedication: "The essence of spiritual life is to seek liberation while working for the happiness, peace and welfare of all.",
+    philosophy: "A philosophy of life",
+    values: ["Knowledge", "Devotion", "Yoga", "Service"],
+    signature: ["Acharya Shri Shri Narayan Sharan Sanjel Ji Maharaj", "Founding Acharya and President", "Bhakti Yog Foundation Nepal"],
+    mission: "Preserving Sanatan Dharma, awakening spiritual awareness and serving humanity.",
+  },
+};

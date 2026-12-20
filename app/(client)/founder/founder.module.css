@@ -1,0 +1,154 @@
+.page {
+  padding-bottom: var(--space-section);
+  font-size: clamp(1.125rem, 1rem + .35vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.hero {
+  background: var(--inner-hero-backdrop) center 48% / cover no-repeat #24160f;
+  color: white;
+  text-shadow: 0 2px 4px rgb(36 22 15 / 65%);
+}
+
+.banner, .layout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: clamp(2rem, 3.4vw, 4rem);
+  padding-block: clamp(2rem, 3.4vw, 4rem);
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 8px 14px rgb(20 9 2 / 45%));
+}
+
+.portrait img {
+  object-fit: contain;
+  mask-image: linear-gradient(black 90%, transparent);
+}
+
+.banner p, .page ul, .page ol { margin: 0; }
+.role, .honors { color: #ffe2a4; font-weight: 600; }
+.role { font-size: .9em; }
+
+.banner h1 {
+  margin: .4em 0;
+  font: 700 clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem)/1.4 var(--font-nepali-serif), serif;
+  color: inherit;
+}
+
+.banner h1 span {
+  display: block;
+  font-size: .58em;
+  margin-bottom: .45em;
+}
+
+.banner h1::after, .philosophy::before {
+  content: "";
+  display: block;
+  width: 5.5rem;
+  height: 3px;
+  background: var(--color-gold);
+  margin-top: .45em;
+}
+
+.honors, .values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.banner .honors { margin-bottom: .9em; font-size: .95em; }
+.layout { align-items: start; grid-template-columns: 23% minmax(0, 1fr); padding-top: var(--space-section); }
+.layout article { max-width: 45em; }
+.layout :is(h2, h3) { color: var(--color-maroon); margin-bottom: .65em; font-weight: 700; }
+.layout h2, .dedication h2 { font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem); }
+.layout p { margin-bottom: 1em; }
+.layout p:last-child { margin-bottom: 0; }
+
+.contents, .panel {
+  padding: clamp(1rem, 1.5vw, 2rem);
+  border-radius: 1rem;
+  border: 1px solid var(--color-hairline-soft);
+  background: var(--color-surface);
+}
+
+.contents {
+  position: sticky;
+  top: calc(var(--nav-height) + 1rem);
+  max-height: calc(100dvh - var(--nav-height) - 2rem);
+  overflow-y: auto;
+  font-size: max(1rem, .8em);
+  line-height: 1.55;
+}
+
+.contents h2 { font-size: 1.3em; border-bottom: 1px solid var(--color-hairline); padding-bottom: .6em; }
+.contents ol { list-style: none; padding: 0; }
+.contents a { display: grid; grid-template-columns: 2em 1fr; padding-block: .45em; color: var(--color-ink); font-weight: 600; }
+.contents a:hover { text-decoration: underline; }
+.contents span, .panel li::marker { color: var(--color-primary-hover); font-weight: 700; }
+
+.layout section {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.layout h3 {
+  display: flex;
+  gap: .65em;
+  align-items: flex-start;
+  font-size: clamp(1.45rem, 1rem + 1vw, 2rem);
+}
+
+.layout h3 span {
+  flex: none;
+  min-width: 2em;
+  padding: .23em;
+  border-radius: .5em;
+  background: var(--color-gold-soft);
+  text-align: center;
+  font-size: .75em;
+}
+
+.layout .panel { padding-inline-start: 3em; margin-block: 1em; }
+.layout ul { list-style: none; }
+.layout ol.panel { list-style: decimal; }
+.page:lang(ne) ol.panel { list-style: devanagari; }
+.panel li + li { margin-top: .6em; }
+
+.dedication {
+  text-align: center;
+  background: var(--color-maroon-deep);
+  color: var(--color-on-dark);
+  padding: clamp(2rem, 4vw, 5rem) clamp(1rem, 3vw, 4rem);
+  border-radius: 1rem;
+  text-wrap: balance;
+}
+
+.dedication h2 { color: inherit; margin-bottom: .5em; font-weight: 700; }
+.dedication p { margin: 1em auto 0; }
+.dedication strong { display: block; }
+.philosophy::before { margin: 1.25em auto .8em; }
+.philosophy, .dedication p:last-child { color: var(--color-gold); font-weight: 600; font-size: 1.2em; }
+.dedication .values { justify-content: center; column-gap: 1.2em; font-size: 1.55em; font-weight: 700; margin-top: .5em; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .contents { position: static; max-height: none; }
+  .contents ol { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 1.5rem; }
+}
+
+@media (max-width: 720px) {
+  .banner, .contents ol { grid-template-columns: 1fr; }
+  .banner { gap: 1.5rem; padding-block: 1.5rem 2.5rem; }
+  .portrait { width: min(100%, 24rem); justify-self: center; }
+  .layout { padding-block: 2.5rem; }
+  .layout .panel { padding-inline-start: 1.25rem; }
+  .layout ol.panel { padding-inline-start: 2.6rem; }
+  .contents a { min-height: 44px; }
+}

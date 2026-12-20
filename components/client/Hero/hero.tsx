@@ -76,8 +76,8 @@ export default async function Hero({ locale }: Localized) {
           </h1>
           <p className="heroLead">{t.anInitiativeForSpiritualAwakening}</p>
           <div className="heroActions">
-            <Link href={localPath(locale, "/about-us")} className="heroButton primary">
-              {t.aboutUs} <span aria-hidden="true">↗</span>
+            <Link href={localPath(locale, "/founder")} className="heroButton primary">
+              {t.founder} <span aria-hidden="true">↗</span>
             </Link>
             <Link href={localPath(locale, "/contact-us#inquiry")} className="heroButton secondary">
               {t.connectWithUs} <span aria-hidden="true">→</span>

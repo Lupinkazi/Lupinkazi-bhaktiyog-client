@@ -14,6 +14,12 @@ const pages = {
     "फाउण्डेशनको परिचय, संस्थागत विवरण र संकल्प।",
     "Discover our history, founding Acharya and commitment to service.",
   ],
+  "/founder": [
+    "सञ्जेल जी महाराज",
+    "Sanjel Ji Maharaj",
+    "भक्ति योग फाउण्डेशन नेपालका संस्थापकाचार्यको दिव्य जीवनयात्रा।",
+    "The life and teachings of the founding Acharya of Bhakti Yog Foundation Nepal.",
+  ],
   "/mission": [
     "हाम्रो उद्देश्य",
     "Objectives",
@@ -27,7 +33,7 @@ const pages = {
     "Explore our long-term campaigns for cow welfare, a Vedic Gurukul and community service.",
   ],
   "/contact-us": [
-    "सम्पर्क गर्नुहोस्",
+    "सम्पर्क",
     "Contact Us",
     "हाम्रा कार्यालय र अभियानबारे जानकारीका लागि हामीसँग जोडिनुहोस्।",
     "Contact our offices in Nepal, London and Delhi or prepare an inquiry.",

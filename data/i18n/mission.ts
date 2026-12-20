@@ -24,8 +24,7 @@ export const copy = {
     ourObjectives: "हाम्रो उद्देश्य",
     spiritualAwakeningVedicValuesHuman: "आध्यात्मिक जागृति, वैदिक संस्कार, मानव उत्थान र सम्पूर्ण मानव कल्याण।",
     ourCentralAim: "हाम्रो मूल उद्देश्य",
-    unitingGausewaGurukulEducation: "गौसेवा, गुरुकुल र प्रकृति",
-    andNatureConservation: "संरक्षणको समन्वय",
+    bhaktiyogDham: "भक्ति योग धाम",
     ourLongTermVisionIs:
       "फाउण्डेशनको दीर्घकालीन परिकल्पनामा गुरुकुल, गौशाला, योग–साधना केन्द्र, प्राकृतिक कृषि, वृक्षरोपण तथा वातावरण संरक्षणलाई एकीकृत गर्दै एउटा आदर्श वैदिक–आध्यात्मिक सेवा केन्द्रको विकास गर्ने अवधारणा रहेको छ।",
     weWantChildrenToReceive:
@@ -77,8 +76,7 @@ export const copy = {
     spiritualAwakeningVedicValuesHuman:
       "Spiritual awakening, Vedic values, human upliftment and the welfare of all humanity.",
     ourCentralAim: "Our Central Aim",
-    unitingGausewaGurukulEducation: "Uniting Gausewa, Gurukul Education",
-    andNatureConservation: "and Nature Conservation",
+    bhaktiyogDham: "Bhaktiyog Dham",
     ourLongTermVisionIs:
       "Our long-term vision is a model centre for Vedic spiritual service, bringing together a Gurukul, a Gaushala, a yoga and Sadhana centre, natural farming, tree planting and environmental protection.",
     weWantChildrenToReceive:

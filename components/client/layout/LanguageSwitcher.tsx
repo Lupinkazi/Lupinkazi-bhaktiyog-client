@@ -23,14 +23,7 @@ export default function LanguageSwitcher({
             if (lang !== locale) location.assign(localPath(lang, path) + location.search + location.hash);
           }}
         >
-          {lang === "ne" ? (
-            "नेपाली"
-          ) : (
-            <>
-              <span>EN</span>
-              <span>English</span>
-            </>
-          )}
+          {lang === "ne" ? "नेपाली" : "English"}
         </button>
       ))}
     </div>

@@ -1,5 +1,6 @@
 import { copy } from "@/data/i18n/about-us";
-import type { Localized } from "@/data/locale";
+import { localPath, type Localized } from "@/data/locale";
+import Link from "next/link";
 import { ContactCallout } from "@/components/client/Content";
 import customerContent from "@/data/customer-content.json";
 import { getSection } from "@/data/site-content";
@@ -64,7 +65,11 @@ export default function AboutPage({ locale }: Localized) {
               {details.map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
-                  <dd>{value}</dd>
+                  <dd>
+                    {label === t.foundingAcharyaPresident ? (
+                      <Link className={styles.founder} href={localPath(locale, "/founder")}>{value}</Link>
+                    ) : value}
+                  </dd>
                 </div>
               ))}
             </dl>
