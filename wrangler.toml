@@ -15,6 +15,11 @@ binding = "ASSETS"
 [observability]
 enabled = true
 
+[[ratelimits]]
+name = "CONTACT_LIMIT"
+namespace_id = "748190"
+simple = { limit = 3, period = 60 }
+
 [[services]]
 binding = "WORKER_SELF_REFERENCE"
 service = "lupinkazi-bhaktiyog-client"
