@@ -3,6 +3,7 @@ import type { Localized } from "@/data/locale";
 import ContentPager from "@/components/client/ContentPager";
 import { contentPage, getContentById } from "@/lib/server/content";
 import { ContactCallout, PageHero } from "@/components/client/Content";
+import Samagam from "./Samagam";
 import ProgramsClient from "./ProgramsClient";
 import styles from "./programs.module.css";
 
@@ -47,6 +48,7 @@ export default async function ProgramsPage({
           />
         }
       />
+      <Samagam locale={locale} />
       <ContactCallout locale={locale} heading={t.joinOurPrograms} description={t.contactUsToLearnAbout} />
     </main>
   );

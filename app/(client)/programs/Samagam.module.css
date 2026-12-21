@@ -1,0 +1,320 @@
+.campaign {
+  background: var(--color-canvas);
+  color: #4b382e;
+  font:
+    400 1.0625rem/1.824 var(--font-nepali-sans),
+    sans-serif;
+  overflow-wrap: anywhere;
+  padding-bottom: var(--program-spacing);
+}
+.campaign :is(h2, h3, p, dl, dd, ul) {
+  margin: 0;
+  font-family: inherit;
+  letter-spacing: normal;
+}
+.campaign h3 {
+  color: #3d271c;
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+  line-height: 1.55;
+  font-weight: 600;
+}
+.hero {
+  isolation: isolate;
+  position: relative;
+  background: #30190e;
+  color: #fff9ef;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 60px 6%;
+  min-height: clamp(20rem, 32vw, 26.875rem);
+  display: grid;
+  align-items: center;
+}
+.hero img,
+.hero:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.hero:before {
+  content: "";
+  background: linear-gradient(90deg, #30190edb, #30190ebd 41%, #30190e00 78%);
+  z-index: -1;
+}
+.hero div {
+  width: 55%;
+  font-size: 1.3125rem;
+  line-height: 1.714;
+}
+.campaign .hero p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #f5d587;
+}
+.hero p:first-child:before,
+.intro h3:after,
+.pledge p:after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  background: #ddb052;
+  flex: none;
+}
+.hero h2 {
+  font-size: var(--program-heading);
+  line-height: 1.4;
+  color: inherit;
+  font-weight: 600;
+  margin: 16px 0 10px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 1%;
+  margin: clamp(40px, 5vw, 64px) 0 clamp(24px, 4vw, 44px);
+}
+.intro span {
+  display: block;
+}
+.campaign .intro p {
+  text-align: justify;
+  hyphens: auto;
+}
+section.campaign:lang(en) .intro > div > p,
+section.campaign:lang(en) .topics details p {
+  max-inline-size: none;
+}
+.campaign .intro p,
+.campaign .topics details :is(li, p) {
+  font-size: 1.125rem;
+}
+/* The English site theme sizes text through inherited typography tokens. */
+.campaign:lang(en) {
+  --samagam-body: calc(var(--body-size) + 0.0625rem);
+  --samagam-heading: calc(var(--card-size) + 0.0625rem);
+}
+.campaign:lang(en) :is(.intro p, .topics details, .hero p:first-child, .credits dt) {
+  --body-size: var(--samagam-body);
+}
+.campaign:lang(en) .pledge {
+  --card-size: var(--samagam-heading);
+}
+.intro h3:after {
+  width: 58px;
+  margin-top: 12px;
+}
+.intro p + p,
+.topics p + p {
+  margin-top: 16px;
+}
+.topics {
+  background: white;
+  border: 1px solid #ede2d3;
+  border-radius: 20px;
+  padding: 37px 3.92% 13px;
+  --indent: 76px;
+}
+.topics h3 {
+  margin-bottom: 23px;
+}
+.topics details {
+  border-top: 1px solid #ede2d3;
+}
+.topics summary {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: var(--indent) 1fr 44px;
+  align-items: start;
+  list-style: none;
+  padding: 20px 0 19px;
+  font-size: var(--program-card-title);
+  font-weight: 600;
+  line-height: 1.65;
+  color: #3d271c;
+}
+.topics summary::-webkit-details-marker {
+  display: none;
+}
+.topics summary:after {
+  content: "+";
+  text-align: center;
+  font: 1.5rem/1.5 sans-serif;
+}
+.topics summary:after,
+.topics details[open] summary,
+.topics summary:hover {
+  color: #c34b0a;
+}
+.topics details[open] summary:after {
+  content: "−";
+}
+.topics summary span {
+  color: #886019;
+  font-size: 1.3125rem;
+}
+.topics ul,
+.topics details p {
+  margin-left: var(--indent);
+  padding: 0 0 28px;
+  list-style: none;
+}
+.topics details p:not(:last-child) {
+  padding-bottom: 0;
+}
+.topics li {
+  position: relative;
+  padding-left: 1.5em;
+}
+.topics li + li {
+  margin-top: 8px;
+}
+.topics li:not(:has(span)):before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.75em;
+  background: #ddb052;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.topics li span {
+  position: absolute;
+  left: 0;
+  color: #886019;
+}
+.pledge {
+  margin: 56px 0 48px;
+  background: #f8edd0;
+  border-radius: 20px;
+  text-align: center;
+  padding: 46px 6%;
+}
+.campaign .pledge h3 {
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: #886019;
+  margin-bottom: 16px;
+}
+.pledge strong {
+  display: block;
+  color: #783022;
+  font-size: 2rem;
+  line-height: 1.625;
+}
+.pledge p {
+  margin-inline: auto;
+  margin-top: 12px;
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+.pledge p:after {
+  margin: 24px auto 22px;
+  width: 64px;
+}
+.pledge strong:last-child {
+  font-size: 1.875rem;
+  line-height: 1.6;
+}
+.credits {
+  display: grid;
+  grid-template-columns: 300fr 346fr 492fr;
+  gap: 32px;
+  font-weight: 600;
+  color: #3d271c;
+}
+.campaign .credits dt {
+  color: #886019;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+.credits dd {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+.credits div:last-child dd {
+  font-size: 1.0625rem;
+}
+@media (max-width: 1050px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .intro span {
+    display: inline;
+  }
+  .hero div {
+    width: 59%;
+  }
+}
+@media (max-width: 768px) {
+  .hero {
+    display: block;
+    padding: 0;
+
+    border-radius: 20px;
+  }
+  .hero img {
+    position: relative;
+    height: auto;
+    aspect-ratio: 350/211;
+    display: block;
+  }
+  .hero:before {
+    inset: 0 0 auto;
+    height: auto;
+    aspect-ratio: 350/211;
+    background: linear-gradient(transparent 62%, #30190e);
+  }
+  .hero div {
+    width: auto;
+    padding: 1px 22px 30px;
+    font-size: 1.0625rem;
+    line-height: 1.765;
+  }
+
+  .intro {
+    margin: 40px 0 24px;
+  }
+
+  .topics {
+    padding: 23px 15px 12px;
+    --indent: 33px;
+  }
+  .topics summary {
+    grid-template-columns: var(--indent) 1fr 26px;
+  }
+  .topics summary span {
+    font-size: 1rem;
+  }
+  .topics ul,
+  .topics details p {
+    margin-left: 0;
+  }
+  .pledge {
+    margin: 32px 0;
+    padding: 30px 22px;
+  }
+  .pledge strong,
+  .pledge strong:last-child {
+    font-size: 1.3125rem;
+    line-height: 1.7;
+  }
+  .pledge p {
+    font-size: 1.0625rem;
+    line-height: 1.82;
+  }
+  .credits {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
