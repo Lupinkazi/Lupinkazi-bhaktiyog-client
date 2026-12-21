@@ -27,7 +27,9 @@ export default async function ProgramsPage({
       : null;
   return (
     <main id="main-content" className={styles.page}>
-      <PageHero title={t.programs} lead={t.exploreTheFoundationSPrograms} />
+      <div id="our-programs">
+        <PageHero title={t.programs} lead={t.exploreTheFoundationSPrograms} />
+      </div>
       <ProgramsClient
         initialPrograms={target ? [target, ...programs] : programs}
         livePager={
