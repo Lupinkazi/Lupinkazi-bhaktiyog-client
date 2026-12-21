@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
 async function generateFavicon() {
-  const logoPath = join(process.cwd(), 'public/images/bhakti-yoga-foundation-nepal-seal.webp');
+  const logoPath = join(process.cwd(), 'public/images/logo-modified.jpeg');
   const outputPath = join(process.cwd(), 'app/favicon.ico');
 
   console.log('Converting WebP logo to multi-resolution favicon.ico...');

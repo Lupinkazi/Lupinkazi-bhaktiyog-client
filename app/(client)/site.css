@@ -349,8 +349,8 @@
 .site-footer a:hover { text-decoration: underline; }
 .footer-socials {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 10px;
+  grid-template-columns: repeat(3, max-content);
+  gap: 14px 28px;
   margin-block-start: 20px;
 }
 .footer-social-link {
@@ -378,6 +378,7 @@
 .footer-social-link:hover .footer-social-icon { box-shadow: 0 0 0 2px var(--color-gold); }
 .footer-social-icon[data-platform="Facebook"] { color: #0866ff; }
 .footer-social-icon[data-platform="YouTube"] { color: #ff0033; }
+.footer-social-icon[data-platform="Instagram"] { color: white; background: radial-gradient(circle at 30% 107%, #fdf497 0, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
 .footer-social-icon[data-platform="TikTok"] { color: white; background: black; }
 .footer-social-icon[data-platform="TikTok"] svg {
   width: 21px;
@@ -712,7 +713,8 @@
 .callout-inner { position: relative; z-index: 1; }
 .site-footer { border-top: 3px solid var(--color-gold); }
 .footer-brand { color: var(--color-on-dark); }
-.footer-grid > div:first-child { max-width: 340px; }
+.footer-grid > div:first-child { max-width: 34rem; }
+.footer-grid > div:first-child > :not(.footer-socials) { max-width: 340px; }
 .footer-quote { padding-left: 16px; border-left: 2px solid var(--color-gold); }
 
 @media (max-width: 87.5em) {
@@ -1191,3 +1193,5 @@ html[lang=en] .foundation-site {
     background: linear-gradient(90deg, rgb(43 19 9 / 90%), rgb(43 19 9 / 58%) 45%, transparent 80%);
   }
 }
+
+@media (max-width: 560px) { .footer-socials { grid-template-columns: repeat(2, max-content); } }

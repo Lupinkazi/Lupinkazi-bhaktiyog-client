@@ -193,7 +193,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
         <Link className="site-brand" href={localPath(locale, "/")} onClick={closeMenus}>
           <span className="site-brand-mark">
             <Image
-              src="/images/bhakti-yoga-foundation-nepal-seal.webp"
+              src="/images/logo-modified.jpeg"
               alt=""
               width={64}
               height={64}

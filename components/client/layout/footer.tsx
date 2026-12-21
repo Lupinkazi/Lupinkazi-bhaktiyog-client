@@ -4,8 +4,8 @@ import type { Localized } from "@/data/locale";
 import { localPath } from "@/data/locale";
 import Image from "next/image";
 import Link from "next/link";
-import { FaFacebook, FaTiktok, FaYoutube } from "react-icons/fa6";
-import { facebookPageUrl, facebookProfileUrl, tiktokProfileUrl, youtubeChannelUrl } from "@/data/social";
+import { FaFacebook, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa6";
+import { facebookPageUrl, facebookProfileUrl, instagramProfileUrl, tiktokPageUrl, tiktokProfileUrl, youtubeChannelUrl } from "@/data/social";
 import { getOffices } from "@/data/site-content";
 
 export default function Footer({ locale }: Localized) {
@@ -15,7 +15,9 @@ export default function Footer({ locale }: Localized) {
     { href: facebookPageUrl, label: t.foundation, platform: "Facebook", Icon: FaFacebook },
     { href: facebookProfileUrl, label: t.narayanSanjel, platform: "Facebook", Icon: FaFacebook },
     { href: youtubeChannelUrl, label: "YouTube", platform: "YouTube", Icon: FaYoutube },
-    { href: tiktokProfileUrl, label: "TikTok", platform: "TikTok", Icon: FaTiktok },
+    { href: tiktokPageUrl, label: t.foundation, platform: "TikTok", Icon: FaTiktok },
+    { href: tiktokProfileUrl, label: t.narayanSanjel, platform: "TikTok", Icon: FaTiktok },
+    { href: instagramProfileUrl, label: "Instagram", platform: "Instagram", Icon: FaInstagram },
   ];
 
   return (
@@ -23,7 +25,7 @@ export default function Footer({ locale }: Localized) {
       <div className="site-container footer-grid">
         <div>
           <Link href={localPath(locale, "/")} className="footer-brand">
-            <Image src="/images/bhakti-yoga-foundation-nepal-seal.webp" alt="" width={64} height={64} />
+            <Image src="/images/logo-modified.jpeg" alt="" width={64} height={64} />
             <span>{t.bhaktiYogFoundationNepal}</span>
           </Link>
           <p>{t.anInitiativeForSpiritualAwakening}</p>

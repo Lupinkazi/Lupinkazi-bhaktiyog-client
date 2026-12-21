@@ -42,7 +42,7 @@ export default async function Dashboard({
       <header className="mast">
         <div>
           <Image
-            src="/images/bhakti-yoga-foundation-nepal-seal.webp"
+            src="/images/logo-modified.jpeg"
             width={52}
             height={52}
             alt=""

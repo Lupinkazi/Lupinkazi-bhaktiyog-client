@@ -11,7 +11,7 @@ export default function LoginPage() {
     <section className={styles.card} aria-labelledby="login-title">
       <div className={styles.photo}>
         <Image src="/images/login-ganesh.webp" alt="श्री गणेश" width={1160} height={1355} sizes="(max-width: 700px) 100vw, 455px" className={styles.artwork} />
-        <div className={styles.brand}><Image src="/images/bhakti-yoga-foundation-nepal-seal.webp" width={58} height={58} alt="" /><span>भक्ति योग फाउण्डेशन नेपाल</span></div>
+        <div className={styles.brand}><Image src="/images/logo-modified.jpeg" width={58} height={58} alt="" /><span>भक्ति योग फाउण्डेशन नेपाल</span></div>
       </div>
       <div className={styles.content}>
         <Link href="/" className={styles.back}>← गृहपृष्ठ</Link>
