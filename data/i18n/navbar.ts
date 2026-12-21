@@ -8,7 +8,7 @@ export const copy = {
     campaigns: "अभियान",
     vedicAstrology: "ज्योतिष परामर्श",
     programs: "कार्यक्रम",
-    ourPrograms: "हाम्रा कार्यक्रमहरू",
+    ourPrograms: "हाम्रो कार्यक्रम",
     samagam: "समागम",
     publications: "कृतिहरू",
     gallery: "तस्बिरसङ्ग्रह",
