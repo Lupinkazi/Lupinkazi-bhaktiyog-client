@@ -60,7 +60,7 @@ export default function ProgramsClient({
 
   return (
     <>
-      <section className={styles.liveSection} aria-labelledby="live-programs-title">
+      <section id="our-programs" className={styles.liveSection} aria-labelledby="live-programs-title">
         <div className="site-container">
           <div className={styles.liveHeading}>
             <h2 id="live-programs-title">

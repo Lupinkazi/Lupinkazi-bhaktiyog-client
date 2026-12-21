@@ -110,8 +110,8 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
   ];
 
   const [open, setOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
-  const aboutButton = useRef<HTMLButtonElement>(null);
+  const [submenu, setSubmenu] = useState<string | null>(null);
+  const submenuButton = useRef<HTMLButtonElement | null>(null);
   const [programsOpen, setProgramsOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const programsButton = useRef<HTMLButtonElement>(null);
@@ -149,7 +149,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
   };
 
   const togglePrograms = () => {
-    setAboutOpen(false);
+    setSubmenu(null);
     setOpen(false);
     const panel = programsPanel.current;
     if (!panel) return;
@@ -167,7 +167,7 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
   };
 
   const closeMenus = () => {
-    setAboutOpen(false);
+    setSubmenu(null);
     setOpen(false);
     closePrograms();
   };
@@ -177,9 +177,9 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
       className="site-header"
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
-        if (aboutOpen) {
-          setAboutOpen(false);
-          aboutButton.current?.focus();
+        if (submenu) {
+          setSubmenu(null);
+          submenuButton.current?.focus();
         } else if (programsOpen) {
           event.preventDefault();
           closePrograms();
@@ -264,32 +264,44 @@ export default function Navbar({ programs = [] }: { programs?: Program[] }) {
           aria-controls="site-navigation"
           onClick={() => {
             setOpen((current) => !current);
-            setAboutOpen(false);
+            setSubmenu(null);
             setProgramsOpen(false);
           }}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         <div id="site-navigation" className={`site-nav-links ${open ? "is-open" : ""}`}>
-          {links.map(([label, href], index) => href === "/about-us" ? (
+          {links.map(([label, href], index) => href === "/about-us" || href === "/programs" ? (
             <div key={href} className="site-about" onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) setAboutOpen(false);
+              if (!event.currentTarget.contains(event.relatedTarget)) setSubmenu(null);
             }}>
               <button
-                ref={aboutButton}
                 type="button"
                 className="site-nav-link"
-                aria-expanded={aboutOpen}
-                aria-controls="about-submenu"
+                aria-expanded={submenu === href}
+                aria-current={href === "/programs" && pathname === href ? "page" : undefined}
+                aria-controls={href === "/about-us" ? "about-submenu" : "programs-submenu"}
                 onClick={(event) => {
                   event.currentTarget.focus();
-                  setAboutOpen(!aboutOpen);
+                  submenuButton.current = event.currentTarget;
+                  setSubmenu(submenu === href ? null : href);
                 }}
               >
                 {label}<ChevronDown size={16} aria-hidden="true" />
               </button>
-              <div id="about-submenu" hidden={!aboutOpen}>
-                <AboutLinks locale={locale} current={pathname} onSelect={closeMenus} />
+              <div id={href === "/about-us" ? "about-submenu" : "programs-submenu"} hidden={submenu !== href}>
+                {href === "/about-us" ? (
+                  <AboutLinks locale={locale} current={pathname} onSelect={closeMenus} />
+                ) : (
+                  <div className="about-links">
+                    <Link href={localPath(locale, "/programs#our-programs")} onClick={closeMenus}>
+                      {t.ourPrograms}
+                    </Link>
+                    <Link href={localPath(locale, "/programs#samagam")} onClick={closeMenus}>
+                      {t.samagam}
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
           ) : (

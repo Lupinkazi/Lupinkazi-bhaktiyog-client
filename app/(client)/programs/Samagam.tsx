@@ -8,6 +8,7 @@ export default function Samagam({ locale }: Localized) {
   const digits = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 });
   return (
     <section
+      id="samagam"
       className={styles.campaign}
       lang={locale}
       aria-labelledby="samagam-title"
