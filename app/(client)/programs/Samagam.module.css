@@ -260,20 +260,30 @@ section.campaign:lang(en) .topics details p {
   .hero {
     display: block;
     padding: 0;
-
     border-radius: 20px;
   }
-  .hero img {
-    position: relative;
+  .hero img,
+  .hero:before,
+  .hero:after {
     height: auto;
-    aspect-ratio: 350/211;
+    aspect-ratio: 4 / 5;
+  }
+  .hero img {
     display: block;
+    position: relative;
+    object-position: right center;
+  }
+  .hero:after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    backdrop-filter: blur(4px);
+    mask-image: radial-gradient(ellipse 52% 90%, transparent 48%, black);
   }
   .hero:before {
     inset: 0 0 auto;
-    height: auto;
-    aspect-ratio: 350/211;
-    background: linear-gradient(transparent 62%, #30190e);
+    background: linear-gradient(transparent 70%, #30190e);
   }
   .hero div {
     width: auto;
